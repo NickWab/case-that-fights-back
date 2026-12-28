@@ -83,6 +83,23 @@ public class ClaudeModelTests
     }
 
     [Fact]
+    public async Task The_writer_is_held_to_a_shape()
+    {
+        var request = new ChatRequest(ModelRole.Writer, "Write.", [new(Speaker.Detective, "Go.")],
+            JsonNode.Parse("""{"type":"object","properties":{"title":{"type":"string"}},"required":["title"],"additionalProperties":false}""")!.AsObject());
+        var network = new PretendNetwork(HttpStatusCode.OK, Stream("end_turn", "{}"));
+        await RunAsync(network, request: request);
+        var body = JsonNode.Parse(network.Sent)!;
+        Assert.Equal("json_schema", body["output_config"]!["format"]!["type"]!.GetValue<string>());
+        Assert.True(JsonNode.DeepEquals(request.Schema, body["output_config"]!["format"]!["schema"]));
+        Assert.Equal("medium", body["output_config"]!["effort"]!.GetValue<string>());
+        Assert.Equal("default", body["fallbacks"]!.GetValue<string>());
+
+        foreach (var reason in new[] { "max_tokens", "schema_enforcement_failed" })
+            await Assert.ThrowsAsync<ModelOutputException>(() => RunAsync(new(HttpStatusCode.OK, Stream(reason, "{")), request: request));
+    }
+
+    [Fact]
     public async Task Costs_add_up_from_the_reported_usage()
     {
         var costs = new CostMeter(Settings);
@@ -124,7 +141,7 @@ public class ClaudeModelTests
             .GetSection("Models").Get<ModelSettings>();
         // Comparing numbers, not text: 2 and 2.00 are the same price.
         Assert.True(JsonNode.DeepEquals(Plain(Settings), Plain(read!)), "appsettings.json and ModelSettings.cs differ.");
-        static JsonNode Plain(ModelSettings settings) => JsonSerializer.SerializeToNode(new[] { settings.Suspect, settings.Clerk }
+        static JsonNode Plain(ModelSettings settings) => JsonSerializer.SerializeToNode(new[] { settings.Suspect, settings.Clerk, settings.Writer, settings.Reviewer, settings.Sleuth }
             .Select(c => new { c.Model, c.Effort, c.Thinking, c.Fallback, c.MaxTokens, Prices = new[] { (double)c.InputPrice, (double)c.OutputPrice, (double)c.CacheReadPrice, (double)c.CacheWritePrice } }))!;
     }
 }

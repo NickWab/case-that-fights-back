@@ -15,10 +15,31 @@ public sealed class ModelSettings
         InputPrice = 0.10m, OutputPrice = 0.50m, CacheReadPrice = 0.01m, CacheWritePrice = 0.125m,
     };
 
+    public ModelChoice Writer { get; init; } = new()
+    {
+        Model = "claude-opus-5-6", Effort = "medium", Fallback = "default", MaxTokens = 32000,
+        InputPrice = 4, OutputPrice = 20, CacheReadPrice = 0.20m, CacheWritePrice = 5,
+    };
+
+    public ModelChoice Reviewer { get; init; } = new()
+    {
+        Model = "claude-opus-5-6", Effort = "medium", Fallback = "default", MaxTokens = 32000,
+        InputPrice = 4, OutputPrice = 20, CacheReadPrice = 0.20m, CacheWritePrice = 5,
+    };
+
+    public ModelChoice Sleuth { get; init; } = new()
+    {
+        Model = "claude-sonnet-5-6", Effort = "low", Fallback = "default", MaxTokens = 6000,
+        InputPrice = 2, OutputPrice = 10, CacheReadPrice = 0.10m, CacheWritePrice = 2.50m,
+    };
+
     public ModelChoice For(ModelRole role) => role switch
     {
         ModelRole.Suspect => Suspect,
         ModelRole.Clerk => Clerk,
+        ModelRole.Writer => Writer,
+        ModelRole.Reviewer => Reviewer,
+        ModelRole.Sleuth => Sleuth,
         _ => throw new ArgumentOutOfRangeException(nameof(role)),
     };
 }
@@ -30,7 +51,7 @@ public sealed class ModelChoice
     public string Effort { get; set; } = "";
     /// <summary>False switches thinking off, for models that allow it.</summary>
     public bool Thinking { get; set; } = true;
-    /// <summary>Answers instead when the first model declines. Empty for none.</summary>
+    /// <summary>Answers instead when the first model declines: a model name, or "default" to let Claude choose. Empty for none.</summary>
     public string Fallback { get; set; } = "";
     public int MaxTokens { get; set; } = 4000;
     public decimal InputPrice { get; set; }

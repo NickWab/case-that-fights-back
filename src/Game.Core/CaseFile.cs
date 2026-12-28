@@ -17,7 +17,10 @@ public sealed record CaseFile(
     IReadOnlyList<Evidence> Evidence,
     AccusationOptions Accusation);
 
-public sealed record Setting(string Name, string Description);
+/// <param name="Scenery">The picture on the briefing. Cases saved before there was a choice have none.</param>
+public sealed record Setting(string Name, string Description, Scenery? Scenery = null);
+
+public enum Scenery { Observatory, Manor, Island, Ship, Theatre, Hotel, Abbey }
 
 public sealed record Victim(string Id, string Name, int Age, string Occupation, string Description);
 
@@ -131,7 +134,11 @@ public sealed record Evidence(
     RedHerring? RedHerring = null);
 
 /// <summary>The illustration to use.</summary>
-public enum EvidenceKind { Watch, Key, PhotoPlate, Receipt, StarPlate, BurnedPage, Prints, Weight, ScoreSheet, Letter }
+public enum EvidenceKind
+{
+    Watch, Key, PhotoPlate, Receipt, StarPlate, BurnedPage, Prints, Weight, ScoreSheet, Letter,
+    Glass, Button, Glove, Candle, Ledger, Ticket, Photograph, Bottle, Handkerchief, Boots, Tool, Jewel,
+}
 
 /// <summary>Something noticed only on close inspection.</summary>
 public sealed record EvidenceDetail(string Label, string Text, TimelineFact? Proves = null);
