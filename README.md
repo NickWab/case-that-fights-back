@@ -3,8 +3,9 @@
 A mobile-first detective game. Interrogate four suspects, examine the evidence, and accuse one of them.
 The design is in [PLAN.md](PLAN.md).
 
-**Status:** milestone 3 of 6. The hand-written sample case is playable from start to finish. With an API key the suspects
-are played by AI and answer anything you type. Without one they follow a script and only know certain topics.
+**Status:** milestone 5 of 6. Two hand-written cases come with the game. With an API key, AI also writes new cases, and
+the suspects answer anything you type. Without one, the hand-written cases are playable with scripted suspects who only
+know certain topics. What could come next is in [SUGGESTIONS.md](SUGGESTIONS.md) and [PRODUCTION.md](PRODUCTION.md).
 
 ## Setup
 
@@ -13,7 +14,7 @@ Install these two:
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Node.js 22 or newer](https://nodejs.org)
 
-### Turn on AI suspects (optional)
+### Turn on AI suspects and new cases (optional)
 
 1. Create an API key at [platform.claude.com](https://platform.claude.com) and add some credit. Set a low monthly
    spending limit too, because anyone on your Wi-Fi can open the game.
@@ -40,9 +41,12 @@ To play with the script even though a key is set, add `--Suspects scripted`. The
 | | |
 |---|---|
 | Scripted suspects | free |
+| Writing a new case | estimated $0.80 to $1.90, not measured on a real run yet. The game shows the estimate and asks first |
+| Fairness test | estimated $2.00. It shows the estimate and asks first |
 | AI suspects, about 60 questions | about $0.15 to $0.50; the first three real replies cost $0.0073 together, and later ones cost a little more as the conversation grows |
 
-The game logs what it has spent after every reply.
+The game logs what it has spent after every reply. Writing a case stops at `MaxCaseCost` in `appsettings.json` ($4.00).
+New cases are written by Claude Opus 5.6, which requires that Anthropic may keep the requests for 30 days.
 
 ## Play
 
@@ -55,6 +59,15 @@ It builds the game, starts it, and prints an address and a QR code. Open either 
 The first run downloads packages, so it needs the internet; after that the game works without it.
 
 To use another port, add `--Port 5090`.
+
+### New cases
+
+Tap **Write a new case** on the first screen and choose a place. It takes several minutes and carries on if you close the
+phone's browser, as long as the game keeps running on the computer. The game itself works out who was where, what each clue
+proves and how each lie breaks. AI then turns that into a story, code checks it, and a second AI reads it for plot holes. A
+story that can't be put right is thrown away, which still costs what was spent on it.
+
+Stuck? The button under the suspects gives a hint for 3 points.
 
 ### If the phone can't connect
 
@@ -95,9 +108,9 @@ drops, the game retries by itself, then offers a **Try again** button. A retry n
 
 ## Spoilers
 
-Files with `SPOILER` in their name contain solutions. That includes `cases/sample/truth.SPOILER.json`,
-`cases/sample/script.SPOILER.json` and `data/interview-check.SPOILER.log`, so avoid opening them (or browsing their
-commits) if you want to play the sample case. Saved games in `data/` can give things away too.
+Files with `SPOILER` in their name contain solutions. They are in every folder under `cases/` and `data/cases/`, and `data/`
+itself holds the notes from writing a case and the transcripts of the checks. Avoid opening them (or browsing their
+commits) if you want to play the case. Saved games in `data/` can give things away too.
 
 ## Development
 
@@ -105,9 +118,14 @@ commits) if you want to play the sample case. Saved games in `data/` can give th
 dotnet test                                                # all tests, no network or key needed
 dotnet run --project src/Game.Api -- validate cases/sample # "Valid", or error codes that give nothing away
 dotnet run --project src/Game.Api -- interview-check       # tests the real AI suspects; shows the cost and asks first
+dotnet run --project src/Game.Api -- fairness-test         # AI detectives play your newest case; shows the cost and asks first
 ```
 
 `interview-check` needs the API key. It asks every suspect ordinary questions and trick questions, breaks one lie each,
 and reports leaks, invented facts, waiting time and cost as numbers only.
+
+`fairness-test` sends five AI detectives through a case with 30 questions each. They can do only what a player can. It
+reports how many found the killer, questions used and clues missed, without naming anything. Add a folder name from
+`cases/` or `data/cases/` to choose a case, and `--Questions 20` to change the limit.
 
 For live reloading, run `dotnet run --project src/Game.Api` and, in `web/`, `npm run dev`.
