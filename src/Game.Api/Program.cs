@@ -1,38 +1,51 @@
-using System.Text.Json;
-using Game.Core;
-using Game.Core.Validation;
+using Game.Api;
+using Game.Core.Play;
 
-// Milestone 1 has only this developer command. The web server arrives in milestone 2.
-if (args is not ["validate", var path])
+if (args is ["validate", var path]) return ValidateCommand.Run(path);
+
+var builder = WebApplication.CreateBuilder(args);
+var settings = builder.Configuration;
+var port = settings.GetValue("Port", 5080);
+var cases = settings["Cases"] ?? "cases";
+
+builder.WebHost.ConfigureKestrel(kestrel =>
 {
-    Console.Error.WriteLine("Usage: dotnet run --project src/Game.Api -- validate <case folder>");
-    return 2;
-}
+    kestrel.ListenAnyIP(port);
+    kestrel.Limits.MaxRequestBodySize = 256 * 1024;
+    kestrel.AddServerHeader = false;
+});
+builder.Logging.AddFilter("Microsoft", LogLevel.Warning);
+builder.Services.ConfigureHttpJsonOptions(json => ApiJson.Configure(json.SerializerOptions));
+builder.Services.AddSingleton(services =>
+    new GameStore(settings["Data"] ?? "data", cases, services.GetRequiredService<ILogger<GameStore>>()));
+builder.Services.AddSingleton<ISuspectActor>(_ => new ScriptedActor(
+    Script.Read(File.ReadAllText(Path.Combine(cases, "sample", Script.FileName))),
+    TimeSpan.FromMilliseconds(settings.GetValue("WordDelayMs", 45))));
+builder.Services.AddSingleton<TurnRunner>();
 
-var truthPath = Path.Combine(path, CaseJson.TruthFileName);
-if (!File.Exists(truthPath))
+var app = builder.Build();
+app.Services.GetRequiredService<GameStore>();
+
+app.Use(async (context, next) =>
 {
-    Console.Error.WriteLine($"No {CaseJson.TruthFileName} in {path}.");
-    return 2;
-}
-
-CaseFile file;
-try
+    var headers = context.Response.Headers;
+    headers.ContentSecurityPolicy = "default-src 'self'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'";
+    headers.XContentTypeOptions = "nosniff";
+    headers["Referrer-Policy"] = "no-referrer";
+    await next();
+});
+app.UseDefaultFiles();
+app.UseStaticFiles(new StaticFileOptions
 {
-    file = CaseJson.Read(File.ReadAllText(truthPath));
-}
-catch (JsonException error)
-{
-    // Only the position is printed: the message itself could quote the case.
-    Console.Error.WriteLine($"The case file is not valid JSON for a case (line {error.LineNumber + 1}).");
-    return 1;
-}
+    // Built files have hashed names and never change. The page itself is always checked.
+    OnPrepareResponse = file => file.Context.Response.Headers.CacheControl =
+        file.Context.Request.Path.StartsWithSegments("/assets") ? "public, max-age=31536000, immutable" : "no-cache",
+});
+app.MapGame();
+app.MapFallbackToFile("index.html");
+if (!app.Environment.IsEnvironment("Testing")) app.Lifetime.ApplicationStarted.Register(() => PhoneAddress.Print(port));
+app.Run();
+return 0;
 
-var result = CaseValidator.Validate(file);
-Console.WriteLine($"{path}: {result.SafeSummary()}");
-if (result.IsValid) return 0;
-
-const string logName = "validation.SPOILER.log";
-File.WriteAllLines(Path.Combine(path, logName), result.Issues.Select(i => $"{i.Code}: {i.Detail}"));
-Console.WriteLine($"Details, which give the solution away, are in {logName}.");
-return 1;
+/// <summary>Visible to the tests.</summary>
+public partial class Program;

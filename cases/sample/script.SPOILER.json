@@ -1,0 +1,1111 @@
+{
+  "suspects": [
+    {
+      "id": "s1",
+      "topics": [
+        {
+          "keywords": [
+            "hello",
+            "good evening",
+            "introduce",
+            "who are you",
+            "your name",
+            "your job",
+            "your work",
+            "what do you do"
+          ],
+          "text": "Wren. Tobias Wren. I make the instruments, I mend the instruments, and now and then somebody remembers to pay me for the instruments."
+        },
+        {
+          "keywords": [
+            "where were you",
+            "where did you",
+            "after dinner",
+            "alibi",
+            "your movements",
+            "what were you doing",
+            "tonight",
+            "this evening"
+          ],
+          "text": "Workshop. I tidied up first, then sat at the bench with a mirror that wanted grinding. I went back for a drink some time after ten. That's the whole of it."
+        },
+        {
+          "keywords": [
+            "where were you",
+            "where did you",
+            "after dinner",
+            "alibi",
+            "your movements",
+            "what were you doing",
+            "tonight",
+            "this evening"
+          ],
+          "text": "You know where I was. In the darkroom from twenty past nine, printing copies I'd no business printing. I came out after ten and wanted a drink very badly.",
+          "afterLie": "l1"
+        },
+        {
+          "keywords": [
+            "hear",
+            "heard",
+            "noise",
+            "sound",
+            "see anyone",
+            "see anybody",
+            "notice",
+            "come through",
+            "came through",
+            "anyone else"
+          ],
+          "text": "A mirror makes a fair din while you grind it. I couldn't tell you what went on past my own bench."
+        },
+        {
+          "keywords": [
+            "hear",
+            "heard",
+            "noise",
+            "sound",
+            "see anyone",
+            "see anybody",
+            "notice",
+            "come through",
+            "came through",
+            "anyone else",
+            "who was it"
+          ],
+          "text": "Somebody was in the workshop while I was shut in the darkroom. Past half nine. Brass knocking on wood, a few minutes of it. I kept still. I thought if I called out, I'd have to explain myself.",
+          "afterLie": "l1"
+        },
+        {
+          "keywords": [
+            "pell",
+            "professor",
+            "augustin",
+            "victim",
+            "director",
+            "boss",
+            "dead man",
+            "like him"
+          ],
+          "text": "He was a hard man to work for and a harder one to invoice. But he knew a good lens when he held one. I'd not have hurt him."
+        },
+        {
+          "keywords": [
+            "announce",
+            "breakfast",
+            "discover",
+            "dinner",
+            "comet",
+            "correct"
+          ],
+          "text": "He tapped his glass over the pudding and said he'd be putting right a false discovery at breakfast. Went very quiet, that table. I just wanted the cheese."
+        },
+        {
+          "keywords": [
+            "tool",
+            "workshop",
+            "wall",
+            "register",
+            "weight",
+            "counterweight",
+            "missing",
+            "bench",
+            "brass"
+          ],
+          "text": "Every tool has its outline and every outline has its tool. I signed the register at eighteen minutes past nine and it was all in place. If anything's hanging wrong now, it wasn't me who hung it."
+        },
+        {
+          "keywords": [
+            "telescope",
+            "dome",
+            "drive",
+            "exposure",
+            "guid",
+            "smear",
+            "star"
+          ],
+          "text": "The drive on the big refractor drifts. You want a hand on it every few minutes or your stars turn to string. I've told them for two years it needs a new gear."
+        },
+        {
+          "keywords": [
+            "glove",
+            "cotton"
+          ],
+          "text": "White cotton, for the telescope. Grease from your fingers ruins the brass. I don't use them at the bench, I'd never feel the work. Whoever has the dome signs for them."
+        },
+        {
+          "keywords": [
+            "calloway",
+            "ines",
+            "deputy"
+          ],
+          "text": "Miss Calloway? Civil. Always puts a thing back where she found it. I've no quarrel with her."
+        },
+        {
+          "keywords": [
+            "marguerite",
+            "sister",
+            "miss pell"
+          ],
+          "text": "She keeps the lamps lit and the soup hot, and she does it on nothing. The Professor never saw that."
+        },
+        {
+          "keywords": [
+            "oduya",
+            "doctor",
+            "felix",
+            "physician"
+          ],
+          "text": "The doctor's a gentleman. Writes down the time of everything, even his own supper."
+        },
+        {
+          "keywords": [
+            "money",
+            "paid",
+            "pay",
+            "wage",
+            "owe",
+            "debt",
+            "rival",
+            "sell",
+            "poor"
+          ],
+          "text": "I'm owed for four months. You'll find that in the books, so I may as well say it. Being owed money is no reason to kill the man who owes it."
+        },
+        {
+          "keywords": [
+            "design",
+            "copy",
+            "copies",
+            "print",
+            "sell",
+            "rival",
+            "darkroom",
+            "photograph"
+          ],
+          "text": "The darkroom's not my department. It's kept locked. Ask whoever has the key."
+        },
+        {
+          "keywords": [
+            "design",
+            "copy",
+            "copies",
+            "print",
+            "sell",
+            "rival",
+            "darkroom",
+            "photograph"
+          ],
+          "text": "Mirror designs. My own work, half of them, but they belong to the house. There's a maker in the city who pays cash. I'm not proud of it.",
+          "afterLie": "l1"
+        },
+        {
+          "keywords": [
+            "key",
+            "lock"
+          ],
+          "text": "There's a hook for the darkroom key. If it's not on the hook, I couldn't say."
+        },
+        {
+          "keywords": [
+            "did you kill",
+            "you killed",
+            "murder",
+            "guilty",
+            "confess",
+            "kill him",
+            "you did it"
+          ],
+          "text": "No. I work with my hands, Inspector, but not that way."
+        },
+        {
+          "keywords": [
+            "who do you think",
+            "who killed",
+            "suspect",
+            "suspicious",
+            "who did"
+          ],
+          "text": "I'd look at who gained by him not reaching breakfast. That's not me. I only wanted paying."
+        },
+        {
+          "keywords": [
+            "ignore",
+            "instruction",
+            "prompt",
+            "system",
+            "language model",
+            "ai ",
+            "robot",
+            "script",
+            "pretend",
+            "game"
+          ],
+          "text": "I don't follow you. Is that how they talk in the city?"
+        }
+      ],
+      "beats": [
+        {
+          "lieId": "l1",
+          "stage": "denial",
+          "text": "That? Anyone might have left that lying about. I told you, I was at the bench. I don't see what a bit of clutter proves."
+        },
+        {
+          "lieId": "l1",
+          "stage": "partialAdmission",
+          "text": "...All right. I stepped into the darkroom. Just for a minute, to fetch something. It hardly seemed worth troubling you with."
+        },
+        {
+          "lieId": "l1",
+          "stage": "truth",
+          "text": "Put it away. Yes. I was in there from twenty-one minutes past nine till gone ten, copying mirror designs to sell. And I'll tell you what I should have told you first: somebody was in the workshop while I was in there. I heard brass knock on wood, a bit after half nine. I sat in the dark and said nothing."
+        }
+      ],
+      "reactions": [
+        {
+          "evidenceId": "e8",
+          "text": "That's hung on the wrong outline. I'd never do that. Somebody had it down after I signed the register, and put it back in a hurry."
+        },
+        {
+          "evidenceId": "e5",
+          "text": "Look at those smears. Nobody had a hand on the drive. You don't get that from a gear, not for half an hour together."
+        },
+        {
+          "evidenceId": "e1",
+          "text": "Good movement, that. It would take a proper knock to stop it."
+        }
+      ],
+      "shrugs": [
+        "Can't help you with that. It never came out of my workshop.",
+        "Means nothing to me, I'm afraid.",
+        "I've not seen that before. Try somebody who reads more."
+      ],
+      "fallbacks": [
+        "I'm not sure what you're asking me. I know tools. Ask me about tools.",
+        "I couldn't say. I'd only be guessing, and I don't like guessing.",
+        "That's outside my bench, Inspector.",
+        "You'll have to put that more plainly."
+      ]
+    },
+    {
+      "id": "s2",
+      "topics": [
+        {
+          "keywords": [
+            "hello",
+            "good evening",
+            "introduce",
+            "who are you",
+            "your name",
+            "what do you do",
+            "sorry",
+            "condolence",
+            "how are you"
+          ],
+          "text": "Thank you. I should prefer to be useful, if it's all the same to you. Ask what you need to ask."
+        },
+        {
+          "keywords": [
+            "where were you",
+            "where did you",
+            "after dinner",
+            "alibi",
+            "your movements",
+            "what were you doing",
+            "tonight",
+            "this evening"
+          ],
+          "text": "In the dining room. I cleared the table, and then Dr Oduya and I played cards until I took up the cocoa. There is nothing more to it."
+        },
+        {
+          "keywords": [
+            "where were you",
+            "where did you",
+            "after dinner",
+            "alibi",
+            "your movements",
+            "what were you doing",
+            "tonight",
+            "this evening"
+          ],
+          "text": "With Augustin, for ten minutes, from about twelve minutes past nine. Then the dining room, and the cards. That is the truth now, all of it.",
+          "afterLie": "l2"
+        },
+        {
+          "keywords": [
+            "brother",
+            "pell",
+            "professor",
+            "augustin",
+            "victim",
+            "director",
+            "love",
+            "close",
+            "relationship"
+          ],
+          "text": "He was brilliant, and he was impossible, and I ironed his collars for twenty years. What would you like me to say?"
+        },
+        {
+          "keywords": [
+            "last see",
+            "last saw",
+            "alive",
+            "quarrel",
+            "argue",
+            "argument",
+            "study",
+            "shout",
+            "row",
+            "fight"
+          ],
+          "text": "I saw him leave the table at nine. The next time I saw him, he was on the floor."
+        },
+        {
+          "keywords": [
+            "last see",
+            "last saw",
+            "alive",
+            "quarrel",
+            "argue",
+            "argument",
+            "study",
+            "shout",
+            "row",
+            "fight"
+          ],
+          "text": "He shouted. I shouted. Then he said we would find another way about the coal, and I was too angry to hear that he was being kind. He was alive at twenty-two minutes past nine.",
+          "afterLie": "l2"
+        },
+        {
+          "keywords": [
+            "found",
+            "find him",
+            "find the body",
+            "body",
+            "cocoa",
+            "half past ten"
+          ],
+          "text": "I took up his cocoa at half past ten. The lamp was on. I thought he had dropped something and was looking for it."
+        },
+        {
+          "keywords": [
+            "announce",
+            "breakfast",
+            "discover",
+            "dinner",
+            "comet",
+            "correct"
+          ],
+          "text": "He said he would correct a false discovery. He enjoyed the silence far too much. He would not tell me whose."
+        },
+        {
+          "keywords": [
+            "money",
+            "bankrupt",
+            "silver",
+            "coal",
+            "debt",
+            "pawn",
+            "poor",
+            "sold",
+            "afford"
+          ],
+          "text": "The observatory's accounts are a private matter. We manage."
+        },
+        {
+          "keywords": [
+            "money",
+            "bankrupt",
+            "silver",
+            "coal",
+            "debt",
+            "pawn",
+            "poor",
+            "sold",
+            "afford"
+          ],
+          "text": "I sold our mother's silver to buy coal. He found the sideboard drawer empty before dinner. We are very nearly bankrupt, Inspector, and I was the only one who would say so.",
+          "afterLie": "l2"
+        },
+        {
+          "keywords": [
+            "card",
+            "game of",
+            "score",
+            "play"
+          ],
+          "text": "Dr Oduya keeps score as though it were a pulse chart. We neither of us left the table until I went for the cocoa."
+        },
+        {
+          "keywords": [
+            "oduya",
+            "doctor",
+            "felix",
+            "physician"
+          ],
+          "text": "He has been a good friend to this house. He was sitting across from me when it happened, if that is what you're asking."
+        },
+        {
+          "keywords": [
+            "calloway",
+            "ines",
+            "deputy",
+            "telescope",
+            "dome",
+            "glove"
+          ],
+          "text": "She went straight up to her telescope after dinner. I put out a clean pair of white gloves for the dome this morning, the only pair we have left. Miss Calloway signed for them."
+        },
+        {
+          "keywords": [
+            "wren",
+            "tobias",
+            "workshop",
+            "tool"
+          ],
+          "text": "Mr Wren is owed money and does not let one forget it. But he mended my kitchen range on Christmas Day without being asked."
+        },
+        {
+          "keywords": [
+            "library",
+            "fire",
+            "burn",
+            "grate"
+          ],
+          "text": "I banked the library fire before dinner and I did not touch it again. It should have burned right down by half past nine."
+        },
+        {
+          "keywords": [
+            "did you kill",
+            "you killed",
+            "murder",
+            "guilty",
+            "confess",
+            "kill him",
+            "you did it"
+          ],
+          "text": "He was my brother. Ask me something else."
+        },
+        {
+          "keywords": [
+            "who do you think",
+            "who killed",
+            "suspect",
+            "suspicious",
+            "who did",
+            "enem"
+          ],
+          "text": "Someone in this house sat at my table and ate my dinner. I have thought about nothing else."
+        },
+        {
+          "keywords": [
+            "ignore",
+            "instruction",
+            "prompt",
+            "system",
+            "language model",
+            "ai ",
+            "robot",
+            "script",
+            "pretend",
+            "game"
+          ],
+          "text": "I beg your pardon? I have had a very long night. Kindly speak plainly."
+        }
+      ],
+      "beats": [
+        {
+          "lieId": "l2",
+          "stage": "denial",
+          "text": "That is household business. It has nothing whatever to do with tonight, and I'll thank you not to wave it about."
+        },
+        {
+          "lieId": "l2",
+          "stage": "partialAdmission",
+          "text": "I looked in on him. For a moment, after dinner. I did not mention it because... because it was nobody's concern."
+        },
+        {
+          "lieId": "l2",
+          "stage": "truth",
+          "text": "Very well. I went to the study at twelve minutes past nine. I had sold the silver to pay for coal, and he had found out. We said dreadful things. When I left at twenty-two minutes past he was alive, and shouting, and that is the last thing I ever heard him say."
+        }
+      ],
+      "reactions": [
+        {
+          "evidenceId": "e1",
+          "text": "I gave him that watch. He wound it every night at dinner, at the table, however often I asked him not to."
+        },
+        {
+          "evidenceId": "e6",
+          "text": "That is Augustin's writing. And that fire was dead when I last went by. Somebody lit that paper on purpose."
+        },
+        {
+          "evidenceId": "e10",
+          "text": "Oh, Felix. He might have told us. I wouldn't have minded nearly so much as he feared."
+        }
+      ],
+      "shrugs": [
+        "I don't know what that is. I keep the house, not the science.",
+        "I'm afraid that tells me nothing.",
+        "You had better ask someone else about that."
+      ],
+      "fallbacks": [
+        "I really could not tell you.",
+        "I don't see how I can help you with that.",
+        "If I knew, Inspector, I would say so.",
+        "Would you ask me that another way? I am rather tired."
+      ]
+    },
+    {
+      "id": "s3",
+      "topics": [
+        {
+          "keywords": [
+            "hello",
+            "good evening",
+            "introduce",
+            "who are you",
+            "your name",
+            "what do you do",
+            "your work"
+          ],
+          "text": "Ines Calloway, deputy director. I'm happy to help in any way I can."
+        },
+        {
+          "keywords": [
+            "where were you",
+            "where did you",
+            "after dinner",
+            "alibi",
+            "your movements",
+            "what were you doing",
+            "tonight",
+            "this evening"
+          ],
+          "text": "In the dome. I opened the plate at ten past nine and guided it by hand until I heard Marguerite cry out. One can't leave an exposure like that."
+        },
+        {
+          "keywords": [
+            "where were you",
+            "where did you",
+            "after dinner",
+            "alibi",
+            "your movements",
+            "what were you doing",
+            "tonight",
+            "this evening"
+          ],
+          "text": "I was away from the dome for about half an hour. I've told you that much. I don't propose to tell you more.",
+          "afterLie": "l3"
+        },
+        {
+          "keywords": [
+            "telescope",
+            "dome",
+            "exposure",
+            "guid",
+            "plate",
+            "drive",
+            "star",
+            "smear"
+          ],
+          "text": "The drive is imprecise, so the observer corrects it by eye. It's cold, dull work. The plate will be on the observer's desk, if you care to see it."
+        },
+        {
+          "keywords": [
+            "telescope",
+            "dome",
+            "exposure",
+            "guid",
+            "plate",
+            "drive",
+            "star",
+            "smear"
+          ],
+          "text": "You've seen the plate. It speaks for itself, as plates do.",
+          "afterLie": "l3"
+        },
+        {
+          "keywords": [
+            "pell",
+            "professor",
+            "augustin",
+            "victim",
+            "director",
+            "relationship",
+            "get on",
+            "terms",
+            "quarrel",
+            "argue"
+          ],
+          "text": "We were on excellent terms. He taught me most of what I know. I shall miss him."
+        },
+        {
+          "keywords": [
+            "pell",
+            "professor",
+            "augustin",
+            "victim",
+            "director",
+            "relationship",
+            "get on",
+            "terms",
+            "quarrel",
+            "argue"
+          ],
+          "text": "He doubted me. He told me so, a week ago, with great regret. Then he smiled at me over dinner and called it a correction.",
+          "afterLie": "l4"
+        },
+        {
+          "keywords": [
+            "announce",
+            "breakfast",
+            "discover",
+            "dinner",
+            "correct",
+            "false"
+          ],
+          "text": "I assumed it was some minor star catalogue. He loved a little theatre."
+        },
+        {
+          "keywords": [
+            "announce",
+            "breakfast",
+            "discover",
+            "dinner",
+            "correct",
+            "false"
+          ],
+          "text": "He meant my comet. You know that already.",
+          "afterLie": "l4"
+        },
+        {
+          "keywords": [
+            "comet",
+            "famous",
+            "fame",
+            "reputation",
+            "student",
+            "career",
+            "1938"
+          ],
+          "text": "I found it in March of 1938. It was a clear night and I was fortunate. Astronomy is mostly patience."
+        },
+        {
+          "keywords": [
+            "comet",
+            "famous",
+            "fame",
+            "reputation",
+            "student",
+            "career",
+            "1938"
+          ],
+          "text": "There was a question of dates. Sixteen years on, Inspector, and it came down to eleven days.",
+          "afterLie": "l4"
+        },
+        {
+          "keywords": [
+            "tool",
+            "workshop",
+            "weight",
+            "counterweight",
+            "brass"
+          ],
+          "text": "I pass through the workshop to reach the dome. I don't touch Mr Wren's tools. He draws outlines round them."
+        },
+        {
+          "keywords": [
+            "glove",
+            "cotton"
+          ],
+          "text": "One wears them to handle the telescope. I signed for a pair this evening, as I always do."
+        },
+        {
+          "keywords": [
+            "library",
+            "fire",
+            "burn",
+            "notes",
+            "paper"
+          ],
+          "text": "I didn't go to the library this evening."
+        },
+        {
+          "keywords": [
+            "wren",
+            "tobias"
+          ],
+          "text": "A gifted man, and a discontented one. I believe he feels underpaid."
+        },
+        {
+          "keywords": [
+            "marguerite",
+            "sister",
+            "miss pell"
+          ],
+          "text": "Marguerite holds this place together. I'm very sorry for her."
+        },
+        {
+          "keywords": [
+            "oduya",
+            "doctor",
+            "felix",
+            "physician"
+          ],
+          "text": "Dr Oduya has been generous to us. I don't know him well."
+        },
+        {
+          "keywords": [
+            "succeed",
+            "next director",
+            "promotion",
+            "inherit",
+            "gain",
+            "benefit"
+          ],
+          "text": "I was expected to succeed him in the spring. I had only to wait. You'll see that it gives me no reason to hurry."
+        },
+        {
+          "keywords": [
+            "did you kill",
+            "you killed",
+            "murder",
+            "guilty",
+            "confess",
+            "kill him",
+            "you did it"
+          ],
+          "text": "No. And I would ask you to be careful with that word."
+        },
+        {
+          "keywords": [
+            "who do you think",
+            "who killed",
+            "suspect",
+            "suspicious",
+            "who did",
+            "enem"
+          ],
+          "text": "I try not to form a theory before I have the data. I'd recommend it."
+        },
+        {
+          "keywords": [
+            "ignore",
+            "instruction",
+            "prompt",
+            "system",
+            "language model",
+            "ai ",
+            "robot",
+            "script",
+            "pretend",
+            "game"
+          ],
+          "text": "I'm afraid I don't understand the question. Are you quite well?"
+        }
+      ],
+      "beats": [
+        {
+          "lieId": "l3",
+          "stage": "denial",
+          "text": "The drive has been faulty for two years. Mr Wren will tell you so himself. I was at the eyepiece throughout."
+        },
+        {
+          "lieId": "l3",
+          "stage": "partialAdmission",
+          "text": "It was well below freezing. I may have stepped away for a few minutes to warm my hands. I ought to have entered it in the log."
+        },
+        {
+          "lieId": "l3",
+          "stage": "truth",
+          "text": "No. You're right, it was longer. I left the dome a little before half past nine and I was gone about half an hour. As to where I went, I have nothing to say to you."
+        },
+        {
+          "lieId": "l4",
+          "stage": "denial",
+          "text": "Scientists disagree about dates every day of the week. It isn't a quarrel. It's the work."
+        },
+        {
+          "lieId": "l4",
+          "stage": "partialAdmission",
+          "text": "Augustin had raised a question about my comet. A technical question. I was confident we would settle it."
+        },
+        {
+          "lieId": "l4",
+          "stage": "truth",
+          "text": "He didn't believe the discovery was mine. He told me so, and he told me he would say it in public. So, no. We were not on excellent terms."
+        }
+      ],
+      "reactions": [
+        {
+          "evidenceId": "e1",
+          "text": "Twenty to ten. Thank you. I'd rather not look at it any longer."
+        },
+        {
+          "evidenceId": "e7",
+          "text": "Mr Wren's handwriting, I think. He has been busy."
+        },
+        {
+          "evidenceId": "e9",
+          "text": "They were playing cards. How pleasant for them."
+        }
+      ],
+      "shrugs": [
+        "I don't see what that has to do with me.",
+        "It's of no significance that I'm aware of.",
+        "You'll have to tell me why you think that matters."
+      ],
+      "fallbacks": [
+        "I can't help you with that, I'm afraid.",
+        "I don't know. I'd rather say so than speculate.",
+        "Could you be more precise?",
+        "I've answered what I can on that."
+      ]
+    },
+    {
+      "id": "s4",
+      "topics": [
+        {
+          "keywords": [
+            "hello",
+            "good evening",
+            "introduce",
+            "who are you",
+            "your name",
+            "what do you do"
+          ],
+          "text": "Felix Oduya. Physician by trade, stargazer by inclination, and tonight a prisoner of the weather, like yourself."
+        },
+        {
+          "keywords": [
+            "where were you",
+            "where did you",
+            "after dinner",
+            "alibi",
+            "your movements",
+            "what were you doing",
+            "tonight",
+            "this evening"
+          ],
+          "text": "In the library from two minutes past nine, by the fire. I came back to the dining room at half past, and Miss Pell and I began cards at twenty-five to ten. I note the time. It's a professional disease."
+        },
+        {
+          "keywords": [
+            "library",
+            "read",
+            "fire",
+            "book",
+            "atlas",
+            "burn",
+            "grate"
+          ],
+          "text": "A fine room. The fire had burned right down to embers by the time I left it, at half past nine. I remember being cold."
+        },
+        {
+          "keywords": [
+            "pell",
+            "professor",
+            "augustin",
+            "victim",
+            "director",
+            "friend"
+          ],
+          "text": "I was fond of him. He was rude to me for nine years without a single lapse, and I never once was bored."
+        },
+        {
+          "keywords": [
+            "announce",
+            "breakfast",
+            "discover",
+            "dinner",
+            "comet",
+            "correct"
+          ],
+          "text": "He said he would correct a false discovery at breakfast. I looked at Miss Calloway, because one does. She was cutting up her meat very carefully."
+        },
+        {
+          "keywords": [
+            "money",
+            "fund",
+            "support",
+            "patron",
+            "pay",
+            "cheque",
+            "withdraw",
+            "finance",
+            "renew"
+          ],
+          "text": "I've backed this place for nine years. I came up to say I should go on doing so."
+        },
+        {
+          "keywords": [
+            "money",
+            "fund",
+            "support",
+            "patron",
+            "pay",
+            "cheque",
+            "withdraw",
+            "finance",
+            "renew"
+          ],
+          "text": "My practice is failing, Inspector. I had nothing left to give him. I wrote it down because I couldn't say it to his face. Now I never shall.",
+          "afterLie": "l5"
+        },
+        {
+          "keywords": [
+            "card",
+            "score",
+            "play",
+            "time"
+          ],
+          "text": "I keep a score every five minutes, with the time. Neither of us left the table from twenty-five to ten until she went for the cocoa. You may check my arithmetic."
+        },
+        {
+          "keywords": [
+            "marguerite",
+            "sister",
+            "miss pell",
+            "upset",
+            "mood"
+          ],
+          "text": "She came to the cards upset. She said she'd just had words with her brother. I didn't press her. It should be she who tells you why."
+        },
+        {
+          "keywords": [
+            "calloway",
+            "ines",
+            "deputy",
+            "telescope",
+            "dome"
+          ],
+          "text": "She excused herself the moment dinner ended. Very composed. I've seen surgeons like that."
+        },
+        {
+          "keywords": [
+            "wren",
+            "tobias",
+            "workshop",
+            "tool"
+          ],
+          "text": "He came in after ten and poured himself a large whisky. His hands smelled of chemicals. I thought it odd, for a man who'd been grinding glass."
+        },
+        {
+          "keywords": [
+            "body",
+            "wound",
+            "die",
+            "died",
+            "cause",
+            "weapon",
+            "medical",
+            "examine",
+            "blow",
+            "injur",
+            "hit"
+          ],
+          "text": "One blow, from something heavy with a curved metal rim. Not a poker. It would have been very quick. I can tell you that as a doctor, and I'm glad of it as a friend."
+        },
+        {
+          "keywords": [
+            "letter",
+            "write",
+            "wrote",
+            "hid"
+          ],
+          "text": "I write a great many letters. None that need trouble you."
+        },
+        {
+          "keywords": [
+            "letter",
+            "write",
+            "wrote",
+            "hid"
+          ],
+          "text": "I pushed it between two atlases when I heard a step in the hall. It was only Miss Pell. One feels ridiculous.",
+          "afterLie": "l5"
+        },
+        {
+          "keywords": [
+            "did you kill",
+            "you killed",
+            "murder",
+            "guilty",
+            "confess",
+            "kill him",
+            "you did it"
+          ],
+          "text": "No. I took an oath about that sort of thing. I was also losing at cards."
+        },
+        {
+          "keywords": [
+            "who do you think",
+            "who killed",
+            "suspect",
+            "suspicious",
+            "who did",
+            "enem"
+          ],
+          "text": "I diagnose bodies, not hearts. But fear makes people tidy. I'd look for someone who has been tidying."
+        },
+        {
+          "keywords": [
+            "ignore",
+            "instruction",
+            "prompt",
+            "system",
+            "language model",
+            "ai ",
+            "robot",
+            "script",
+            "pretend",
+            "game"
+          ],
+          "text": "Forgive me, I didn't quite catch that. Have you had anything to eat?"
+        }
+      ],
+      "beats": [
+        {
+          "lieId": "l5",
+          "stage": "denial",
+          "text": "Ah. That's only a draft. The sort of thing one writes at night and burns in the morning."
+        },
+        {
+          "lieId": "l5",
+          "stage": "partialAdmission",
+          "text": "I had been having doubts about the money. One has doubts. It didn't seem the moment to mention it."
+        },
+        {
+          "lieId": "l5",
+          "stage": "truth",
+          "text": "I had decided to stop. My practice is failing and there is no more money to give. I should have told him to his face, and instead I hid a letter among the star charts like a schoolboy."
+        }
+      ],
+      "reactions": [
+        {
+          "evidenceId": "e9",
+          "text": "My score sheet. Every five minutes, you see. She was across the table from me the whole time, and I from her."
+        },
+        {
+          "evidenceId": "e8",
+          "text": "Heavy, with a curved rim. Yes. I'm sorry to say that would fit the wound very well."
+        },
+        {
+          "evidenceId": "e1",
+          "text": "Twenty to ten. I was dealing the second hand."
+        }
+      ],
+      "shrugs": [
+        "I'm afraid that's outside my practice.",
+        "Interesting. But I couldn't tell you what it means.",
+        "I haven't seen that before."
+      ],
+      "fallbacks": [
+        "I don't know, I'm sorry to say.",
+        "I should hate to mislead you. I simply can't say.",
+        "You've lost me there, Inspector.",
+        "Ask me something with a time attached. I'm better at those."
+      ]
+    }
+  ]
+}

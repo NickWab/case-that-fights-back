@@ -1,4 +1,5 @@
 using Game.Core;
+using Game.Core.Play;
 
 namespace Game.Tests;
 
@@ -8,8 +9,9 @@ namespace Game.Tests;
 /// </summary>
 internal static class Sample
 {
-    public static readonly string Json =
-        File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "sample", CaseJson.TruthFileName));
+    public static readonly string CasesFolder = Path.Combine(AppContext.BaseDirectory, "cases");
+    public static readonly string Json = File.ReadAllText(Path.Combine(CasesFolder, "sample", CaseJson.TruthFileName));
+    public static readonly string ScriptJson = File.ReadAllText(Path.Combine(CasesFolder, "sample", Script.FileName));
 
     public static CaseFile Load() => CaseJson.Read(Json);
 

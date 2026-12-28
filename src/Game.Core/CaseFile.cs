@@ -11,6 +11,7 @@ public sealed record CaseFile(
     FloorPlan FloorPlan,
     Victim Victim,
     IReadOnlyList<string> OpeningFacts,
+    IReadOnlyList<TimelineFact> OpeningTimeline,
     Truth Truth,
     IReadOnlyList<Suspect> Suspects,
     IReadOnlyList<Evidence> Evidence,
@@ -22,7 +23,11 @@ public sealed record Victim(string Id, string Name, int Age, string Occupation, 
 
 // ---- Place -----------------------------------------------------------------------------------
 
-public sealed record Room(string Id, string Name, string Description, IReadOnlyList<Spot> Spots, RoomLock? Lock = null);
+public sealed record Room(
+    string Id, string Name, string Description, RoomPlan Plan, IReadOnlyList<Spot> Spots, RoomLock? Lock = null);
+
+/// <summary>Where the room is drawn on the map, in grid squares.</summary>
+public sealed record RoomPlan(int X, int Y, int Width, int Height);
 
 /// <summary>Something in a room the player can search. <paramref name="NothingFound"/> is shown when it holds no evidence.</summary>
 public sealed record Spot(string Id, string Name, string NothingFound);
@@ -52,6 +57,9 @@ public sealed record Movement(string PersonId, string RoomId, ClockTime From, Cl
 public sealed record TruthEvent(
     string Id, ClockTime From, ClockTime To, string RoomId, IReadOnlyList<string> People, string Description);
 
+/// <summary>A proven entry for the player's timeline, once whatever carries it is discovered.</summary>
+public sealed record TimelineFact(ClockTime From, ClockTime To, string Text, string EventId);
+
 // ---- Suspects --------------------------------------------------------------------------------
 
 public sealed record Suspect(
@@ -60,11 +68,23 @@ public sealed record Suspect(
     int Age,
     string Occupation,
     string PublicFacts,
+    Look Look,
     string Personality,
     string OpeningStatement,
     IReadOnlyList<Claim> Claims,
     IReadOnlyList<Knowledge> Knowledge,
     IReadOnlyList<Lie> Lies);
+
+/// <summary>Features the portrait is drawn from. Never related to guilt.</summary>
+public sealed record Look(
+    FaceShape Face, int Skin, HairStyle Hair, HairColour HairColour, Outfit Outfit,
+    bool Glasses = false, FacialHair FacialHair = FacialHair.None, bool Lined = false);
+
+public enum FaceShape { Oval, Square, Long, Round }
+public enum HairStyle { Cropped, SidePart, Receding, Bun, Waves, Bob }
+public enum HairColour { Black, Brown, Auburn, Grey, White }
+public enum FacialHair { None, Moustache, Beard }
+public enum Outfit { WorkShirt, HighCollar, Turtleneck, SuitAndTie, Shawl }
 
 /// <summary>Something said in the opening statement. Place and time are given together or not at all.</summary>
 public sealed record Claim(string Id, string Text, string? RoomId = null, ClockTime? From = null, ClockTime? To = null);
@@ -81,7 +101,8 @@ public sealed record Lie(
     string Reason,
     IReadOnlyList<string> TruthEventIds,
     IReadOnlyList<string> ExposedBy,
-    LieStages Stages);
+    LieStages Stages,
+    IReadOnlyList<TimelineFact> Proves);
 
 public sealed record LieStages(string Denial, string PartialAdmission, string Truth);
 
@@ -90,6 +111,7 @@ public sealed record LieStages(string Denial, string PartialAdmission, string Tr
 public sealed record Evidence(
     string Id,
     string Name,
+    EvidenceKind Kind,
     string Description,
     IReadOnlyList<EvidenceDetail> Details,
     Obtain Obtain,
@@ -97,7 +119,11 @@ public sealed record Evidence(
     IReadOnlyList<Finding> Findings,
     RedHerring? RedHerring = null);
 
-public sealed record EvidenceDetail(string Label, string Text);
+/// <summary>The illustration to use.</summary>
+public enum EvidenceKind { Watch, Key, PhotoPlate, Receipt, StarPlate, BurnedPage, Prints, Weight, ScoreSheet, Letter }
+
+/// <summary>Something noticed only on close inspection.</summary>
+public sealed record EvidenceDetail(string Label, string Text, TimelineFact? Proves = null);
 
 public enum ObtainBy { OnFile, Search, Inspect, BrokenLie }
 

@@ -1,0 +1,135 @@
+using System.Text.Json;
+using Game.Core;
+using Game.Core.Play;
+
+namespace Game.Api;
+
+public sealed record StartRequest(string ActionId);
+public sealed record SearchRequest(string ActionId, string SpotId);
+public sealed record InspectRequest(string ActionId, string EvidenceId, int Detail);
+
+/// <summary>One line of a streamed reply. Text pieces, then exactly one of View or Error.</summary>
+public sealed record StreamLine(string? Text = null, PlayerView? View = null, string? Error = null);
+
+public static class Endpoints
+{
+    public static void MapGame(this WebApplication app)
+    {
+        var api = app.MapGroup("/api").AddEndpointFilter(async (context, next) =>
+        {
+            context.HttpContext.Response.Headers.CacheControl = "no-store";
+            try
+            {
+                return await next(context);
+            }
+            catch (RuleException error)
+            {
+                return Problem(error.Message, error.Conflict ? 409 : 400);
+            }
+        });
+
+        api.MapGet("/cases", (GameStore store) => store.All.Select(PlayerViews.Summary));
+
+        api.MapPost("/cases", async (StartRequest request, GameStore store) =>
+        {
+            if (request.ActionId.Length is < 8 or > 64) throw new RuleException("That action has no valid ID.");
+            return PlayerViews.Summary(await store.StartSampleAsync(request.ActionId));
+        });
+
+        api.MapGet("/cases/{id}", (string id, GameStore store) => With(store, id, game => View(game, game.Progress)));
+
+        api.MapPost("/cases/{id}/search", (string id, SearchRequest request, GameStore store) =>
+            Act(store, id, (game, progress) => game.Engine.Search(progress, request.ActionId, request.SpotId)));
+
+        api.MapPost("/cases/{id}/inspect", (string id, InspectRequest request, GameStore store) =>
+            Act(store, id, (game, progress) => game.Engine.Inspect(progress, request.ActionId, request.EvidenceId, request.Detail)));
+
+        api.MapPut("/cases/{id}/board", (string id, Board board, GameStore store) => WithAsync(store, id, async game =>
+        {
+            await game.UpdateAsync(progress => { game.Engine.SaveBoard(progress, board); return true; });
+            return Results.NoContent();
+        }));
+
+        api.MapGet("/cases/{id}/accusation", (string id, GameStore store) => With(store, id, game => Results.Ok(PlayerViews.Choices(game.File))));
+
+        api.MapPost("/cases/{id}/accusation", (string id, Accusation accusation, GameStore store) => WithAsync(store, id, async game =>
+        {
+            var (progress, _) = await game.UpdateAsync(p => { game.Engine.Accuse(p, accusation); return true; });
+            return View(game, progress);
+        }));
+
+        api.MapGet("/cases/{id}/reveal", (string id, GameStore store) => With(store, id, game =>
+            Reveals.For(game.File, game.Progress) is { } reveal ? Results.Ok(reveal) : Problem("Make your accusation first.", 409)));
+
+        api.MapPost("/cases/{id}/suspects/{suspectId}/turns", TurnAsync);
+
+        api.MapFallback(() => Problem("There is nothing here.", 404));
+    }
+
+    private static Task<IResult> TurnAsync(string id, string suspectId, TurnRequest request, GameStore store, TurnRunner runner, HttpContext http) =>
+        WithAsync(store, id, async game =>
+        {
+            // The question, and anything it unlocks, is saved before the suspect starts to speak.
+            await game.UpdateAsync(progress => game.Engine.BeginTurn(progress, suspectId, request));
+
+            var response = http.Response;
+            response.ContentType = "application/x-ndjson; charset=utf-8";
+            response.Headers["X-Accel-Buffering"] = "no";
+            try
+            {
+                await foreach (var text in runner.ListenAsync(game, suspectId, request.Id, http.RequestAborted)) await Line(new(Text: text));
+                await Line(new(View: PlayerViews.For(game.Engine, game.Progress)));
+            }
+            catch (ReplyFailedException error)
+            {
+                await Line(new(Error: error.Message));
+            }
+            catch (OperationCanceledException) when (http.RequestAborted.IsCancellationRequested)
+            {
+                // The phone has gone. The reply carries on without it.
+            }
+            return Results.Empty;
+
+            async Task Line(StreamLine line)
+            {
+                await response.WriteAsync(JsonSerializer.Serialize(line, ApiJson.Lines) + "\n", http.RequestAborted);
+                await response.Body.FlushAsync(http.RequestAborted);
+            }
+        });
+
+    private static Task<IResult> Act(GameStore store, string id, Func<GameSession, Progress, ActionResult> act) => WithAsync(store, id, async game =>
+    {
+        var (progress, result) = await game.UpdateAsync(p => act(game, p));
+        return Results.Ok(new ActionResponse(result, PlayerViews.For(game.Engine, progress)));
+    });
+
+    private static IResult View(GameSession game, Progress progress) => Results.Ok(PlayerViews.For(game.Engine, progress));
+
+    private static IResult With(GameStore store, string id, Func<GameSession, IResult> use) =>
+        store.Find(id) is { } game ? use(game) : Problem("That case isn't here.", 404);
+
+    private static async Task<IResult> WithAsync(GameStore store, string id, Func<GameSession, Task<IResult>> use) =>
+        store.Find(id) is { } game ? await use(game) : Problem("That case isn't here.", 404);
+
+    private static IResult Problem(string message, int status) => Results.Json(new { error = message }, statusCode: status);
+}
+
+public static class ApiJson
+{
+    public static void Configure(JsonSerializerOptions options)
+    {
+        options.DefaultIgnoreCondition = CaseJson.Options.DefaultIgnoreCondition;
+        options.RespectNullableAnnotations = true;
+        options.RespectRequiredConstructorParameters = true;
+        foreach (var converter in CaseJson.Options.Converters) options.Converters.Add(converter);
+    }
+
+    public static JsonSerializerOptions Lines { get; } = Create();
+
+    private static JsonSerializerOptions Create()
+    {
+        var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+        Configure(options);
+        return options;
+    }
+}

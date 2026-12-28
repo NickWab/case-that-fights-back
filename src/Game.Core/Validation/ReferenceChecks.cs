@@ -40,6 +40,10 @@ internal static class ReferenceChecks
             if (passage.Minutes < 1 || passage.A == passage.B)
                 issues.Add(new(IssueCode.InvalidPassage, $"Passage {passage.A}-{passage.B} must join two rooms and take at least a minute."));
         }
+        foreach (var (room, index) in file.FloorPlan.Rooms.Select((r, i) => (r, i)))
+            if (room.Plan is not { X: >= 0, Y: >= 0, Width: > 0, Height: > 0 }
+                || file.FloorPlan.Rooms.Take(index).Any(other => Overlap(room.Plan, other.Plan)))
+                issues.Add(new(IssueCode.InvalidRoomPlan, $"{room.Id} does not fit on the map."));
         foreach (var room in file.FloorPlan.Rooms.Where(r => r.Lock is not null))
             CheckRequirement(room.Lock!.OpensWith, $"lock on {room.Id}");
 
@@ -105,9 +109,23 @@ internal static class ReferenceChecks
             }
         }
 
+        foreach (var fact in file.OpeningTimeline
+                     .Concat(file.Evidence.SelectMany(e => e.Details).Select(d => d.Proves).OfType<TimelineFact>())
+                     .Concat(file.Suspects.SelectMany(s => s.Lies).SelectMany(l => l.Proves)))
+        {
+            Check(events, fact.EventId, "timeline fact");
+            Range(fact.From, fact.To, "timeline fact");
+            var source = truth.Events.FirstOrDefault(e => e.Id == fact.EventId);
+            if (source is not null && source.From <= source.To && (fact.From < source.From || fact.To > source.To))
+                issues.Add(new(IssueCode.FactOutsideEvent, $"A timeline fact about {source.Id} falls outside it."));
+        }
+
         Check(file.Accusation.Motives.Select(o => o.Id).ToHashSet(), truth.MotiveId, "motive");
         Check(file.Accusation.Methods.Select(o => o.Id).ToHashSet(), truth.MethodId, "method");
         return issues;
+
+        static bool Overlap(RoomPlan a, RoomPlan b) =>
+            a.X < b.X + b.Width && b.X < a.X + a.Width && a.Y < b.Y + b.Height && b.Y < a.Y + a.Height;
 
         void Check(HashSet<string> known, string? id, string where)
         {

@@ -79,6 +79,14 @@ public class ValidatorTests
         Rejects(Good with { FloorPlan = Good.FloorPlan with { Passages = [.. Good.FloorPlan.Passages.Select(p => p with { Minutes = 0 })] } },
             IssueCode.InvalidPassage);
 
+    [Fact]
+    public void Rejects_rooms_that_overlap_on_the_map() =>
+        Rejects(Good.WithRooms(r => r with { Plan = new(0, 0, 1, 1) }), IssueCode.InvalidRoomPlan);
+
+    [Fact]
+    public void Rejects_a_timeline_fact_outside_its_event() =>
+        Rejects(Good with { OpeningTimeline = [.. Good.OpeningTimeline.Select(f => f with { From = new(0) })] }, IssueCode.FactOutsideEvent);
+
     // ---- Timeline ------------------------------------------------------------------------------
 
     [Fact]

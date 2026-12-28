@@ -52,7 +52,7 @@ public class ModelTests
     [Fact]
     public void Finds_the_shortest_walk()
     {
-        static Room Room(string id) => new(id, id, "", []);
+        static Room Room(string id) => new(id, id, "", new(0, 0, 1, 1), []);
         var plan = new FloorPlan([Room("a"), Room("b"), Room("c"), Room("cellar")],
             [new("a", "b", 1), new("b", "c", 1), new("a", "c", 5)]);
 

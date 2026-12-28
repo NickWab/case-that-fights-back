@@ -7,6 +7,8 @@ public enum IssueCode
     WrongCount,
     InvalidTimeRange,
     InvalidPassage,
+    InvalidRoomPlan,
+    FactOutsideEvent,
     TwoPlacesAtOnce,
     ImpossibleTravel,
     UnaccountedTime,
