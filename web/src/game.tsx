@@ -15,6 +15,8 @@ interface Game {
   notice: string | undefined;
   say: (message: string | undefined) => void;
   search: (spotId: string) => Promise<ActionResult | undefined>;
+  /** A hint, for a few points. */
+  nudge: () => Promise<string | undefined>;
   inspect: (evidenceId: string, detail: number) => Promise<void>;
   speak: (suspectId: string, body: Omit<TurnBody, 'id'>) => void;
   retryReply: (suspectId: string) => void;
@@ -115,6 +117,13 @@ export function GameProvider({ id, onMissing, children }: { id: string; onMissin
           say(`${next.rooms.filter((r) => result.openedRooms.includes(r.id)).map((r) => r.name).join(' and ')}: unlocked.`);
         }
         return result;
+      } catch (error) { fail(error); return undefined; }
+    },
+    async nudge() {
+      try {
+        const { result, view: next } = await send<{ result: ActionResult; view: View }>('POST', `/cases/${id}/nudge`, { actionId: newId() });
+        accept(next);
+        return result.text;
       } catch (error) { fail(error); return undefined; }
     },
     async inspect(evidenceId, detail) {

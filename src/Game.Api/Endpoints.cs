@@ -8,6 +8,7 @@ namespace Game.Api;
 public sealed record StartRequest(string ActionId, string CaseId);
 public sealed record MakeRequest(string ActionId, Scenery? Scenery = null);
 public sealed record SearchRequest(string ActionId, string SpotId);
+public sealed record NudgeRequest(string ActionId);
 public sealed record InspectRequest(string ActionId, string EvidenceId, int Detail);
 
 /// <summary>One line of a streamed reply: the view as the question lands, pieces of text, then the final view or an error.</summary>
@@ -73,6 +74,12 @@ public static class Endpoints
 
         api.MapPost("/cases/{id}/inspect", (string id, InspectRequest request, GameStore store) =>
             Act(store, id, (game, progress) => game.Engine.Inspect(progress, request.ActionId, request.EvidenceId, request.Detail)));
+
+        api.MapPost("/cases/{id}/nudge", (string id, NudgeRequest request, GameStore store) =>
+            Act(store, id, (game, progress) => game.Engine.Nudge(progress, request.ActionId)));
+
+        // Removing something that is already gone is fine, so a retry does no harm.
+        api.MapDelete("/cases/{id}", async (string id, GameStore store) => { await store.RemoveAsync(id); return Results.NoContent(); });
 
         api.MapPut("/cases/{id}/board", (string id, Board board, GameStore store) => WithAsync(store, id, async game =>
         {

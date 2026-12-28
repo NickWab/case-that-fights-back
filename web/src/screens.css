@@ -10,10 +10,13 @@
 .folder-action { justify-self: start; margin-top: 8px; padding: 12px 20px 10px; background: var(--ink); color: var(--cream); font: 700 1rem/1.2 var(--type); }
 .folder-new:not(.folder-main) .folder-action { background: none; border: 1.5px solid var(--ink); color: var(--ink); }
 .cabinet h2 { margin-bottom: 8px; }
-.cabinet a, .cabinet li button { display: grid; width: 100%; padding: 12px 0; border-top: 1px solid var(--wood-edge); text-decoration: none; font-size: 1rem; }
-.cabinet li button { border-width: 1px 0 0; background: none; color: inherit; text-align: left; font-family: inherit; }
+.cabinet a, .cabinet .cover { display: grid; width: 100%; padding: 12px 0; border-top: 1px solid var(--wood-edge); text-decoration: none; font-size: 1rem; }
+.cabinet .cover { border-width: 1px 0 0; background: none; color: inherit; text-align: left; font-family: inherit; }
 .cabinet .cabinet-action { color: #e7b04e; font: 700 1rem/1.4 var(--type); }
 .folder .button { justify-self: start; margin-top: 8px; }
+.cabinet-remove { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-bottom: 14px; }
+.tidy { justify-self: start; padding-inline: 0; color: var(--cream-soft); }
+.stuck { margin-top: 20px; }
 .making-steps { display: grid; gap: 4px; margin: 6px 0; }
 .making-steps li { position: relative; padding-left: 28px; opacity: .62; }
 .making-steps li::before { content: ''; position: absolute; left: 4px; top: .4em; width: 12px; height: 12px; border: 2px solid var(--ink); border-radius: 50%; }

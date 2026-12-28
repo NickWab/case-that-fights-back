@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ApiError, newId, send } from '../api';
+import { play } from '../audio/engine';
 import { NewCase } from '../parts/NewCase';
 import { SoundSettings } from '../parts/SoundSettings';
 import { go, link } from '../route';
@@ -13,6 +14,8 @@ export function Cases() {
   const [opening, setOpening] = useState<string>();
   const [problem, setProblem] = useState<string>();
   const [ai, setAi] = useState<boolean>();
+  const [tidying, setTidying] = useState(false);
+  const [removing, setRemoving] = useState<string>();
   const start = useRef(newId());
 
   useEffect(() => { send<{ suspects: 'ai' | 'script' }>('GET', '/about').then((about) => setAi(about.suspects === 'ai')).catch(() => {}); }, []);
@@ -30,6 +33,15 @@ export function Cases() {
       setOpening(undefined);
       start.current = newId();
     }
+  }
+
+  async function remove(id: string) {
+    setRemoving(undefined);
+    try {
+      await send('DELETE', `/cases/${id}`);
+      play('crumple');
+      setCases((now) => now?.filter((c) => c.id !== id));
+    } catch { setProblem('That case would not go.'); }
   }
 
   const [latest, ...others] = (cases ?? []).filter((c) => c.id !== fresh);
@@ -56,16 +68,22 @@ export function Cases() {
 
       {cases && <NewCase onFresh={setFresh} />}
 
-      {others.length > 0 && (
+      {(others.length > 0 || tidying) && latest && (
         <section className="cabinet">
           <h2>In the cabinet</h2>
           <ul>
-            {others.map((c) => (
-              <li key={c.id}><a data-sound="folder" href={link('case', c.id, c.closed ? 'accuse' : 'suspects')}><strong>{c.title}</strong><span>{progress(c)}</span><span>Last opened {when.format(new Date(c.updatedAt))}</span></a></li>
+            {(tidying ? [latest, ...others] : others).map((c) => (
+              <li key={c.id}>
+                <a data-sound="folder" href={link('case', c.id, c.closed ? 'accuse' : 'suspects')}><strong>{c.title}</strong><span>{progress(c)}</span><span>Last opened {when.format(new Date(c.updatedAt))}</span></a>
+                {tidying && (removing === c.id
+                  ? <p className="cabinet-remove">Throw this case away for good? <button className="button button-small button-main" onClick={() => remove(c.id)}>Throw it away</button> <button className="button button-small" onClick={() => setRemoving(undefined)}>Keep it</button></p>
+                  : <p className="cabinet-remove"><button className="button button-small" onClick={() => setRemoving(c.id)} aria-label={`Remove ${c.title}`}>Remove</button></p>)}
+              </li>
             ))}
           </ul>
         </section>
       )}
+      {latest && <button className="button button-quiet tidy" onClick={() => { setTidying(!tidying); setRemoving(undefined); }}>{tidying ? 'Done' : 'Remove old cases'}</button>}
 
       {cases && covers.length > 0 && (
         <section className="cabinet">
@@ -73,7 +91,7 @@ export function Cases() {
           <ul>
             {covers.map((c) => (
               <li key={c.id}>
-                <button data-sound="folder" disabled={opening !== undefined} onClick={() => open(c.id)}>
+                <button className="cover" data-sound="folder" disabled={opening !== undefined} onClick={() => open(c.id)}>
                   <strong>{c.title}</strong><span>{c.note}</span>
                   <span className="cabinet-action">{opening === c.id ? 'Opening…' : cases.some((x) => x.title === c.title) ? 'Start it afresh' : 'Open the case'}</span>
                 </button>

@@ -4,6 +4,7 @@ public sealed record ScoreLine(string Label, int Points, int OutOf);
 
 public sealed record Verdict(bool Solved, int Total, IReadOnlyList<ScoreLine> Lines)
 {
+    public const int PointsPerNudge = 3;
     private const int FreeQuestions = 40;
     private const int MaxQuestionPenalty = 5;
 
@@ -23,6 +24,7 @@ public sealed record Verdict(bool Solved, int Total, IReadOnlyList<ScoreLine> Li
             new("Supporting evidence", (int)Math.Round(20.0 * good / CaseEngine.MaxSupportingEvidence), 20),
         ];
         if (penalty > 0) lines.Add(new($"{questions} questions asked", -penalty, 0));
+        if (progress.Nudges > 0) lines.Add(new(progress.Nudges == 1 ? "1 hint" : $"{progress.Nudges} hints", -PointsPerNudge * progress.Nudges, 0));
         return new(accusation.SuspectId == truth.KillerId, Math.Max(0, lines.Sum(l => l.Points)), lines);
     }
 

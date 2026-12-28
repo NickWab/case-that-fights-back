@@ -48,6 +48,32 @@ public sealed class CaseEngine(CaseFile file)
         return null;
     });
 
+    /// <summary>
+    /// A hint, worked out from where the player stands. It only ever names what they already have, and never says what
+    /// anything means.
+    /// </summary>
+    public ActionResult Nudge(Progress progress, string actionId) => Once(progress, actionId, () =>
+    {
+        progress.Nudges++;
+        var held = progress.Evidence.Select(e => (Found: e, Item: Evidence(e.Id))).ToList();
+        var stories = File.Suspects.SelectMany(s => s.Lies, (s, l) => (Suspect: s, Lie: l)).ToList();
+
+        var unsearched = File.FloorPlan.Rooms.FirstOrDefault(r => IsOpen(r, progress) && r.Spots.Any(s => !progress.SearchedSpots.Contains(s.Id)));
+        if (unsearched is not null) return $"You haven't searched everywhere yet. Go back to this room: {unsearched.Name}.";
+
+        if (held.FirstOrDefault(h => h.Found.Inspected.Count < h.Item.Details.Count) is { Item: { } item }) return $"There is more to notice about one piece of evidence: {item.Name}.";
+
+        if (stories.FirstOrDefault(x => progress.Lies.TryGetValue(x.Lie.Id, out var state) && CanPress(x.Lie, state)) is { Suspect: { } shaken })
+            return $"{shaken.Name} is on the back foot. Press them on it before you do anything else.";
+
+        // Which evidence, but not whose story it spoils.
+        var useful = held.FirstOrDefault(h => stories.Any(x => x.Lie.ExposedBy.Contains(h.Item.Id) && progress.StageOf(x.Lie.Id) != LieStage.Truth
+                                                               && progress.Lies.GetValueOrDefault(x.Lie.Id)?.Presented.Contains(h.Item.Id) != true));
+        if (useful.Item is not null) return $"Somebody's story doesn't fit with one piece of evidence: {useful.Item.Name}. Show it to people.";
+
+        return "You have found everything there is to find. Go through the evidence one piece at a time and ask who it rules out. Only one person is left at the end.";
+    });
+
     /// <summary>Records the player's side of an exchange and applies its effect. Repeating a turn ID returns the same turn.</summary>
     public Turn BeginTurn(Progress progress, string suspectId, TurnRequest request)
     {

@@ -17,12 +17,30 @@ public sealed class GameSession(string folder, CaseFile file, Progress progress)
     public CaseFile File => Engine.File;
     public Progress Progress => progress;
 
+    private bool removed;
+
+    /// <summary>Throws the case away. A reply still being spoken has nowhere to go after this.</summary>
+    public async Task RemoveAsync()
+    {
+        await gate.WaitAsync();
+        try
+        {
+            removed = true;
+            Directory.Delete(folder, recursive: true);
+        }
+        finally
+        {
+            gate.Release();
+        }
+    }
+
     /// <summary>Applies a change to a copy and saves it before anyone can see it, so memory and disk never disagree.</summary>
     public async Task<(Progress Progress, T Result)> UpdateAsync<T>(Func<Progress, T> change)
     {
         await gate.WaitAsync();
         try
         {
+            if (removed) throw new RuleException("That case isn't here any more.");
             var next = progress.Copy();
             var result = change(next);
             next.UpdatedAt = DateTimeOffset.UtcNow;
@@ -100,6 +118,11 @@ public sealed partial class GameStore
         {
             starting.Release();
         }
+    }
+
+    public async Task RemoveAsync(string id)
+    {
+        if (Find(id) is { } game && sessions.TryRemove(id, out _)) await game.RemoveAsync();
     }
 
     /// <summary>Writes beside the old file and swaps, so a crash never leaves half a save.</summary>

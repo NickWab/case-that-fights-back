@@ -186,6 +186,57 @@ public class PlayTests
         Assert.False(text.Contains(File.Truth.Summary), "The solution leaked into the scene.");
     }
 
+    /// <summary>Follows every hint to the end, which must find everything without ever naming something unseen.</summary>
+    [Fact]
+    public void Hints_lead_all_the_way_and_name_only_what_is_known()
+    {
+        foreach (var cover in Sample.Library.Covers)
+        {
+            var file = Sample.Library.Find(cover.Id)!;
+            var engine = new CaseEngine(file);
+            var progress = engine.Start("game", "start-action", DateTimeOffset.UnixEpoch);
+            var n = 0;
+            for (; n < 100; n++)
+            {
+                var unseen = file.Evidence.Where(e => !progress.Has(e.Id)).Select(e => e.Name).ToList();
+                var hint = engine.Nudge(progress, $"hint-{n:0000}").Text!;
+                Assert.False(unseen.Any(hint.Contains) || hint.Contains(file.Truth.Summary), "A hint gave something away.");
+                Turn Say(string suspect, TurnKind kind, string? evidence = null, string? claim = null)
+                {
+                    var turn = engine.BeginTurn(progress, suspect, new($"turn-{Guid.NewGuid():N}", kind, null, evidence, claim));
+                    engine.FinishTurn(progress, suspect, turn.Id, "Well.");
+                    return turn;
+                }
+                if (hint.Contains("searched"))
+                    foreach (var spot in file.FloorPlan.Rooms.First(r => hint.Contains($": {r.Name}.")).Spots) engine.Search(progress, $"search-{spot.Id}-{n}", spot.Id);
+                else if (hint.Contains("notice"))
+                    foreach (var i in Enumerable.Range(0, file.Evidence.First(e => hint.Contains(e.Name)).Details.Count)) engine.Inspect(progress, $"inspect-{n}-{i}", file.Evidence.First(e => hint.Contains(e.Name)).Id, i);
+                else if (hint.Contains("Press"))
+                {
+                    var suspect = file.Suspects.Single(s => hint.StartsWith(s.Name));
+                    Say(suspect.Id, TurnKind.Press, claim: suspect.Lies.First(l => progress.Lies.TryGetValue(l.Id, out var state) && CaseEngine.CanPress(l, state)).ClaimId);
+                }
+                else if (hint.Contains("Show it"))
+                    foreach (var suspect in file.Suspects) Say(suspect.Id, TurnKind.Present, file.Evidence.First(e => hint.Contains($": {e.Name}.")).Id);
+                else break;
+            }
+            Assert.InRange(n, 5, 99);
+            Assert.Equal(file.Evidence.Count, progress.Evidence.Count);
+            Assert.All(file.Suspects.SelectMany(s => s.Lies), l => Assert.Equal(LieStage.Truth, progress.StageOf(l.Id)));
+        }
+    }
+
+    [Fact]
+    public void Hints_cost_points()
+    {
+        var engine = new CaseEngine(File);
+        var progress = engine.Start("game", "start-action", DateTimeOffset.UnixEpoch);
+        engine.Nudge(progress, "hint-0001");
+        engine.Nudge(progress, "hint-0001");
+        progress.Accusation = new(File.Truth.KillerId, File.Truth.MotiveId, File.Truth.MethodId, []);
+        Assert.Equal(80 - Verdict.PointsPerNudge, Verdict.For(File, progress).Total);
+    }
+
     [Fact]
     public void The_script_covers_every_suspect_and_every_step_of_every_lie()
     {

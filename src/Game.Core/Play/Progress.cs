@@ -18,6 +18,8 @@ public sealed class Progress
     public Dictionary<string, LieProgress> Lies { get; init; } = [];
     public Dictionary<string, List<Turn>> Turns { get; init; } = [];
     public Board Board { get; set; } = new(0, [], []);
+    /// <summary>How often the player asked for a hint.</summary>
+    public int Nudges { get; set; }
     public Accusation? Accusation { get; set; }
     /// <summary>Actions already carried out, with their results, so a retry never repeats one.</summary>
     public Dictionary<string, ActionResult> Handled { get; init; } = [];
