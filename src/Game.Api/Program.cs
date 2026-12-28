@@ -1,7 +1,10 @@
+using Game.AI;
 using Game.Api;
 using Game.Core.Play;
 
 if (args is ["validate", var path]) return ValidateCommand.Run(path);
+
+if (args is ["interview-check", ..]) return await InterviewCheck.RunAsync(args[1..]);
 
 var builder = WebApplication.CreateBuilder(args);
 var settings = builder.Configuration;
@@ -18,9 +21,32 @@ builder.Logging.AddFilter("Microsoft", LogLevel.Warning);
 builder.Services.ConfigureHttpJsonOptions(json => ApiJson.Configure(json.SerializerOptions));
 builder.Services.AddSingleton(services =>
     new GameStore(settings["Data"] ?? "data", cases, services.GetRequiredService<ILogger<GameStore>>()));
-builder.Services.AddSingleton<ISuspectActor>(_ => new ScriptedActor(
-    Script.Read(File.ReadAllText(Path.Combine(cases, "sample", Script.FileName))),
-    TimeSpan.FromMilliseconds(settings.GetValue("WordDelayMs", 45))));
+
+// With an API key the suspects are played by AI, and without one they follow the sample's script.
+var key = Environment.GetEnvironmentVariable(ClaudeModel.KeyVariable);
+var mode = settings["Suspects"] ?? "auto";
+if (mode == "ai" && string.IsNullOrWhiteSpace(key))
+{
+    Console.Error.WriteLine($"AI suspects need an API key. Set {ClaudeModel.KeyVariable}, or start with --Suspects scripted.");
+    return 1;
+}
+var about = new About(mode == "ai" || (mode == "auto" && !string.IsNullOrWhiteSpace(key)) ? SuspectsBy.Ai : SuspectsBy.Script);
+var models = settings.GetSection("Models").Get<ModelSettings>() ?? new ModelSettings();
+builder.Services.AddSingleton(about);
+builder.Services.AddSingleton(new CostMeter(models));
+builder.Services.AddSingleton<ISuspectActor>(services =>
+{
+    var delay = settings.GetValue<double?>("WordDelayMs");
+    if (about.Suspects == SuspectsBy.Script)
+        return new ScriptedActor(Script.Read(File.ReadAllText(Path.Combine(cases, "sample", Script.FileName))), TimeSpan.FromMilliseconds(delay ?? 45));
+    var log = services.GetRequiredService<ILogger<AiActor>>();
+    return new AiActor(new ClaudeModel(models, services.GetRequiredService<CostMeter>(), key!), TimeSpan.FromMilliseconds(delay ?? 25),
+        finding =>
+        {
+            if (finding == Finding.Unchecked) log.LogWarning("The clerk could not be asked, so a line passed on the fixed rules alone.");
+            else log.LogInformation("A line was held back ({Finding}).", finding);
+        });
+});
 builder.Services.AddSingleton<TurnRunner>();
 
 var app = builder.Build();
@@ -43,7 +69,7 @@ app.UseStaticFiles(new StaticFileOptions
 });
 app.MapGame();
 app.MapFallbackToFile("index.html");
-if (!app.Environment.IsEnvironment("Testing")) app.Lifetime.ApplicationStarted.Register(() => PhoneAddress.Print(port));
+if (!app.Environment.IsEnvironment("Testing")) app.Lifetime.ApplicationStarted.Register(() => PhoneAddress.Print(port, about));
 app.Run();
 return 0;
 

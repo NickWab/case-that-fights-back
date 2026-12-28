@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Game.AI/Game.AI.csproj" />
     <Project Path="src/Game.Api/Game.Api.csproj" />
     <Project Path="src/Game.Core/Game.Core.csproj" />
   </Folder>

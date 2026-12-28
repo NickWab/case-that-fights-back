@@ -50,6 +50,8 @@ public sealed class Turn
     public string? Text { get; init; }
     public string? EvidenceId { get; init; }
     public string? ClaimId { get; init; }
+    /// <summary>For shown evidence: the details the player had noticed by then.</summary>
+    public List<int> Noticed { get; init; } = [];
     /// <summary>Set by the rules when this turn moved a lie on.</summary>
     public LieBeat? Beat { get; init; }
     public List<string> Found { get; init; } = [];

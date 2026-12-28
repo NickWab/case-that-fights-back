@@ -1,6 +1,6 @@
 # The Case That Fights Back: plan
 
-Status: **approved.** Milestones 1 and 2 are built; milestone 2 is waiting for feedback.
+Status: **approved.** Milestones 1 to 3 are built. Milestone 3 still needs its live check with a real API key (`interview-check`, see the README), which measures the cost and tests the real model.
 This covers how I would build your brief, and the choices the brief left open. It does not repeat the brief.
 
 ## 1. Decisions
@@ -31,7 +31,7 @@ Disk: data/cases/<id>/
 |---|---|---|---|
 | Case author, plot reviewer | `claude-opus-5-6` | $4 / $20 | Plot logic matters most here |
 | Suspects, AI detectives | `claude-sonnet-5-6`, low effort | $2 / $10 | Listed as faster than Opus, and you wait on every reply |
-| Clerk (tags what a suspect just claimed) | `claude-haiku-5-5` | $0.10 / $0.50 | Tiny job after each reply |
+| Clerk (reads each sentence before you do) | `claude-haiku-5-5` | $0.10 / $0.50 | Tiny job for each sentence |
 
 These Opus and Sonnet models always think briefly before speaking. The portrait shows the suspect considering, so the pause reads as part of the scene. Opus 5.6 also requires Anthropic's 30-day data retention.
 
@@ -69,7 +69,7 @@ Saves are written to a temporary file and then swapped in, so a crash can't leav
   Minor lies need only the first two steps. The killer admits the lie, never the murder.
 - **Wrong evidence** gets an in-character shrug. It costs nothing and gives no hint.
 - **Questions are unlimited** in normal play. The score notes how many you used, as a small factor.
-- **Timeline.** Statements appear as *claimed*; evidence and broken lies appear as *proven*. The clerk may add extra claims from conversation, but never unlocks anything.
+- **Timeline.** Statements appear as *claimed*; evidence and broken lies appear as *proven*. Only the opening statements count as claims; what suspects say in conversation is not added.
 - **Accusation is one attempt.** Choose from several plausible motives and methods. Score out of 100: killer 40, motive 20, method 20, evidence 20. The reveal plays either way.
 
 ## 5. Keeping it fair, secret and reliable
@@ -91,7 +91,7 @@ Saves are written to a temporary file and then swapped in, so a crash can't leav
 **Suspects**
 - Each prompt is built from one suspect's own file, with a test that nothing from anyone else's hidden file appears in it.
 - Your text is always passed as spoken dialogue. Stage changes come through a separate instruction channel that your text can't reach.
-- Replies are released sentence by sentence. Code checks each one for secrets that are still locked and swaps in a deflection if one slips.
+- Replies are released sentence by sentence. Code checks each one for wording from secrets that are still locked, for a murder confession and for talk about prompts, and swaps in a deflection if one slips. The clerk then looks for what fixed rules can't see, such as a bare "Yes" to the right question or an invented fact. If the clerk can't be reached, the sentence passes on the fixed rules alone and the log says so.
 
 **Lost connections.** Every action carries an ID made on the phone. The server finishes and saves a reply even if the phone disconnects, and a retry with the same ID returns the saved reply instead of asking again.
 

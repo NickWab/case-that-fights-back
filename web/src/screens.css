@@ -301,3 +301,4 @@ input[type='radio']:checked::before { border-radius: 50%; background: var(--red-
   .sitter { grid-template-columns: 74px 1fr; }
   .sitter-card p { display: none; }
 }
+.cases-note { max-width: 40ch; color: var(--cream); }

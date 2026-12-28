@@ -7,7 +7,7 @@ namespace Game.Api;
 /// <summary>Prints where to point a phone on the same Wi-Fi.</summary>
 public static class PhoneAddress
 {
-    public static void Print(int port)
+    public static void Print(int port, About about)
     {
         var addresses = Find();
         Console.WriteLine();
@@ -18,6 +18,9 @@ public static class PhoneAddress
             Console.WriteLine("  No network found. Connect this computer to Wi-Fi to play on your phone.");
         else
             Console.WriteLine(Qr($"http://{addresses[0]}:{port}"));
+        Console.WriteLine(about.Suspects == SuspectsBy.Ai
+            ? "  Suspects: played by AI, using your API key."
+            : "  Suspects: following a script. The README shows how to turn on AI.");
         Console.WriteLine("  Your phone must be on the same Wi-Fi. Press Ctrl+C to stop; progress is saved.");
         Console.WriteLine();
     }

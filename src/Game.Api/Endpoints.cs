@@ -11,6 +11,10 @@ public sealed record InspectRequest(string ActionId, string EvidenceId, int Deta
 /// <summary>One line of a streamed reply: the view as the question lands, pieces of text, then the final view or an error.</summary>
 public sealed record StreamLine(string? Text = null, PlayerView? View = null, string? Error = null);
 
+public enum SuspectsBy { Script, Ai }
+/// <summary>How this server is set up, as far as the player needs to know.</summary>
+public sealed record About(SuspectsBy Suspects);
+
 public static class Endpoints
 {
     public static void MapGame(this WebApplication app)
@@ -27,6 +31,8 @@ public static class Endpoints
                 return Problem(error.Message, error.Conflict ? 409 : 400);
             }
         });
+
+        api.MapGet("/about", (About about) => about);
 
         api.MapGet("/cases", (GameStore store) => store.All.Select(PlayerViews.Summary));
 

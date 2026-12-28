@@ -31,11 +31,7 @@ public sealed partial class ScriptedActor(Script script, TimeSpan wordDelay) : I
     {
         var line = Choose(scene);
         if (wordDelay > TimeSpan.Zero) await Task.Delay(wordDelay * 12, cancel);
-        foreach (var word in Words().Matches(line).Select(m => m.Value))
-        {
-            yield return word;
-            if (wordDelay > TimeSpan.Zero) await Task.Delay(wordDelay, cancel);
-        }
+        await foreach (var word in Speech.WordsAsync(line, wordDelay, cancel)) yield return word;
     }
 
     public string Choose(SuspectScene scene)
@@ -61,6 +57,5 @@ public sealed partial class ScriptedActor(Script script, TimeSpan wordDelay) : I
 
     private static string Next(IReadOnlyList<string> lines, int turn) => lines[turn % lines.Count];
 
-    [GeneratedRegex(@"\S+\s*")] private static partial Regex Words();
     [GeneratedRegex(@"[a-z0-9]+")] private static partial Regex Letters();
 }

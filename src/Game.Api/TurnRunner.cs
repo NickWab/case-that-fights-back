@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
 using System.Text;
+using Game.AI;
 using Game.Core.Play;
 
 namespace Game.Api;
@@ -9,7 +10,7 @@ namespace Game.Api;
 /// Runs suspects' replies independently of the phone that asked. If the phone drops off, the reply
 /// still finishes and is saved, and asking again with the same turn ID listens to the same reply.
 /// </summary>
-public sealed class TurnRunner(ISuspectActor actor, IHostApplicationLifetime app, ILogger<TurnRunner> log)
+public sealed class TurnRunner(ISuspectActor actor, CostMeter costs, IHostApplicationLifetime app, ILogger<TurnRunner> log)
 {
     private readonly ConcurrentDictionary<(string Game, string Turn), Reply> running = [];
 
@@ -44,13 +45,14 @@ public sealed class TurnRunner(ISuspectActor actor, IHostApplicationLifetime app
             });
             running.TryRemove(key, out _);
             reply.Finish(null);
+            if (costs.Dollars > 0) log.LogInformation("AI cost since the game was started: ${Dollars:0.0000}", costs.Dollars);
         }
         catch (Exception error)
         {
             // Never the message: it could contain what a suspect was about to say.
             log.LogWarning("A reply failed ({Problem}). It can be retried.", error.GetType().Name);
             running.TryRemove(key, out _);
-            reply.Finish(new ReplyFailedException());
+            reply.Finish(error is SuspectUnavailableException ? new ReplyFailedException(error.Message) : new ReplyFailedException());
         }
     }
 
@@ -109,4 +111,5 @@ public sealed class TurnRunner(ISuspectActor actor, IHostApplicationLifetime app
     }
 }
 
-public sealed class ReplyFailedException() : Exception("They fell silent. Try that again.");
+/// <summary>The message is shown to the player.</summary>
+public sealed class ReplyFailedException(string message = "They fell silent. Try that again.") : Exception(message);

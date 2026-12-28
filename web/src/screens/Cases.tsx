@@ -12,8 +12,10 @@ export function Cases() {
   const [opening, setOpening] = useState(false);
   const [problem, setProblem] = useState<string>();
   const [sound, setSoundState] = useState(soundOn);
+  const [ai, setAi] = useState<boolean>();
   const start = useRef(newId());
 
+  useEffect(() => { send<{ suspects: 'ai' | 'script' }>('GET', '/about').then((about) => setAi(about.suspects === 'ai')).catch(() => {}); }, []);
   useEffect(() => { send<CaseSummary[]>('GET', '/cases').then(setCases).catch(() => setProblem('The case list would not open.')); }, []);
 
   async function open() {
@@ -68,6 +70,8 @@ export function Cases() {
           </ul>
         </section>
       )}
+
+      {ai !== undefined && <p className="cases-note">{ai ? 'The suspects are played by AI. Ask them anything.' : 'The suspects follow a script, so they only know certain topics.'}</p>}
 
       <button className="button button-quiet sound" aria-pressed={sound} onClick={() => { setSound(!sound); setSoundState(!sound); }}>
         <Icon name={sound ? 'sound' : 'mute'} /> Sound {sound ? 'on' : 'off'}

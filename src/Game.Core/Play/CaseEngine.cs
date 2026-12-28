@@ -76,6 +76,7 @@ public sealed class CaseEngine(CaseFile file)
             Text = request.Kind == TurnKind.Ask ? text : null,
             EvidenceId = request.Kind == TurnKind.Present ? request.EvidenceId : null,
             ClaimId = request.Kind == TurnKind.Press ? request.ClaimId : null,
+            Noticed = request.Kind == TurnKind.Present ? [.. progress.Evidence.Single(e => e.Id == request.EvidenceId).Inspected.Order()] : [],
             Beat = beat,
             Found = Collect(progress),
         };
