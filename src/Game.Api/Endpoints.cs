@@ -34,6 +34,18 @@ public static class Endpoints
 
         api.MapGet("/about", (About about) => about);
 
+        api.MapGet("/voices", (IVoices voices) => voices.Status);
+
+        // The words come from the phone, so this can only ever say what the player has already been shown.
+        api.MapPost("/speech", async (SpeechRequest request, IVoices voices, HttpContext http) =>
+        {
+            if (string.IsNullOrWhiteSpace(request.Text) || request.Text.Length > NaturalVoices.MaxText || request.Pace is not (>= 0.5 and <= 1.5)
+                || !NaturalVoices.Knows(request.Voice)) throw new RuleException("That can't be read out.");
+            return await voices.SpeakAsync(request, http.RequestAborted) is { } wav
+                ? Results.Bytes(wav, "audio/wav")
+                : Problem("There is no voice for that now.", 409);
+        });
+
         api.MapGet("/cases", (GameStore store) => store.All.Select(PlayerViews.Summary));
 
         api.MapPost("/cases", async (StartRequest request, GameStore store) =>

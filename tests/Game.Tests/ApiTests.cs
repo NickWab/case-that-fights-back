@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Game.AI;
+using Game.Api;
 using Game.Core;
 using Game.Core.Play;
 using Microsoft.AspNetCore.Hosting;
@@ -306,5 +307,49 @@ public class ApiTests
         var client = server.CreateClient();
         await StartAsync(client);
         Assert.Single((await client.GetFromJsonAsync<JsonArray>("/api/cases"))!);
+    }
+
+    // ---- Speech --------------------------------------------------------------------------------
+
+    private sealed class FakeVoices : IVoices
+    {
+        public List<SpeechRequest> Asked { get; } = [];
+        public VoiceStatus Status { get; set; } = new(VoiceState.Ready);
+        public Task<byte[]?> SpeakAsync(SpeechRequest request, CancellationToken cancel)
+        {
+            Asked.Add(request);
+            return Task.FromResult(Status.State == VoiceState.Ready ? NaturalVoices.Wav([0, 0.5f, -0.5f, 0], 24000) : null);
+        }
+    }
+
+    [Fact]
+    public async Task Lines_are_spoken_only_in_known_voices_and_only_when_ready()
+    {
+        var voices = new FakeVoices();
+        await using var server = new TestServer();
+        var client = server.WithWebHostBuilder(b => b.ConfigureTestServices(s => s.AddSingleton<IVoices>(voices))).CreateClient();
+        Task<HttpResponseMessage> Say(string voice, double pace, string text) => client.PostAsJsonAsync("/api/speech", new { voice, pace, text });
+
+        var spoken = await Say("emma", 1, "Good evening.");
+        Assert.Equal("audio/wav", spoken.Content.Headers.ContentType?.MediaType);
+        Assert.Equal("RIFF"u8.ToArray(), (await spoken.Content.ReadAsByteArrayAsync())[..4]);
+
+        foreach (var bad in new[] { await Say("nobody", 1, "Hello"), await Say("emma", 9, "Hello"), await Say("emma", 1, " "), await Say("emma", 1, new string('a', 700)) })
+            Assert.Equal(HttpStatusCode.BadRequest, bad.StatusCode);
+        Assert.Single(voices.Asked);
+
+        voices.Status = new(VoiceState.Downloading, 40);
+        Assert.Equal(HttpStatusCode.Conflict, (await Say("emma", 1, "Good evening.")).StatusCode);
+        Assert.Equal(40, (await client.GetFromJsonAsync<JsonNode>("/api/voices"))!["percent"]!.GetValue<int>());
+    }
+
+    [Fact]
+    public void Old_lines_are_forgotten_before_memory_runs_out()
+    {
+        var cache = new SpeechCache(25);
+        SpeechRequest Line(int n) => new("emma", 1, $"Line {n}");
+        for (var i = 0; i < 4; i++) cache.Keep(Line(i), new byte[10]);
+        Assert.Null(cache.Find(Line(1)));
+        Assert.NotNull(cache.Find(Line(3)));
     }
 }

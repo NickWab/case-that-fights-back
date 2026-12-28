@@ -48,9 +48,15 @@ builder.Services.AddSingleton<ISuspectActor>(services =>
         });
 });
 builder.Services.AddSingleton<TurnRunner>();
+if (settings.GetValue("NaturalVoices", true) && !builder.Environment.IsEnvironment("Testing"))
+    builder.Services.AddSingleton<IVoices>(services => new NaturalVoices(settings["Data"] ?? "data", new HttpClient { Timeout = Timeout.InfiniteTimeSpan },
+        services.GetRequiredService<ILogger<NaturalVoices>>(), services.GetRequiredService<IHostApplicationLifetime>().ApplicationStopping));
+else
+    builder.Services.AddSingleton<IVoices, NoVoices>();
 
 var app = builder.Build();
 app.Services.GetRequiredService<GameStore>();
+app.Services.GetRequiredService<IVoices>();
 
 app.Use(async (context, next) =>
 {
