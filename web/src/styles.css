@@ -71,7 +71,7 @@ main:focus { outline: none; }
 .tabs a[aria-current] { color: var(--ink); }
 .tabs a > * { position: relative; }
 /* The open section is a paper index tab. */
-.tabs a[aria-current]::before { content: ''; position: absolute; inset: -5px 4px 5px; background: var(--grain), var(--paper); clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%); }
+.tabs a[aria-current]::before { content: ''; position: absolute; inset: -5px 0 5px; background: var(--grain), var(--paper); clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%); }
 .tabs a > .dot { position: absolute; top: 9px; left: calc(50% + 10px); width: 9px; height: 9px; border-radius: 50%; background: var(--string); }
 [data-keyboard] .tabs, [data-keyboard] .topbar { display: none; }
 
@@ -90,7 +90,7 @@ main:focus { outline: none; }
 .button:disabled { opacity: .5; cursor: default; }
 .button:not(:disabled):active, .icon-button:active { transform: translateY(1px); }
 .icon-button { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; background: none; }
-.stamp { display: inline-block; padding: 4px 8px 2px; border: 2px solid currentColor; border-radius: 3px; font: 700 .8125rem/1.2 var(--type); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); }
+.stamp { display: inline-block; padding: 4px 8px 2px; border: 2px solid currentColor; border-radius: 3px; font: 700 .875rem/1.2 var(--type); text-transform: uppercase; color: var(--ink-soft); }
 .stamp-red { color: var(--red-ink); }
 .struck-out { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--red-ink); }
 select { min-height: 44px; max-width: 100%; padding: 0 10px; border: 1.5px solid currentColor; border-radius: 2px; background: transparent; }
@@ -116,7 +116,7 @@ dialog::backdrop { background: rgb(8 6 4 / .74); }
 
 /* ---- Evidence coming out of its envelope ---- */
 .find { width: min(100%, 420px); max-width: none; max-height: 100%; margin: auto; padding: 16px; border: 0; background: none; color: var(--cream); overflow: visible; }
-.find::backdrop { background: radial-gradient(70% 50% at 50% 32%, rgb(120 78 32 / .72), rgb(8 6 4 / .95)); }
+.find::backdrop { background: radial-gradient(70% 50% at 50% 32%, rgb(74 48 21 / .96), rgb(10 8 6 / .98)); }
 .envelope { position: relative; width: 280px; height: 270px; margin: 0 auto 20px; }
 .envelope-back { position: absolute; inset: 100px 0 0; background: #8b7548; border: 2px solid var(--ink); }
 .envelope-item { position: absolute; left: 24px; right: 24px; top: 0; padding: 10px; background: var(--grain), var(--paper-light); box-shadow: var(--drop); rotate: -2deg; animation: slide-out .9s .35s cubic-bezier(.2, .8, .25, 1) backwards; }

@@ -92,18 +92,22 @@ function Reconstruction({ reveal }: { reveal: Reveal }) {
   const wide = Math.max(...view.rooms.map((r) => r.plan.x + r.plan.width));
   const tall = Math.max(...view.rooms.map((r) => r.plan.y + r.plan.height));
 
+  const whereabouts = reveal.people.map((p) => reveal.movements.filter((m) => m.personId === p.id && minutes(m.from) <= now).at(-1)?.roomId ?? '');
+
   return (
     <section className="paper reconstruction">
       <h2>The evening, minute by minute</h2>
       <p className="now"><time>{clock(now)}</time><span aria-live="polite">{moment?.text}</span></p>
       <FloorMap rooms={view.rooms} passages={view.passages} marked={now >= murder ? reveal.murderRoomId : undefined}>
         {reveal.people.map((person, i) => {
-          const at = reveal.movements.filter((m) => m.personId === person.id && minutes(m.from) <= now).at(-1);
-          const plan = at && rooms.get(at.roomId);
+          const plan = rooms.get(whereabouts[i]!);
           if (!plan) return null;
+          // Stand people in rows along the bottom of the room, clear of its name.
+          const slot = whereabouts.slice(0, i).filter((r) => r === whereabouts[i]).length;
+          const perRow = Math.floor(plan.width / 1.3);
           const dead = i === 0 && now >= murder;
-          const left = ((plan.x + plan.width * (0.17 + (i % 3) * 0.33)) / wide) * 100;
-          const top = ((plan.y + plan.height * (i < 3 ? 0.5 : 0.8)) / tall) * 100;
+          const left = ((plan.x + 0.8 + (slot % perRow) * 1.25) / wide) * 100;
+          const top = ((plan.y + plan.height - 0.8 - Math.floor(slot / perRow) * 1.25) / tall) * 100;
           return <span key={person.id} className={`token${person.id === reveal.killerId ? ' is-killer' : ''}${dead ? ' is-dead' : ''}`} style={{ left: `${left}%`, top: `${top}%` }} title={person.name}>{initials(person.name)}</span>;
         })}
       </FloorMap>

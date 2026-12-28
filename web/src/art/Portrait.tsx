@@ -53,7 +53,7 @@ export function Portrait({ look, mood, name, thinking = false, className = '' }:
   const clip = `face-${look.face}`;
 
   return (
-    <svg className={`portrait ${className}`} viewBox="0 0 200 240" role="img" aria-label={`${name}, ${thinking ? 'thinking' : words[mood]}`}>
+    <svg className={`portrait ${className}`} viewBox="0 0 200 240" preserveAspectRatio="xMidYMin slice" role="img" aria-label={`${name}, ${thinking ? 'thinking' : words[mood]}`}>
       <defs>
         <clipPath id={clip}><path d={face} /></clipPath>
         <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">

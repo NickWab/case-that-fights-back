@@ -26,6 +26,7 @@ export function Interrogation({ suspect }: { suspect: Suspect }) {
 
   // Follow the conversation, unless the player has scrolled up to reread.
   const following = useRef(true);
+  const lastTop = useRef(0);
   useLayoutEffect(() => {
     const box = record.current;
     if (box && following.current) box.scrollTop = box.scrollHeight;
@@ -39,11 +40,13 @@ export function Interrogation({ suspect }: { suspect: Suspect }) {
 
   const act = (body: Parameters<typeof speak>[1]) => { following.current = true; speak(suspect.id, body); };
   const pressable = suspect.cracks.filter((c) => c.canPress);
-  const struck = last?.moved;
+  // React to a lie breaking now, not to one that broke before the player walked in.
+  const [lastOnEntry] = useState(last?.id);
+  const struck = last?.id !== lastOnEntry ? last?.moved : undefined;
 
   return (
     <div className="room">
-      <section className={`sitter${struck ? ` is-struck struck-${struck}` : ''}`} aria-label={suspect.name}>
+      <section className={`sitter${struck ? ` is-struck` : ''}`} aria-label={suspect.name}>
         <div className="sitter-photo" key={struck ? last!.id : 'still'}><Portrait look={suspect.look} mood={suspect.mood} name={suspect.name} thinking={busy && !reply.text} /></div>
         <div className="sitter-card">
           <a className="sitter-back" href={link('case', view.id, 'suspects')} aria-label="All suspects"><Icon name="back" /></a>
@@ -55,7 +58,12 @@ export function Interrogation({ suspect }: { suspect: Suspect }) {
 
       <section className="record" aria-label="Interview record">
         <div className="record-scroll" ref={record} tabIndex={0}
-          onScroll={(e) => { const b = e.currentTarget; following.current = b.scrollHeight - b.scrollTop - b.clientHeight < 60; }}>
+          onScroll={(e) => { const b = e.currentTarget;
+            // Only moving upwards counts as leaving. The box shrinking under an opening keyboard does not.
+            if (b.scrollHeight - b.scrollTop - b.clientHeight < 60) following.current = true;
+            else if (b.scrollTop < lastTop.current - 2) following.current = false;
+            lastTop.current = b.scrollTop;
+          }}>
           <p className="record-opening"><b>Statement of {suspect.name}</b>{suspect.statement}</p>
           {turns.map((turn) => {
             const speaking = reply?.turn.id === turn.id ? reply : undefined;
@@ -70,7 +78,7 @@ export function Interrogation({ suspect }: { suspect: Suspect }) {
                     : text ? <p>{text}{speaking && <i className="nib" />}</p>
                     : <p className="pondering">considers the question<i>.</i><i>.</i><i>.</i></p>}
                 </div>
-                {turn.moved && turn.moved !== 'held' && <span className={`stamp stamp-red stamp-${turn.moved}`}>{stageStamp[turn.moved]}</span>}
+                {turn.reply && turn.moved && turn.moved !== 'held' && <span className={`stamp stamp-red${struck && turn === last ? ' is-new' : ''}`}>{stageStamp[turn.moved]}</span>}
               </div>
             );
           })}
@@ -89,6 +97,8 @@ export function Interrogation({ suspect }: { suspect: Suspect }) {
           </div>
         )}
       </section>
+
+      {!view.closed && <Beside suspect={suspect} busy={busy || reply?.error !== undefined} onPresent={(evidenceId) => act({ kind: 'present', evidenceId })} />}
 
       {drawer && (
         <Sheet title="Present evidence" onClose={() => setDrawer(false)}>
@@ -113,6 +123,34 @@ export function Interrogation({ suspect }: { suspect: Suspect }) {
         </Sheet>
       )}
     </div>
+  );
+}
+
+/** On a wide desk the evidence lies next to the interview. Hidden on smaller screens, which use the drawer. */
+function Beside({ suspect, busy, onPresent }: { suspect: Suspect; busy: boolean; onPresent: (evidenceId: string) => void }) {
+  const { view } = useGame();
+  const [openId, setOpenId] = useState<string>();
+  return (
+    <section className="beside" aria-label="Evidence">
+      <h2>Evidence</h2>
+      <ul>
+        {view.evidence.map((item) => {
+          const open = item.id === openId;
+          return (
+            <li key={item.id} className={open ? 'is-open' : ''}>
+              <button className="beside-item" aria-expanded={open} onClick={() => setOpenId(open ? undefined : item.id)}><EvidenceArt kind={item.kind} /><strong>{item.name}</strong></button>
+              {open && (
+                <div className="beside-open">
+                  <p>{item.description}</p>
+                  {item.details.map((d) => d.text !== undefined && <p key={d.label}><b>{d.label}:</b> {d.text}</p>)}
+                  <button className="button button-ink" disabled={busy} onClick={() => onPresent(item.id)}>{suspect.turns.some((t) => t.evidenceId === item.id) ? 'Present it again' : 'Present it'}</button>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
