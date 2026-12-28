@@ -1,0 +1,168 @@
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
+import { EvidenceArt } from '../art/EvidenceArt';
+import { Portrait } from '../art/Portrait';
+import { useGame } from '../game';
+import { Icon } from '../parts/Icon';
+import { Sheet } from '../parts/Sheet';
+import { link } from '../route';
+import type { Crack, Suspect, Turn } from '../types';
+
+const maxLength = 500;
+const stageStamp = { held: '', denial: 'Denies it', partialAdmission: 'Gives ground', truth: 'Lie exposed' } as const;
+
+export function Interrogation({ suspect }: { suspect: Suspect }) {
+  const { view, live, speak, retryReply } = useGame();
+  const [drawer, setDrawer] = useState(false);
+  const [notes, setNotes] = useState(false);
+  const record = useRef<HTMLDivElement>(null);
+  const reply = live[suspect.id];
+  const busy = reply !== undefined && !reply.error;
+  const surname = suspect.name.split(' ').at(-1)!;
+
+  // A question shows at once, even before the server has it.
+  const turns: Turn[] = reply && !suspect.turns.some((t) => t.id === reply.turn.id)
+    ? [...suspect.turns, { ...reply.turn, found: [] }] : suspect.turns;
+  const last = turns.at(-1);
+
+  // Follow the conversation, unless the player has scrolled up to reread.
+  const following = useRef(true);
+  useLayoutEffect(() => {
+    const box = record.current;
+    if (box && following.current) box.scrollTop = box.scrollHeight;
+  }, [turns.length, reply?.text, reply?.error, suspect.cracks]);
+  useEffect(() => {
+    const box = record.current!;
+    const keep = new ResizeObserver(() => { if (following.current) box.scrollTop = box.scrollHeight; });
+    keep.observe(box);
+    return () => keep.disconnect();
+  }, []);
+
+  const act = (body: Parameters<typeof speak>[1]) => { following.current = true; speak(suspect.id, body); };
+  const pressable = suspect.cracks.filter((c) => c.canPress);
+  const struck = last?.moved;
+
+  return (
+    <div className="room">
+      <section className={`sitter${struck ? ` is-struck struck-${struck}` : ''}`} aria-label={suspect.name}>
+        <div className="sitter-photo" key={struck ? last!.id : 'still'}><Portrait look={suspect.look} mood={suspect.mood} name={suspect.name} thinking={busy && !reply.text} /></div>
+        <div className="sitter-card">
+          <a className="sitter-back" href={link('case', view.id, 'suspects')} aria-label="All suspects"><Icon name="back" /></a>
+          <h1>{suspect.name}</h1>
+          <p>{suspect.occupation}</p>
+          <button className="button button-small" onClick={() => setNotes(true)}>Statement</button>
+        </div>
+      </section>
+
+      <section className="record" aria-label="Interview record">
+        <div className="record-scroll" ref={record} tabIndex={0}
+          onScroll={(e) => { const b = e.currentTarget; following.current = b.scrollHeight - b.scrollTop - b.clientHeight < 60; }}>
+          <p className="record-opening"><b>Statement of {suspect.name}</b>{suspect.statement}</p>
+          {turns.map((turn) => {
+            const speaking = reply?.turn.id === turn.id ? reply : undefined;
+            const text = turn.reply ?? speaking?.text;
+            return (
+              <div className="exchange" key={turn.id}>
+                <Question turn={turn} />
+                <div className="answer">
+                  <b>{surname}</b>
+                  {speaking?.error
+                    ? <p className="failed">{speaking.error} <button className="button button-small" onClick={() => retryReply(suspect.id)}>Try again</button></p>
+                    : text ? <p>{text}{speaking && <i className="nib" />}</p>
+                    : <p className="pondering">considers the question<i>.</i><i>.</i><i>.</i></p>}
+                </div>
+                {turn.moved && turn.moved !== 'held' && <span className={`stamp stamp-red stamp-${turn.moved}`}>{stageStamp[turn.moved]}</span>}
+              </div>
+            );
+          })}
+          <div className="sr" aria-live="polite">{!busy && last?.reply ? `${surname}: ${last.reply}` : ''}</div>
+        </div>
+
+        {view.closed ? <p className="closed-note">The case is closed. This is the record as it stood.</p> : (
+          <div className="asking">
+            {pressable.map((c) => (
+              <button key={c.claimId} className="press" disabled={busy} onClick={() => act({ kind: 'press', claimId: c.claimId })}>
+                <strong>Press the point</strong><span>“{c.claim}”</span>
+              </button>
+            ))}
+            <Composer key={suspect.id} draftKey={`draft:${view.id}:${suspect.id}`} busy={busy} blocked={reply?.error !== undefined}
+              onAsk={(text) => act({ kind: 'ask', text })} onPresent={() => setDrawer(true)} />
+          </div>
+        )}
+      </section>
+
+      {drawer && (
+        <Sheet title="Present evidence" onClose={() => setDrawer(false)}>
+          <ul className="tray">
+            {view.evidence.map((item) => (
+              <li key={item.id}>
+                <button disabled={busy} onClick={() => { setDrawer(false); act({ kind: 'present', evidenceId: item.id }); }}>
+                  <EvidenceArt kind={item.kind} /><strong>{item.name}</strong>
+                  {suspect.turns.some((t) => t.evidenceId === item.id) && <span>Already shown</span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Sheet>
+      )}
+      {notes && (
+        <Sheet title={suspect.name} onClose={() => setNotes(false)}>
+          <p>{suspect.publicFacts}</p>
+          <h3>Statement on file</h3>
+          <p className="statement">“{suspect.statement}”</p>
+          {suspect.cracks.length > 0 && <><h3>Where the story breaks</h3><ul className="cracks">{suspect.cracks.map((c) => <CrackNote key={c.claimId} crack={c} />)}</ul></>}
+        </Sheet>
+      )}
+    </div>
+  );
+}
+
+function CrackNote({ crack }: { crack: Crack }) {
+  return (
+    <li>
+      <p className={crack.stage === 'truth' ? 'struck-out' : ''}>{crack.claim}</p>
+      <p><b>{stageStamp[crack.stage]}.</b> {crack.note}</p>
+      {crack.needsMoreProof && <p className="hint">Something is still being held back. More proof might shift it.</p>}
+    </li>
+  );
+}
+
+function Question({ turn }: { turn: Turn }) {
+  const { view } = useGame();
+  const item = view.evidence.find((e) => e.id === turn.evidenceId);
+  if (turn.kind === 'present') return <div className="question shown">{item && <EvidenceArt kind={item.kind} />}<p>You put down the {item?.name.toLowerCase() ?? 'evidence'}.</p></div>;
+  if (turn.kind === 'press') return <div className="question shown"><p>You press the point.</p></div>;
+  return <div className="question"><b>You</b><p>{turn.text}</p></div>;
+}
+
+function Composer({ draftKey, busy, blocked, onAsk, onPresent }:
+  { draftKey: string; busy: boolean; blocked: boolean; onAsk: (text: string) => void; onPresent: () => void }) {
+  const [text, setText] = useState(() => { try { return localStorage.getItem(draftKey) ?? ''; } catch { return ''; } });
+  const field = useRef<HTMLTextAreaElement>(null);
+  const ready = text.trim().length > 0 && !busy && !blocked;
+
+  useLayoutEffect(() => {
+    const box = field.current!;
+    box.style.height = 'auto';
+    box.style.height = `${Math.min(box.scrollHeight + 2, 120)}px`;
+    try { if (text) localStorage.setItem(draftKey, text); else localStorage.removeItem(draftKey); } catch { /* Private browsing. */ }
+  }, [text, draftKey]);
+
+  function submit(e?: FormEvent) {
+    e?.preventDefault();
+    if (!ready) return;
+    onAsk(text.trim());
+    setText('');
+  }
+
+  return (
+    <form className="composer" onSubmit={submit}>
+      <button type="button" className="button composer-present" disabled={busy || blocked} onClick={onPresent}><Icon name="evidence" /><span>Present evidence</span></button>
+      <div className="composer-line">
+        <textarea ref={field} rows={1} value={text} maxLength={maxLength} enterKeyHint="send" aria-label="Your question" placeholder="Ask a question"
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); submit(); } }} />
+        <button className="button button-main" disabled={!ready}>Ask</button>
+      </div>
+    </form>
+  );
+}

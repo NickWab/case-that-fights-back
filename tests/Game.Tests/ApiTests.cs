@@ -171,7 +171,10 @@ public class ApiTests
                { Content = JsonContent.Create(new { id = turnId, kind = "ask", text = "Where were you?" }) })
         using (var dropped = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead))
         using (var reader = new StreamReader(await dropped.Content.ReadAsStreamAsync()))
+        {
+            Assert.Contains("\"view\"", await reader.ReadLineAsync());
             Assert.Contains("First half", await reader.ReadLineAsync());
+        }
 
         // Two retries at once, while the suspect is still talking.
         var retries = new[] { AskAsync(client, game, suspect, turnId), AskAsync(client, game, suspect, turnId) };

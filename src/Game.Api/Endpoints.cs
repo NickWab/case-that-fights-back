@@ -8,7 +8,7 @@ public sealed record StartRequest(string ActionId);
 public sealed record SearchRequest(string ActionId, string SpotId);
 public sealed record InspectRequest(string ActionId, string EvidenceId, int Detail);
 
-/// <summary>One line of a streamed reply. Text pieces, then exactly one of View or Error.</summary>
+/// <summary>One line of a streamed reply: the view as the question lands, pieces of text, then the final view or an error.</summary>
 public sealed record StreamLine(string? Text = null, PlayerView? View = null, string? Error = null);
 
 public static class Endpoints
@@ -70,13 +70,14 @@ public static class Endpoints
         WithAsync(store, id, async game =>
         {
             // The question, and anything it unlocks, is saved before the suspect starts to speak.
-            await game.UpdateAsync(progress => game.Engine.BeginTurn(progress, suspectId, request));
+            var (begun, _) = await game.UpdateAsync(progress => game.Engine.BeginTurn(progress, suspectId, request));
 
             var response = http.Response;
             response.ContentType = "application/x-ndjson; charset=utf-8";
             response.Headers["X-Accel-Buffering"] = "no";
             try
             {
+                await Line(new(View: PlayerViews.For(game.Engine, begun)));
                 await foreach (var text in runner.ListenAsync(game, suspectId, request.Id, http.RequestAborted)) await Line(new(Text: text));
                 await Line(new(View: PlayerViews.For(game.Engine, game.Progress)));
             }

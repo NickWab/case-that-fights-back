@@ -10,6 +10,8 @@ public sealed class Progress
     public required string StartedBy { get; init; }
     public required DateTimeOffset StartedAt { get; init; }
     public required DateTimeOffset UpdatedAt { get; set; }
+    /// <summary>Goes up with every save, so the browser can ignore a response that arrives late.</summary>
+    public int Version { get; set; }
 
     public List<FoundEvidence> Evidence { get; init; } = [];
     public List<string> SearchedSpots { get; init; } = [];

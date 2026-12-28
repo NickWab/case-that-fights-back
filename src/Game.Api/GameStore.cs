@@ -26,6 +26,7 @@ public sealed class GameSession(string folder, CaseFile file, Progress progress)
             var next = progress.Copy();
             var result = change(next);
             next.UpdatedAt = DateTimeOffset.UtcNow;
+            next.Version++;
             await GameStore.WriteAsync(Path.Combine(folder, GameStore.ProgressFileName), JsonSerializer.Serialize(next, CaseJson.Options));
             progress = next;
             return (next, result);

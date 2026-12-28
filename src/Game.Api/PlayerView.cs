@@ -10,7 +10,7 @@ namespace Game.Api;
 public sealed record CaseSummary(string Id, string Title, string Place, DateTimeOffset UpdatedAt, bool Closed, int EvidenceFound, int EvidenceTotal, int Questions);
 
 public sealed record PlayerView(
-    string Id, string Title, string Place, string PlaceDescription, bool Closed,
+    string Id, int Version, string Title, string Place, string PlaceDescription, bool Closed,
     VictimView Victim, IReadOnlyList<string> OpeningFacts,
     IReadOnlyList<RoomView> Rooms, IReadOnlyList<PassageView> Passages,
     IReadOnlyList<SuspectView> Suspects,
@@ -56,7 +56,7 @@ public static class PlayerViews
     public static PlayerView For(CaseEngine engine, Progress progress)
     {
         var file = engine.File;
-        return new(progress.GameId, file.Title, file.Setting.Name, file.Setting.Description, progress.Accusation is not null,
+        return new(progress.GameId, progress.Version, file.Title, file.Setting.Name, file.Setting.Description, progress.Accusation is not null,
             new(file.Victim.Name, file.Victim.Age, file.Victim.Occupation, file.Victim.Description), file.OpeningFacts,
             [.. file.FloorPlan.Rooms.Select(r => RoomFor(engine, progress, r))],
             [.. file.FloorPlan.Passages.Select(p => new PassageView(p.A, p.B))],
