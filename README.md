@@ -17,15 +17,16 @@ Install these two:
 
 1. Create an API key at [platform.claude.com](https://platform.claude.com) and add some credit. Set a low monthly
    spending limit too, because anyone on your Wi-Fi can open the game.
-2. In the terminal you will start the game from, run the line below, then paste the key when it waits for you.
+   If the Console asks where your code runs, choose **Somewhere else**; the other choices don't give you a key.
+2. In the terminal you will start the game from, set the key.
 
-   macOS and Linux (nothing shows as you paste):
+   macOS and Linux: run this, then paste the key and press Enter (nothing shows as you paste).
    ```
    read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY
    ```
-   Windows PowerShell:
+   Windows PowerShell: run this, then copy the key in your browser. It picks the key up from the clipboard.
    ```
-   $env:ANTHROPIC_API_KEY = Read-Host "Paste your key"
+   while ("$(Get-Clipboard)".Trim() -notlike "sk-ant-*") { Start-Sleep 1 }; $env:ANTHROPIC_API_KEY = "$(Get-Clipboard)".Trim(); "Key saved, length $($env:ANTHROPIC_API_KEY.Length)"
    ```
 3. Start the game from the same window. It prints which kind of suspects you have.
 
@@ -39,7 +40,7 @@ To play with the script even though a key is set, add `--Suspects scripted`. The
 | | |
 |---|---|
 | Scripted suspects | free |
-| AI suspects, about 60 questions | about $0.50, estimated from list prices and not yet measured |
+| AI suspects, about 60 questions | about $0.15 to $0.50; the first three real replies cost $0.0073 together, and later ones cost a little more as the conversation grows |
 
 The game logs what it has spent after every reply.
 

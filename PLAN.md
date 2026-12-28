@@ -168,7 +168,7 @@ These are calculated from list prices and assumed message sizes, not measured. I
 | Item | Estimate |
 |---|---|
 | Generate one case | $1–3, depending on repairs |
-| Play one case, about 60 questions | about $0.50 (about $1 with Opus suspects) |
+| Play one case, about 60 questions | about $0.15 to $0.50 (first three real replies: $0.0073 together) |
 | Fairness test, 5 attempts of 40 questions | $2–4; shows its own estimate and asks first |
 | Milestones 1 and 2, and all automated tests | $0, no key needed |
 
