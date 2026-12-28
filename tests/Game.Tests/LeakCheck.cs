@@ -28,7 +28,8 @@ internal static class LeakCheck
 
         var known = Known(file, progress, choicesAllowed);
         var hidden = AllStrings(Sample.Json).Concat(AllStrings(Sample.ScriptJson)).ToHashSet();
-        hidden.ExceptWith(known);
+        // Words inside something already discovered are not hidden either.
+        hidden.RemoveWhere(h => known.Any(k => k.Contains(h, StringComparison.OrdinalIgnoreCase)));
         // The words that trigger scripted answers are everyday phrases such as "after dinner".
         hidden.ExceptWith(Script.Read(Sample.ScriptJson).Suspects.SelectMany(s => s.Topics).SelectMany(t => t.Keywords));
 
