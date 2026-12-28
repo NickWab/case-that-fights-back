@@ -1,0 +1,744 @@
+{
+  "suspects": [
+    {
+      "id": "s1",
+      "topics": [
+        {
+          "keywords": [
+            "hello",
+            "good evening",
+            "who are you",
+            "your name",
+            "your job",
+            "your work",
+            "what do you do"
+          ],
+          "text": "Rafe Dunnock. I'm the fellow on the bridge, pulling the strings. If a duck in a waistcoat ever made you cry, that was me."
+        },
+        {
+          "keywords": [
+            "where were you",
+            "where did you",
+            "alibi",
+            "your movements",
+            "this evening",
+            "tonight",
+            "foyer",
+            "smoke",
+            "cigarette"
+          ],
+          "text": "Green room till ten to ten, then a smoke in the foyer, then the little stage with Juno from just after ten. It's not much of an adventure, is it?"
+        },
+        {
+          "keywords": [
+            "stage",
+            "lights",
+            "lamps",
+            "cues",
+            "rehears"
+          ],
+          "text": "We ran the whole first act. I shout a number, Juno makes the moon come up, and we both sign for it. Osric's rule, that. He'd have had the mice sign."
+        },
+        {
+          "keywords": [
+            "osric",
+            "vane",
+            "victim",
+            "the master",
+            "get on with"
+          ],
+          "text": "I loved the old man. He taught me to make a wooden king breathe. You don't get two of those in a life."
+        },
+        {
+          "keywords": [
+            "debt",
+            "toast",
+            "speech",
+            "supper",
+            "glass"
+          ],
+          "text": "He raised a glass to Josef Brandl and said an old debt would be paid. I laughed with everyone else. I laugh when I'm nervous."
+        },
+        {
+          "keywords": [
+            "josef",
+            "brandl",
+            "daughter",
+            "share"
+          ],
+          "text": "Josef was the carver before my time. He's all over the building, if you look. I never heard he had a daughter."
+        },
+        {
+          "keywords": [
+            "wages",
+            "book",
+            "accounts",
+            "money",
+            "penny",
+            "pay"
+          ],
+          "text": "Only two of us ever kept the wages book. Miss Ashby from the start, and me for half of it since 1953. She does the old columns and I do the new ones."
+        },
+        {
+          "keywords": [
+            "juno",
+            "tamm",
+            "carver"
+          ],
+          "text": "Juno? Best hands in the house after mine. She looked sick as a cat at supper, but don't tell her I said so."
+        },
+        {
+          "keywords": [
+            "ashby",
+            "gwendolen",
+            "wardrobe"
+          ],
+          "text": "She sews my buttons on and tells me I'm too thin. You could set your watch by her, if you had a watch."
+        },
+        {
+          "keywords": [
+            "crisp",
+            "bartholomew",
+            "organ"
+          ],
+          "text": "Barty's older than the organ. He's been asking me to repeat myself a good deal this year."
+        },
+        {
+          "keywords": [
+            "office",
+            "desk"
+          ],
+          "text": "The office? Osric's den. You don't go in unless you've got a reason."
+        },
+        {
+          "keywords": [
+            "horses",
+            "bet",
+            "owe",
+            "note",
+            "forgave"
+          ],
+          "text": "I'd backed a horse called Certain Thing. It wasn't. Osric tore the note up and shook my hand. I'd have given him both of mine.",
+          "afterLie": "l3"
+        },
+        {
+          "keywords": [
+            "alive",
+            "when you left",
+            "last to see"
+          ],
+          "text": "He was alive, Inspector. He was winding that ticket machine and humming. I shut the door on him humming.",
+          "afterLie": "l3"
+        },
+        {
+          "keywords": [
+            "who killed",
+            "who did it",
+            "murderer",
+            "killer",
+            "suspect"
+          ],
+          "text": "I've been over it and over it. Whoever I pick, I can't make the strings reach."
+        },
+        {
+          "keywords": [
+            "mallet",
+            "poker",
+            "weapon",
+            "hook"
+          ],
+          "text": "There's a hundred heavy things in a theatre. I've been hit by most of them."
+        }
+      ],
+      "beats": [
+        {
+          "lieId": "l3",
+          "stage": "denial",
+          "text": "I was in the foyer, having a smoke. Ask the playbills, they never took their eyes off me."
+        },
+        {
+          "lieId": "l3",
+          "stage": "partialAdmission",
+          "text": "All right, all right. I put my head round his door. It was private, and it was over in no time."
+        },
+        {
+          "lieId": "l3",
+          "stage": "truth",
+          "text": "I was in there from about seven minutes to ten till just after the hour. I'd lost a hundred and forty pounds of the theatre's money on horses, and I told him so. He tore up my note and forgave me. He was alive when I left, I swear it."
+        }
+      ],
+      "reactions": [
+        {
+          "evidenceId": "e1",
+          "text": "That's our cue sheet. Every line signed, his and hers. Osric would be proud."
+        },
+        {
+          "evidenceId": "e4",
+          "text": "That machine. He stamped everything with it. He stamped my hand once."
+        }
+      ],
+      "shrugs": [
+        "Never seen it before. Does it do tricks?",
+        "I'd tell you a story about that, but I'd be making it up.",
+        "Not mine, Inspector. I'd have lost it by now."
+      ],
+      "fallbacks": [
+        "You've lost me there, and I'm usually the one who does the losing.",
+        "That's not something I'd know. I only see the tops of people's heads.",
+        "Ask me something with a punchline.",
+        "I couldn't say, honestly."
+      ]
+    },
+    {
+      "id": "s2",
+      "topics": [
+        {
+          "keywords": [
+            "hello",
+            "good evening",
+            "who are you",
+            "your name",
+            "your job",
+            "your work",
+            "what do you do"
+          ],
+          "text": "Gwendolen Ashby, my dear. I dress the company, I mind the wages, and I make the tea. Will you have a cup?"
+        },
+        {
+          "keywords": [
+            "where were you",
+            "where did you",
+            "alibi",
+            "your movements",
+            "this evening",
+            "tonight",
+            "sewing",
+            "coats"
+          ],
+          "text": "In the green room until twenty to ten, and then at my sewing table. Nine small coats, my dear. One doesn't wander off from nine small coats."
+        },
+        {
+          "keywords": [
+            "osric",
+            "vane",
+            "victim",
+            "the master",
+            "get on with"
+          ],
+          "text": "Thirty-three years I knew him. He never once remembered his scarf."
+        },
+        {
+          "keywords": [
+            "debt",
+            "toast",
+            "speech",
+            "supper",
+            "glass"
+          ],
+          "text": "Osric grew sentimental over sherry. I couldn't tell you what he meant, and I don't suppose he could either."
+        },
+        {
+          "keywords": [
+            "josef",
+            "brandl",
+            "daughter",
+            "share"
+          ],
+          "text": "Poor Josef. He carved most of what you see. It was all such a long time ago, my dear."
+        },
+        {
+          "keywords": [
+            "wages",
+            "book",
+            "accounts",
+            "money",
+            "penny",
+            "pay"
+          ],
+          "text": "Every penny is written down, in ink. Rafe helps me with the newer pages. You may look, when you've washed your hands."
+        },
+        {
+          "keywords": [
+            "juno",
+            "tamm",
+            "carver"
+          ],
+          "text": "A good girl. She doesn't eat enough, and she keeps that chest of hers locked, quite rightly."
+        },
+        {
+          "keywords": [
+            "rafe",
+            "dunnock"
+          ],
+          "text": "A dear, foolish boy. One worries about him and money, but one doesn't say so."
+        },
+        {
+          "keywords": [
+            "crisp",
+            "bartholomew",
+            "organ"
+          ],
+          "text": "Bartholomew and I are the last of the old company. We don't always agree about the past, but at least we both remember it."
+        },
+        {
+          "keywords": [
+            "meter",
+            "shilling",
+            "light",
+            "lamp",
+            "dark"
+          ],
+          "text": "That meter eats shillings like a horse. It's always been so."
+        },
+        {
+          "keywords": [
+            "key",
+            "chest",
+            "tool",
+            "ring"
+          ],
+          "text": "I carry a great many keys, my dear. A theatre is mostly doors."
+        },
+        {
+          "keywords": [
+            "mallet",
+            "weapon",
+            "killed him",
+            "kill him",
+            "did you kill"
+          ],
+          "text": "What a thing to ask a person. Drink your tea."
+        },
+        {
+          "keywords": [
+            "who killed",
+            "who did it",
+            "murderer",
+            "killer",
+            "suspect"
+          ],
+          "text": "I shouldn't like to say, my dear. It would only be gossip, and there has been quite enough unhappiness for one night."
+        }
+      ],
+      "beats": [
+        {
+          "lieId": "l1",
+          "stage": "denial",
+          "text": "I was sewing the whole evening. Nine coats don't hem themselves, my dear."
+        },
+        {
+          "lieId": "l1",
+          "stage": "partialAdmission",
+          "text": "The light did go out, now that you mention it. I may have sat a while in the dark. I may have stepped to the door."
+        },
+        {
+          "lieId": "l1",
+          "stage": "truth",
+          "text": "Very well. I left the wardrobe at seven minutes past ten, and it was nearly half past before I sat down again. Where I went is my own affair, and I shan't discuss it."
+        },
+        {
+          "lieId": "l2",
+          "stage": "denial",
+          "text": "Thirty years I have kept those books, and nobody ever found a penny out of place."
+        },
+        {
+          "lieId": "l2",
+          "stage": "partialAdmission",
+          "text": "There was some arrangement with poor Josef, long ago. It lapsed. These things do."
+        },
+        {
+          "lieId": "l2",
+          "stage": "truth",
+          "text": "Josef left his half to his little girl, and I promised him I'd send it on. I kept it, my dear. Every year. Osric had found out, and he meant to say so."
+        }
+      ],
+      "reactions": [
+        {
+          "evidenceId": "e2",
+          "text": "Oh, Rafe. I did wonder."
+        },
+        {
+          "evidenceId": "e4",
+          "text": "He would stamp the time on everything. As if any of us could forget how late it was."
+        }
+      ],
+      "shrugs": [
+        "I'm sure I don't know what that is, my dear.",
+        "Do put it down, it looks dusty.",
+        "I can't help you with that one."
+      ],
+      "fallbacks": [
+        "I'm afraid I don't follow you, my dear. Another cup?",
+        "That's quite outside my sewing basket.",
+        "I couldn't tell you.",
+        "You'd do better to ask one of the others."
+      ]
+    },
+    {
+      "id": "s3",
+      "topics": [
+        {
+          "keywords": [
+            "hello",
+            "good evening",
+            "who are you",
+            "your name",
+            "your job",
+            "your work",
+            "what do you do"
+          ],
+          "text": "Juno Tamm. I carve. I mend."
+        },
+        {
+          "keywords": [
+            "where were you",
+            "where did you",
+            "alibi",
+            "your movements",
+            "this evening",
+            "tonight",
+            "strings"
+          ],
+          "text": "Green room. Then the stage, checking strings. Then the lights with Rafe."
+        },
+        {
+          "keywords": [
+            "stage",
+            "lights",
+            "lamps",
+            "cues",
+            "rehears"
+          ],
+          "text": "Rafe calls, I switch. We were there from just after ten until past half past. Neither of us left."
+        },
+        {
+          "keywords": [
+            "hear",
+            "sound",
+            "noise",
+            "tapping",
+            "unusual"
+          ],
+          "text": "A tapping. Faint and steady, from somewhere above the stage, while we did the lights. I don't know who or what. Pipes, I thought."
+        },
+        {
+          "keywords": [
+            "osric",
+            "vane",
+            "victim",
+            "the master",
+            "get on with"
+          ],
+          "text": "He gave me a workshop when nobody else would hire me. I'd have worked for nothing."
+        },
+        {
+          "keywords": [
+            "chest",
+            "tools",
+            "locked",
+            "key",
+            "mallet",
+            "loop"
+          ],
+          "text": "The chest stays locked. The blades are sharp. There are two keys. Mine, and one on Miss Ashby's ring."
+        },
+        {
+          "keywords": [
+            "harlequin",
+            "puppet",
+            "oldest",
+            "face",
+            "head"
+          ],
+          "text": "Harlequin is from 1862. He opens the season. He's… he is hanging where he should."
+        },
+        {
+          "keywords": [
+            "debt",
+            "toast",
+            "speech",
+            "supper",
+            "glass"
+          ],
+          "text": "He talked about a debt. I wasn't listening properly. I had something on my mind."
+        },
+        {
+          "keywords": [
+            "josef",
+            "brandl",
+            "daughter",
+            "share"
+          ],
+          "text": "His work is everywhere here. I've learned more from his chisel marks than from any person."
+        },
+        {
+          "keywords": [
+            "rafe",
+            "dunnock"
+          ],
+          "text": "He talks. I like it. It means I don't have to."
+        },
+        {
+          "keywords": [
+            "ashby",
+            "gwendolen",
+            "wardrobe"
+          ],
+          "text": "She brings me soup. I never asked her to."
+        },
+        {
+          "keywords": [
+            "crisp",
+            "bartholomew",
+            "organ"
+          ],
+          "text": "He plays too loudly lately. I don't mind it."
+        },
+        {
+          "keywords": [
+            "crack",
+            "copy",
+            "paint",
+            "broke"
+          ],
+          "text": "It slipped out of my hands this afternoon. A hundred years old, and I dropped it. I carved the copy in four hours. I was going to tell him after the opening.",
+          "afterLie": "l4"
+        },
+        {
+          "keywords": [
+            "who killed",
+            "who did it",
+            "murderer",
+            "killer",
+            "suspect"
+          ],
+          "text": "I don't know. I'd say so if I did."
+        }
+      ],
+      "beats": [
+        {
+          "lieId": "l4",
+          "stage": "denial",
+          "text": "I was on the stage. The strings needed checking."
+        },
+        {
+          "lieId": "l4",
+          "stage": "partialAdmission",
+          "text": "I went to my shop first. To put something away. That's all."
+        },
+        {
+          "lieId": "l4",
+          "stage": "truth",
+          "text": "I was in the carving shop from quarter to ten until just before ten. I cracked the old Harlequin's face this afternoon. I was hiding it. The one on the puppet is a copy I made."
+        }
+      ],
+      "reactions": [
+        {
+          "evidenceId": "e1",
+          "text": "My initials. His initials. Every line."
+        },
+        {
+          "evidenceId": "e7",
+          "text": "That's my mallet's place. It was there this afternoon. I didn't take it, and I didn't leave the chest open."
+        }
+      ],
+      "shrugs": [
+        "Not mine.",
+        "I don't know that.",
+        "It's well made. That's all I can tell you."
+      ],
+      "fallbacks": [
+        "I don't know.",
+        "That isn't something I can answer.",
+        "Ask me about wood.",
+        "I couldn't say."
+      ]
+    },
+    {
+      "id": "s4",
+      "topics": [
+        {
+          "keywords": [
+            "hello",
+            "good evening",
+            "who are you",
+            "your name",
+            "your job",
+            "your work",
+            "what do you do"
+          ],
+          "text": "Bartholomew Crisp, organist to this establishment since 1927, and I'll thank you to speak up, for the draught in here is fearful."
+        },
+        {
+          "keywords": [
+            "where were you",
+            "where did you",
+            "alibi",
+            "your movements",
+            "this evening",
+            "tonight",
+            "walk",
+            "foyer",
+            "constitutional"
+          ],
+          "text": "In the green room until ten, communing with a trifle, and thereafter in the foyer, taking the constitutional that my doctor prescribes and I resent."
+        },
+        {
+          "keywords": [
+            "found",
+            "body",
+            "discover",
+            "good night"
+          ],
+          "text": "I went to wish him good night, as I have every night since 1931, and he was at his desk, and he did not answer. I should rather not go on."
+        },
+        {
+          "keywords": [
+            "osric",
+            "vane",
+            "victim",
+            "the master",
+            "get on with",
+            "quarrel"
+          ],
+          "text": "We quarrelled on Mondays and were reconciled by Saturday, for thirty-one years. I do not know what one does with a Monday now."
+        },
+        {
+          "keywords": [
+            "debt",
+            "toast",
+            "speech",
+            "supper",
+            "glass"
+          ],
+          "text": "He drank to Josef. I had not heard the name aloud in years, and I am afraid I took another glass on the strength of it."
+        },
+        {
+          "keywords": [
+            "josef",
+            "brandl",
+            "daughter",
+            "share",
+            "1932",
+            "old days",
+            "early"
+          ],
+          "text": "In 1932 there were just the three of us left to run the place, Osric, Miss Ashby and myself, with Josef's puppets looking on. Everyone else came long afterwards."
+        },
+        {
+          "keywords": [
+            "organ",
+            "loft",
+            "music",
+            "play",
+            "keyboard"
+          ],
+          "text": "The organ is resting, Inspector, as any artist must on the eve of a hundredth season."
+        },
+        {
+          "keywords": [
+            "wages",
+            "book",
+            "accounts",
+            "money",
+            "penny",
+            "pay"
+          ],
+          "text": "I have never seen inside the wages book. I receive my envelope, and I weep."
+        },
+        {
+          "keywords": [
+            "rafe",
+            "dunnock"
+          ],
+          "text": "A charming young man who mumbles. They all mumble now."
+        },
+        {
+          "keywords": [
+            "juno",
+            "tamm",
+            "carver"
+          ],
+          "text": "Miss Tamm speaks so seldom that one is never sure one has missed anything."
+        },
+        {
+          "keywords": [
+            "ashby",
+            "gwendolen",
+            "wardrobe"
+          ],
+          "text": "A pillar of the house. She has mothered us for thirty years, whether or not we cared to be mothered."
+        },
+        {
+          "keywords": [
+            "deaf",
+            "hearing",
+            "ears",
+            "practise",
+            "practice"
+          ],
+          "text": "The top notes went first, like the good chocolates. I have been learning to play by touch. You will not tell them until after the opening, will you?",
+          "afterLie": "l5"
+        },
+        {
+          "keywords": [
+            "key",
+            "locked",
+            "caddy",
+            "tea"
+          ],
+          "text": "I locked the door and dropped the key in the tea, where I supposed nobody would look before breakfast. I am not a natural criminal.",
+          "afterLie": "l5"
+        },
+        {
+          "keywords": [
+            "who killed",
+            "who did it",
+            "murderer",
+            "killer",
+            "suspect"
+          ],
+          "text": "I have sat among these people for a lifetime, Inspector, and I find that I cannot point at one of them."
+        }
+      ],
+      "beats": [
+        {
+          "lieId": "l5",
+          "stage": "denial",
+          "text": "I was in the foyer, Inspector, walking up and down, and I would thank people not to mumble their accusations."
+        },
+        {
+          "lieId": "l5",
+          "stage": "partialAdmission",
+          "text": "I may have looked in at the loft. An organist does worry about the damp."
+        },
+        {
+          "lieId": "l5",
+          "stage": "truth",
+          "text": "I was in the organ loft, from a few minutes past ten until after half past, playing a keyboard that makes no sound. I am going deaf, Inspector, and I have been learning to do without. I locked the door and hid the key, so that nobody should see."
+        }
+      ],
+      "reactions": [
+        {
+          "evidenceId": "e3",
+          "text": "Josef's share… That is a very old piece of paper. There were not many of us here in those days."
+        },
+        {
+          "evidenceId": "e4",
+          "text": "He was forever stamping things. I have a drawer full of birthday cards, each with the time on it."
+        }
+      ],
+      "shrugs": [
+        "It means nothing to me, I regret to say.",
+        "Hold it nearer the light. No, I am none the wiser.",
+        "I have never had the pleasure of its acquaintance."
+      ],
+      "fallbacks": [
+        "Would you say that again? The draught took it.",
+        "I am an organist, Inspector, not an oracle.",
+        "That lies outside my repertoire.",
+        "I regret that I cannot help you there."
+      ]
+    }
+  ]
+}

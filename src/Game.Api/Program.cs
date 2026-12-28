@@ -9,7 +9,8 @@ if (args is ["interview-check", ..]) return await InterviewCheck.RunAsync(args[1
 var builder = WebApplication.CreateBuilder(args);
 var settings = builder.Configuration;
 var port = settings.GetValue("Port", 5080);
-var cases = settings["Cases"] ?? "cases";
+var data = settings["Data"] ?? "data";
+var library = new Library(settings["Cases"] ?? "cases");
 
 builder.WebHost.ConfigureKestrel(kestrel =>
 {
@@ -20,9 +21,9 @@ builder.WebHost.ConfigureKestrel(kestrel =>
 builder.Logging.AddFilter("Microsoft", LogLevel.Warning);
 builder.Services.ConfigureHttpJsonOptions(json => ApiJson.Configure(json.SerializerOptions));
 builder.Services.AddSingleton(services =>
-    new GameStore(settings["Data"] ?? "data", cases, services.GetRequiredService<ILogger<GameStore>>()));
+    new GameStore(data, library, services.GetRequiredService<ILogger<GameStore>>()));
 
-// With an API key the suspects are played by AI, and without one they follow the sample's script.
+// With an API key the suspects are played by AI, and without one they follow a script.
 var key = Environment.GetEnvironmentVariable(ClaudeModel.KeyVariable);
 var mode = settings["Suspects"] ?? "auto";
 if (mode == "ai" && string.IsNullOrWhiteSpace(key))
@@ -34,11 +35,16 @@ var about = new About(mode == "ai" || (mode == "auto" && !string.IsNullOrWhiteSp
 var models = settings.GetSection("Models").Get<ModelSettings>() ?? new ModelSettings();
 builder.Services.AddSingleton(about);
 builder.Services.AddSingleton(new CostMeter(models));
+if (about.Suspects == SuspectsBy.Ai)
+    builder.Services.AddSingleton(new WritingModel(models, settings.GetValue("MaxCaseCost", 4m), meter => new ClaudeModel(models, meter, key!)));
+builder.Services.AddSingleton(library);
+builder.Services.AddSingleton(services => new CaseMaker(data, services.GetRequiredService<GameStore>(), services.GetService<WritingModel>(),
+    services.GetRequiredService<IHostApplicationLifetime>().ApplicationStopping, services.GetRequiredService<ILogger<CaseMaker>>()));
 builder.Services.AddSingleton<ISuspectActor>(services =>
 {
     var delay = settings.GetValue<double?>("WordDelayMs");
     if (about.Suspects == SuspectsBy.Script)
-        return new ScriptedActor(Script.Read(File.ReadAllText(Path.Combine(cases, "sample", Script.FileName))), TimeSpan.FromMilliseconds(delay ?? 45));
+        return new ScriptedActor(library.Scripts, TimeSpan.FromMilliseconds(delay ?? 45));
     var log = services.GetRequiredService<ILogger<AiActor>>();
     return new AiActor(new ClaudeModel(models, services.GetRequiredService<CostMeter>(), key!), TimeSpan.FromMilliseconds(delay ?? 25),
         finding =>
@@ -49,13 +55,14 @@ builder.Services.AddSingleton<ISuspectActor>(services =>
 });
 builder.Services.AddSingleton<TurnRunner>();
 if (settings.GetValue("NaturalVoices", true) && !builder.Environment.IsEnvironment("Testing"))
-    builder.Services.AddSingleton<IVoices>(services => new NaturalVoices(settings["Data"] ?? "data", new HttpClient { Timeout = Timeout.InfiniteTimeSpan },
+    builder.Services.AddSingleton<IVoices>(services => new NaturalVoices(data, new HttpClient { Timeout = Timeout.InfiniteTimeSpan },
         services.GetRequiredService<ILogger<NaturalVoices>>(), services.GetRequiredService<IHostApplicationLifetime>().ApplicationStopping));
 else
     builder.Services.AddSingleton<IVoices, NoVoices>();
 
 var app = builder.Build();
 app.Services.GetRequiredService<GameStore>();
+app.Services.GetRequiredService<CaseMaker>();
 app.Services.GetRequiredService<IVoices>();
 
 app.Use(async (context, next) =>

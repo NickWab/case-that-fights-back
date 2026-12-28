@@ -4,7 +4,9 @@ using Game.Core.Play;
 
 namespace Game.Api;
 
-public sealed record StartRequest(string ActionId);
+/// <param name="CaseId">Which hand-written case to open.</param>
+public sealed record StartRequest(string ActionId, string CaseId);
+public sealed record MakeRequest(string ActionId, Scenery? Scenery = null);
 public sealed record SearchRequest(string ActionId, string SpotId);
 public sealed record InspectRequest(string ActionId, string EvidenceId, int Detail);
 
@@ -50,9 +52,19 @@ public static class Endpoints
 
         api.MapPost("/cases", async (StartRequest request, GameStore store) =>
         {
-            if (request.ActionId.Length is < 8 or > 64) throw new RuleException("That action has no valid ID.");
-            return PlayerViews.Summary(await store.StartSampleAsync(request.ActionId));
+            CheckAction(request.ActionId);
+            return PlayerViews.Summary(await store.StartAsync(request.ActionId, request.CaseId));
         });
+
+        api.MapGet("/library", (Library library) => library.Covers);
+
+        api.MapGet("/making", (CaseMaker maker) => maker.View);
+        api.MapPost("/making", (MakeRequest request, CaseMaker maker) =>
+        {
+            CheckAction(request.ActionId);
+            return maker.Start(request.ActionId, request.Scenery);
+        });
+        api.MapDelete("/making", (CaseMaker maker) => maker.Dismiss());
 
         api.MapGet("/cases/{id}", (string id, GameStore store) => With(store, id, game => View(game, game.Progress)));
 
@@ -84,9 +96,15 @@ public static class Endpoints
         api.MapFallback(() => Problem("There is nothing here.", 404));
     }
 
-    private static Task<IResult> TurnAsync(string id, string suspectId, TurnRequest request, GameStore store, TurnRunner runner, HttpContext http) =>
+    private static void CheckAction(string id)
+    {
+        if (id.Length is < 8 or > 64) throw new RuleException("That action has no valid ID.");
+    }
+
+    private static Task<IResult> TurnAsync(string id, string suspectId, TurnRequest request, GameStore store, ISuspectActor actor, TurnRunner runner, HttpContext http) =>
         WithAsync(store, id, async game =>
         {
+            if (!actor.CanPlay(game.File.Id)) throw new RuleException("The people in this case are played by AI. Start the game with your API key to question them.");
             // The question, and anything it unlocks, is saved before the suspect starts to speak.
             var (begun, _) = await game.UpdateAsync(progress => game.Engine.BeginTurn(progress, suspectId, request));
 

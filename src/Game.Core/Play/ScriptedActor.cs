@@ -24,9 +24,12 @@ public sealed record ScriptTopic(IReadOnlyList<string> Keywords, string Text, st
 public sealed record ScriptBeat(string LieId, LieStage Stage, string Text);
 public sealed record ScriptReaction(string EvidenceId, string Text);
 
-/// <summary>Hand-written suspects for the sample case. No AI.</summary>
-public sealed partial class ScriptedActor(Script script, TimeSpan wordDelay) : ISuspectActor
+/// <summary>Hand-written suspects for the hand-written cases. No AI.</summary>
+/// <param name="scripts">By case ID.</param>
+public sealed partial class ScriptedActor(IReadOnlyDictionary<string, Script> scripts, TimeSpan wordDelay) : ISuspectActor
 {
+    public bool CanPlay(string caseId) => scripts.ContainsKey(caseId);
+
     public async IAsyncEnumerable<string> ReplyAsync(SuspectScene scene, [EnumeratorCancellation] CancellationToken cancel)
     {
         var line = Choose(scene);
@@ -36,7 +39,7 @@ public sealed partial class ScriptedActor(Script script, TimeSpan wordDelay) : I
 
     public string Choose(SuspectScene scene)
     {
-        var lines = script.Suspects.Single(s => s.Id == scene.Suspect.Id);
+        var lines = scripts[scene.CaseId].Suspects.Single(s => s.Id == scene.Suspect.Id);
 
         if (scene.Current.Beat is { } beat)
             return lines.Beats.Single(b => b.LieId == beat.LieId && b.Stage == beat.Stage).Text;

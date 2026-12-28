@@ -189,16 +189,21 @@ public class PlayTests
     [Fact]
     public void The_script_covers_every_suspect_and_every_step_of_every_lie()
     {
-        var script = Script.Read(Sample.ScriptJson);
-        Assert.Equal(File.Suspects.Select(s => s.Id), script.Suspects.Select(s => s.Id));
-        foreach (var (suspect, lines) in File.Suspects.Zip(script.Suspects))
+        foreach (var cover in Sample.Library.Covers) Covers(Sample.Library.Find(cover.Id)!);
+    }
+
+    private static void Covers(CaseFile file)
+    {
+        var script = Sample.Library.Scripts[file.Id];
+        Assert.Equal(file.Suspects.Select(s => s.Id), script.Suspects.Select(s => s.Id));
+        foreach (var (suspect, lines) in file.Suspects.Zip(script.Suspects))
         {
             Assert.NotEmpty(lines.Fallbacks);
             Assert.NotEmpty(lines.Shrugs);
             var expected = suspect.Lies.SelectMany(l => new[] { LieStage.Denial, LieStage.PartialAdmission, LieStage.Truth }, (l, stage) => (l.Id, stage));
             Assert.Equal(expected.Order(), lines.Beats.Select(b => (b.LieId, b.Stage)).Order());
             Assert.All(lines.Topics, t => Assert.True(t.AfterLie is null || suspect.Lies.Any(l => l.Id == t.AfterLie)));
-            Assert.All(lines.Reactions, r => Assert.Contains(r.EvidenceId, File.Evidence.Select(e => e.Id)));
+            Assert.All(lines.Reactions, r => Assert.Contains(r.EvidenceId, file.Evidence.Select(e => e.Id)));
         }
     }
 }

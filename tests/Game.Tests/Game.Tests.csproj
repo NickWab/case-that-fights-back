@@ -15,7 +15,7 @@
   <ItemGroup>
     <None Include="ValidatorTests.cs" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\appsettings.json" Link="appsettings.example.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\..\cases\sample\*.json" LinkBase="cases/sample" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\cases\**\*.json" LinkBase="cases" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

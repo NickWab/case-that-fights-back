@@ -44,14 +44,14 @@ public sealed partial class GameStore
     public const string ProgressFileName = "progress.json";
 
     private readonly string root;
-    private readonly string sampleFolder;
+    private readonly Library library;
     private readonly ConcurrentDictionary<string, GameSession> sessions = [];
     private readonly SemaphoreSlim starting = new(1, 1);
 
-    public GameStore(string dataDirectory, string casesDirectory, ILogger<GameStore> log)
+    public GameStore(string dataDirectory, Library library, ILogger<GameStore> log)
     {
         root = Path.Combine(dataDirectory, "cases");
-        sampleFolder = Path.Combine(casesDirectory, "sample");
+        this.library = library;
         Directory.CreateDirectory(root);
 
         foreach (var folder in Directory.EnumerateDirectories(root))
@@ -75,8 +75,12 @@ public sealed partial class GameStore
 
     public GameSession? Find(string id) => IdPattern().IsMatch(id) ? sessions.GetValueOrDefault(id) : null;
 
-    /// <summary>Opens a fresh copy of the sample case. Repeating the same action returns the same game.</summary>
-    public async Task<GameSession> StartSampleAsync(string actionId)
+    /// <summary>Opens a fresh copy of a hand-written case.</summary>
+    public Task<GameSession> StartAsync(string actionId, string caseId) =>
+        library.Find(caseId) is { } file ? StartAsync(actionId, file) : throw new RuleException("That case isn't here.");
+
+    /// <summary>Puts a case in the cabinet, ready to play. Repeating the same action returns the same game.</summary>
+    public async Task<GameSession> StartAsync(string actionId, CaseFile file)
     {
         await starting.WaitAsync();
         try
@@ -85,12 +89,10 @@ public sealed partial class GameStore
 
             var id = Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(6));
             var folder = Path.Combine(root, id);
-            var json = await System.IO.File.ReadAllTextAsync(Path.Combine(sampleFolder, CaseJson.TruthFileName));
-            var file = CaseJson.Read(json);
             var progress = new CaseEngine(file).Start(id, actionId, DateTimeOffset.UtcNow);
 
             Directory.CreateDirectory(folder);
-            await WriteAsync(Path.Combine(folder, CaseJson.TruthFileName), json);
+            await WriteAsync(Path.Combine(folder, CaseJson.TruthFileName), CaseJson.Write(file));
             await WriteAsync(Path.Combine(folder, ProgressFileName), JsonSerializer.Serialize(progress, CaseJson.Options));
             return sessions[id] = new GameSession(folder, file, progress);
         }

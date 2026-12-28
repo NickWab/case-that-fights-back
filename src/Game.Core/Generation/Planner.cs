@@ -159,7 +159,7 @@ internal sealed class Planner(Random random)
                 Aspect.Opportunity, [.. new[] { killer, a, b }.Order(StringComparer.Ordinal)], ProvesTime: true),
             new("herringA", "secretA", $"Something that ties {a} to what they were hiding, and makes them look guilty.", Herring: a),
             new("herringB", "secretB", $"Something that ties {b} to what they were hiding, and makes them look guilty.", Herring: b),
-            new("absence", "post", $"Something in this room that shows nobody was here after {slips}, although it seems at first to say the opposite.", ProvesTime: true),
+            new("absence", "post", $"Something in this room that seems at first to show somebody busy here all evening, but on a closer look shows that everything broke off at {slips}. They did come back later, so it must not claim that nobody ever returned.", ProvesTime: true),
         ];
 
         // A few cases hide the motive inside something of the victim's, or have an innocent hand over the shared alibi.
@@ -213,6 +213,7 @@ internal sealed class Planner(Random random)
         }
 
         // ---- What they lie about ----
+        var pretences = new List<Movement>();
         List<Claim> Claims(string who, List<(string Lie, Claim Claim)> lies)
         {
             var claims = new List<Claim>();
@@ -238,8 +239,10 @@ internal sealed class Planner(Random random)
             }
 
             var secret = byName[who == a ? "secretA" : who == b ? "secretB" : "secretC"];
-            var pretended = Any(plan.Rooms.Select(r => r.Id).Where(r => r != secret.Room
+            var pretended = Any(plan.Rooms.Select(r => r.Id).Where(r => r != secret.Room && pretences.All(m => m.RoomId != r || m.To < secret.From || m.From > secret.To)
                 && nights.Values.SelectMany(n => n).All(m => m.RoomId != r || m.To < secret.From || m.From > secret.To)));
+            // Two people who both say they were alone in the same place at the same time would give themselves away.
+            pretences.Add(new(who, pretended, secret.From, secret.To));
             lies.Add((who == a ? "a" : who == b ? "b" : "c", Place(pretended, secret.From, secret.To, $"FALSE. They were really in {secret.Room}.")));
             if (who != c)
             {

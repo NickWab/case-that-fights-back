@@ -1,3 +1,4 @@
+using Game.Api;
 using Game.Core;
 using Game.Core.Play;
 
@@ -14,6 +15,9 @@ internal static class Sample
     public static readonly string ScriptJson = File.ReadAllText(Path.Combine(CasesFolder, "sample", Script.FileName));
 
     public static CaseFile Load() => CaseJson.Read(Json);
+
+    /// <summary>Every hand-written case, by folder.</summary>
+    public static readonly Library Library = new(CasesFolder);
 
     public static Suspect Killer(this CaseFile file) => file.Suspects.Single(s => s.Id == file.Truth.KillerId);
     public static Suspect Innocent(this CaseFile file) => file.Suspects.First(s => s.Id != file.Truth.KillerId);

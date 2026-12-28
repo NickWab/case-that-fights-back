@@ -4,12 +4,14 @@ namespace Game.Core.Play;
 /// Everything one suspect may draw on for one reply: their own file, what everyone in the house knows,
 /// the conversation so far and what the player has put in front of them. Nothing from anyone else's file.
 /// </summary>
+/// <param name="CaseId">Which case this is, for suspects that follow a script.</param>
 /// <param name="Guilty">Whether this suspect is the killer. They know it; nobody else is told.</param>
 /// <param name="Ties">
 /// Which of the suspect's knowledge would give away which of their lies, by ID. It stays locked until that lie is broken.
 /// </param>
 /// <param name="Shown">What was put on the table, by turn ID.</param>
 public sealed record SuspectScene(
+    string CaseId,
     Suspect Suspect,
     CommonKnowledge Common,
     bool Guilty,
@@ -24,6 +26,7 @@ public sealed record SuspectScene(
         var suspect = file.Suspects.Single(s => s.Id == suspectId);
         var turns = progress.TurnsWith(suspectId);
         return new(
+            file.Id,
             suspect,
             CommonKnowledge.For(file, suspectId),
             file.Truth.KillerId == suspectId,
@@ -76,6 +79,8 @@ public sealed record ShownEvidence(string Name, string Description, IReadOnlyLis
 /// <summary>Speaks for the suspects. It words the replies; the rules decide what is admitted.</summary>
 public interface ISuspectActor
 {
+    /// <summary>Whether it knows the people in this case.</summary>
+    bool CanPlay(string caseId) => true;
     IAsyncEnumerable<string> ReplyAsync(SuspectScene scene, CancellationToken cancel);
 }
 

@@ -177,7 +177,7 @@ internal sealed partial class Drafting(Blueprint blueprint, Premise premise)
                     Name = Line($"name of {item.Id}", words.Name, 36, []),
                     Kind = words.Picture,
                     Description = Line($"description of {item.Id}", words.Description, 300, times),
-                    Details = [.. words.Details.Select((d, i) => new EvidenceDetail(Line($"a label of {item.Id}", d.Label, 28, []), Line($"a detail of {item.Id}", d.Text, 360, times),
+                    Details = [.. words.Details.Select((d, i) => new EvidenceDetail(Line($"label of {item.Id}", d.Label, 28, []), Line($"detail of {item.Id}", d.Text, 360, times),
                         i == 0 && fact is not null ? fact with { Text = Line($"proves of {item.Id}", words.Proves, 180, times) } : null))],
                     Findings = [.. item.Findings.Select(f => f with { Reasoning = Line($"reasoning of {item.Id}", words.Reasoning, 360, Span(file.Truth.NightStarts, file.Truth.NightEnds)) })],
                     RedHerring = item.RedHerring is null ? null : item.RedHerring with

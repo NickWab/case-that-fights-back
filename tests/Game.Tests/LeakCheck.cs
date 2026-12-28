@@ -27,12 +27,13 @@ internal static class LeakCheck
         texts.Add(string.Concat(response.Trim().Split('\n').Select(l => (JsonNode.Parse(l) as JsonObject)?["text"] is JsonValue v ? v.ToString() : "")));
 
         var known = Known(file, progress, choicesAllowed);
-        var hidden = AllStrings(Sample.Json).Concat(AllStrings(Sample.ScriptJson)).ToHashSet();
+        var hidden = AllStrings(CaseJson.Write(file)).ToHashSet();
+        if (Sample.Library.Scripts.TryGetValue(file.Id, out var script)) hidden.UnionWith(AllStrings(JsonSerializer.Serialize(script, CaseJson.Options)));
         // Words inside something already discovered are not hidden either.
         hidden.RemoveWhere(h => known.Any(k => k.Contains(h, StringComparison.OrdinalIgnoreCase)));
         hidden.RemoveWhere(h => Enum.TryParse<LieStage>(h, ignoreCase: true, out _));
         // The words that trigger scripted answers are everyday phrases such as "after dinner".
-        hidden.ExceptWith(Script.Read(Sample.ScriptJson).Suspects.SelectMany(s => s.Topics).SelectMany(t => t.Keywords));
+        if (script is not null) hidden.ExceptWith(script.Suspects.SelectMany(s => s.Topics).SelectMany(t => t.Keywords));
 
         // Messages never quote what leaked: that would put it in the test output.
         // A suspect may mention, say, a key in passing, so names of undiscovered items are allowed in speech only.
@@ -89,7 +90,7 @@ internal static class LeakCheck
         foreach (var found in progress.Evidence)
         {
             var item = file.Evidence.Single(e => e.Id == found.Id);
-            known.UnionWith([item.Name, item.Description, .. item.Details.Select(d => d.Label)]);
+            known.UnionWith([item.Name, item.Description, JsonNamingPolicy.CamelCase.ConvertName(item.Kind.ToString()), .. item.Details.Select(d => d.Label)]);
             foreach (var detail in found.Inspected.Select(i => item.Details[i])) known.UnionWith([detail.Text, detail.Proves?.Text ?? ""]);
         }
 

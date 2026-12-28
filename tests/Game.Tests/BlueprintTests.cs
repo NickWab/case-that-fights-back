@@ -58,6 +58,16 @@ public class BlueprintTests
     }
 
     [Fact]
+    public void No_two_false_alibis_are_for_the_same_place_at_the_same_time()
+    {
+        foreach (var (file, _, _) in Many.Value)
+        {
+            var told = file.Suspects.SelectMany(s => s.Claims.Where(c => c.RoomId is not null && s.Lies.Any(l => l.ClaimId == c.Id))).ToList();
+            Assert.All(told, a => Assert.DoesNotContain(told, b => a.Id != b.Id && a.RoomId == b.RoomId && a.From < b.To && b.From < a.To));
+        }
+    }
+
+    [Fact]
     public void Doors_are_only_where_walls_touch()
     {
         foreach (var plan in Many.Value.Select(b => b.File.FloorPlan))

@@ -12,6 +12,12 @@ public class ValidatorTests
         Assert.Equal(expected.Order(), CaseValidator.Validate(broken).Issues.Select(i => i.Code).Distinct().Order());
 
     [Fact]
+    public void Every_library_case_is_valid()
+    {
+        foreach (var cover in Sample.Library.Covers) Assert.Equal("Valid", CaseValidator.Validate(Sample.Library.Find(cover.Id)!).SafeSummary());
+    }
+
+    [Fact]
     public void Sample_case_is_valid() => Assert.Equal("Valid", CaseValidator.Validate(Good).SafeSummary());
 
     // ---- References ----------------------------------------------------------------------------

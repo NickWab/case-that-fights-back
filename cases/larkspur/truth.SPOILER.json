@@ -1,0 +1,1344 @@
+{
+  "id": "larkspur",
+  "title": "The Last Bow at the Larkspur",
+  "setting": {
+    "name": "The Larkspur Puppet Theatre",
+    "description": "A marionette theatre at the head of a slate valley, October 1962, on the eve of its hundredth season. At seven a landslip took the only road. Five people were left inside, and nobody came or went until it was cleared next morning.",
+    "scenery": "theatre"
+  },
+  "floorPlan": {
+    "rooms": [
+      {
+        "id": "r1",
+        "name": "Wardrobe",
+        "description": "Racks of costumes for people two feet tall, a sewing machine, and a light that wants a shilling in the meter.",
+        "plan": {
+          "x": 8,
+          "y": 5,
+          "width": 4,
+          "height": 4
+        },
+        "spots": [
+          {
+            "id": "p1",
+            "name": "Costume rail",
+            "nothingFound": "Velvet, brocade and one very small suit of armour. The pockets are too small to hide anything in."
+          },
+          {
+            "id": "p2",
+            "name": "Sewing table",
+            "nothingFound": "Pins, chalk and a thimble."
+          }
+        ]
+      },
+      {
+        "id": "r2",
+        "name": "Little Stage",
+        "description": "A stage the size of a dining table under a bridge for the puppeteers. The hundredth-season set is half lit.",
+        "plan": {
+          "x": 0,
+          "y": 5,
+          "width": 4,
+          "height": 4
+        },
+        "spots": [
+          {
+            "id": "p3",
+            "name": "Puppet rail",
+            "nothingFound": "Twelve marionettes hang with their heads bowed. Harlequin's paint is the brightest, but he has nothing to tell you."
+          },
+          {
+            "id": "p4",
+            "name": "Lamp board",
+            "nothingFound": "Switches, labelled in three different hands."
+          }
+        ]
+      },
+      {
+        "id": "r3",
+        "name": "Foyer",
+        "description": "Red carpet worn to the string, and a century of framed playbills. Every door in the house opens off it.",
+        "plan": {
+          "x": 4,
+          "y": 5,
+          "width": 4,
+          "height": 4
+        },
+        "spots": [
+          {
+            "id": "p5",
+            "name": "Ticket window",
+            "nothingFound": "A roll of tickets for tomorrow and a jar of boiled sweets."
+          },
+          {
+            "id": "p6",
+            "name": "Umbrella stand",
+            "nothingFound": "Five umbrellas, all wet, and a cane with a duck's head."
+          }
+        ]
+      },
+      {
+        "id": "r4",
+        "name": "Organ Loft",
+        "description": "A cramped room above the stage, holding a small pipe organ and a silent keyboard for practice.",
+        "plan": {
+          "x": 0,
+          "y": 9,
+          "width": 6,
+          "height": 5
+        },
+        "spots": [
+          {
+            "id": "p7",
+            "name": "Practice keyboard",
+            "nothingFound": "The keys go down without a sound."
+          },
+          {
+            "id": "p8",
+            "name": "Music cupboard",
+            "nothingFound": "Overtures, marches and a great many moths."
+          }
+        ],
+        "lock": {
+          "reason": "Locked. The key is not in the door, and nobody admits to having it.",
+          "opensWith": {
+            "evidenceIds": [
+              "e5"
+            ],
+            "lieIds": []
+          }
+        }
+      },
+      {
+        "id": "r5",
+        "name": "Carving Shop",
+        "description": "Limbs and heads in rows, a glue pot, and the clean smell of lime wood.",
+        "plan": {
+          "x": 6,
+          "y": 9,
+          "width": 6,
+          "height": 5
+        },
+        "spots": [
+          {
+            "id": "p9",
+            "name": "Tool chest",
+            "nothingFound": "Chisels, gouges and rasps, all in their loops."
+          },
+          {
+            "id": "p10",
+            "name": "Shelf of heads",
+            "nothingFound": "Two dozen faces look past you."
+          },
+          {
+            "id": "p11",
+            "name": "Glue bench",
+            "nothingFound": "A cold glue pot, and a brush that will never be a brush again."
+          }
+        ]
+      },
+      {
+        "id": "r6",
+        "name": "Master's Office",
+        "description": "A roll-top desk, a safe, and the brass machine that stamps the date and time on every ticket.",
+        "plan": {
+          "x": 6,
+          "y": 0,
+          "width": 6,
+          "height": 5
+        },
+        "spots": [
+          {
+            "id": "p12",
+            "name": "Waste basket",
+            "nothingFound": "Apple cores and draft programmes."
+          },
+          {
+            "id": "p13",
+            "name": "Roll-top desk",
+            "nothingFound": "Bills, seat plans and a model of the stage made from a cigar box."
+          },
+          {
+            "id": "p14",
+            "name": "Safe",
+            "nothingFound": "The door is open. Inside are the week's takings, counted and correct."
+          }
+        ]
+      },
+      {
+        "id": "r7",
+        "name": "Green Room",
+        "description": "Mismatched armchairs round an iron stove. The remains of a celebration supper are still on the table.",
+        "plan": {
+          "x": 0,
+          "y": 0,
+          "width": 6,
+          "height": 5
+        },
+        "spots": [
+          {
+            "id": "p15",
+            "name": "Armchairs",
+            "nothingFound": "Crumbs, a hairpin and a sixpence from another reign."
+          },
+          {
+            "id": "p16",
+            "name": "Tea shelf",
+            "nothingFound": "Cups that don't match, and a tin of biscuits for guests."
+          },
+          {
+            "id": "p17",
+            "name": "Stove",
+            "nothingFound": "Warm ash."
+          }
+        ]
+      }
+    ],
+    "passages": [
+      {
+        "a": "r3",
+        "b": "r6",
+        "minutes": 1
+      },
+      {
+        "a": "r3",
+        "b": "r7",
+        "minutes": 2
+      },
+      {
+        "a": "r3",
+        "b": "r1",
+        "minutes": 2
+      },
+      {
+        "a": "r3",
+        "b": "r2",
+        "minutes": 1
+      },
+      {
+        "a": "r3",
+        "b": "r5",
+        "minutes": 1
+      },
+      {
+        "a": "r3",
+        "b": "r4",
+        "minutes": 1
+      },
+      {
+        "a": "r6",
+        "b": "r1",
+        "minutes": 2
+      },
+      {
+        "a": "r2",
+        "b": "r4",
+        "minutes": 1
+      }
+    ]
+  },
+  "victim": {
+    "id": "v1",
+    "name": "Osric Vane",
+    "age": 71,
+    "occupation": "Master of the Larkspur Theatre",
+    "description": "He had run the Larkspur since 1931 and could make a wooden king weep. At supper he promised that a very old debt would be paid before the curtain went up."
+  },
+  "openingFacts": [
+    "Osric Vane was found dead at his desk at 23:14 by Bartholomew Crisp. He had been struck once.",
+    "The whole company was last together when supper broke up at 21:40.",
+    "The road was gone and the doors were barred. Only the four people in the house could have done it.",
+    "Whatever was used to strike him was not in the room."
+  ],
+  "openingTimeline": [
+    {
+      "from": "21:40",
+      "to": "21:40",
+      "text": "Supper breaks up. The last time everyone is seen together.",
+      "eventId": "t1"
+    },
+    {
+      "from": "23:14",
+      "to": "23:14",
+      "text": "Bartholomew Crisp finds Osric Vane dead in his office.",
+      "eventId": "t12"
+    }
+  ],
+  "truth": {
+    "killerId": "s2",
+    "motiveId": "m2",
+    "methodId": "w1",
+    "murderEventId": "t9",
+    "meansEventId": "t8",
+    "nightStarts": "20:30",
+    "nightEnds": "23:14",
+    "summary": "In 1931 the carver Josef Brandl, dying, left his half of the Larkspur to his little girl. Gwendolen Ashby promised him she would see that the money reached her. She never sent it. For thirty years she drew the share from the wages book and kept it, until Osric Vane looked for the girl to invite her to the hundredth season and learned she had never heard of any share. At supper he raised a glass to an old debt, and Ashby knew what was coming. She let her light run out in the wardrobe, took the mallet from the locked chest, and killed him at his desk at 22:16 before he could ask her why.",
+    "movements": [
+      {
+        "personId": "s1",
+        "roomId": "r7",
+        "from": "20:30",
+        "to": "21:50"
+      },
+      {
+        "personId": "s1",
+        "roomId": "r6",
+        "from": "21:53",
+        "to": "22:03"
+      },
+      {
+        "personId": "s1",
+        "roomId": "r2",
+        "from": "22:05",
+        "to": "23:14"
+      },
+      {
+        "personId": "s2",
+        "roomId": "r7",
+        "from": "20:30",
+        "to": "21:40"
+      },
+      {
+        "personId": "s2",
+        "roomId": "r1",
+        "from": "21:44",
+        "to": "22:07"
+      },
+      {
+        "personId": "s2",
+        "roomId": "r5",
+        "from": "22:10",
+        "to": "22:14"
+      },
+      {
+        "personId": "s2",
+        "roomId": "r6",
+        "from": "22:16",
+        "to": "22:19"
+      },
+      {
+        "personId": "s2",
+        "roomId": "r7",
+        "from": "22:22",
+        "to": "22:25"
+      },
+      {
+        "personId": "s2",
+        "roomId": "r1",
+        "from": "22:29",
+        "to": "23:14"
+      },
+      {
+        "personId": "s3",
+        "roomId": "r7",
+        "from": "20:30",
+        "to": "21:42"
+      },
+      {
+        "personId": "s3",
+        "roomId": "r5",
+        "from": "21:45",
+        "to": "21:56"
+      },
+      {
+        "personId": "s3",
+        "roomId": "r2",
+        "from": "21:58",
+        "to": "23:14"
+      },
+      {
+        "personId": "s4",
+        "roomId": "r7",
+        "from": "20:30",
+        "to": "22:00"
+      },
+      {
+        "personId": "s4",
+        "roomId": "r4",
+        "from": "22:03",
+        "to": "22:33"
+      },
+      {
+        "personId": "s4",
+        "roomId": "r7",
+        "from": "22:36",
+        "to": "23:11"
+      },
+      {
+        "personId": "s4",
+        "roomId": "r6",
+        "from": "23:14",
+        "to": "23:14"
+      },
+      {
+        "personId": "v1",
+        "roomId": "r7",
+        "from": "20:30",
+        "to": "21:40"
+      },
+      {
+        "personId": "v1",
+        "roomId": "r6",
+        "from": "21:43",
+        "to": "23:14"
+      }
+    ],
+    "events": [
+      {
+        "id": "t1",
+        "from": "20:30",
+        "to": "21:40",
+        "roomId": "r7",
+        "people": [
+          "s1",
+          "s2",
+          "s3",
+          "s4",
+          "v1"
+        ],
+        "description": "Supper for the hundredth season. Vane raises his glass to Josef Brandl, the carver who died in 1931, and says a debt thirty years old will be paid before the curtain goes up. Only Gwendolen Ashby understands him."
+      },
+      {
+        "id": "t2",
+        "from": "21:43",
+        "to": "21:49",
+        "roomId": "r6",
+        "people": [
+          "v1"
+        ],
+        "description": "Alone in his office, Vane writes to the company's solicitor. The half share that Josef Brandl left to his daughter was drawn from the wages book every spring, and she never had a penny of it."
+      },
+      {
+        "id": "t3",
+        "from": "21:44",
+        "to": "22:07",
+        "roomId": "r1",
+        "people": [
+          "s2"
+        ],
+        "description": "Ashby puts a shilling in the wardrobe meter at 21:47 and sews by its light. When it runs out at 22:07 she slips away, having ticked every job on her list, done or not."
+      },
+      {
+        "id": "t4",
+        "from": "21:45",
+        "to": "21:56",
+        "roomId": "r5",
+        "people": [
+          "s3"
+        ],
+        "description": "Juno Tamm hides the broken face of the old Harlequin in a cloth. She cracked it that afternoon and has fitted a copy, painted in haste, without telling anyone."
+      },
+      {
+        "id": "t5",
+        "from": "21:53",
+        "to": "22:03",
+        "roomId": "r6",
+        "people": [
+          "s1",
+          "v1"
+        ],
+        "description": "Rafe Dunnock confesses to Vane that he lost 140 pounds of the theatre's money on horses. Vane tears his note of debt in half and forgives him. He is alive and cheerful when Dunnock leaves."
+      },
+      {
+        "id": "t6",
+        "from": "22:03",
+        "to": "22:33",
+        "roomId": "r4",
+        "people": [
+          "s4"
+        ],
+        "description": "Bartholomew Crisp, who is losing his hearing, practises in secret on the silent keyboard. It punches every note he plays into a paper roll and stamps the time as it goes."
+      },
+      {
+        "id": "t7",
+        "from": "22:05",
+        "to": "22:36",
+        "roomId": "r2",
+        "people": [
+          "s1",
+          "s3"
+        ],
+        "description": "Dunnock and Tamm rehearse the lighting for the first act. He calls each cue and she works the lamps, and both initial the time of every one on a cue sheet."
+      },
+      {
+        "id": "t8",
+        "from": "22:10",
+        "to": "22:14",
+        "roomId": "r5",
+        "people": [
+          "s2"
+        ],
+        "description": "Ashby unlocks the tool chest in the carving shop with her own key and takes the mallet. She locks the chest again, but the mallet's loop is empty."
+      },
+      {
+        "id": "t9",
+        "from": "22:16",
+        "to": "22:17",
+        "roomId": "r6",
+        "people": [
+          "s2",
+          "v1"
+        ],
+        "description": "Ashby strikes Vane once with the mallet as he sits at his desk. His hand falls on the ticket machine, which stamps one crooked ticket."
+      },
+      {
+        "id": "t10",
+        "from": "22:22",
+        "to": "22:25",
+        "roomId": "r7",
+        "people": [
+          "s2"
+        ],
+        "description": "Ashby puts an old receipt from Vane's desk into the green room stove. It shows Josef's daughter's share being collected in 1932. A corner falls through the grate unburned."
+      },
+      {
+        "id": "t11",
+        "from": "22:36",
+        "to": "22:38",
+        "roomId": "r7",
+        "people": [
+          "s4"
+        ],
+        "description": "Crisp has locked the organ loft behind him so that nobody sees the roll. He drops the key into the tea caddy in the green room."
+      },
+      {
+        "id": "t12",
+        "from": "23:14",
+        "to": "23:14",
+        "roomId": "r6",
+        "people": [
+          "s4",
+          "v1"
+        ],
+        "description": "Crisp goes to say good night and finds Vane dead at his desk."
+      }
+    ]
+  },
+  "suspects": [
+    {
+      "id": "s1",
+      "name": "Rafe Dunnock",
+      "age": 38,
+      "occupation": "Leading puppeteer",
+      "publicFacts": "Joined in 1953 and has the best hands in the company. He took over half the bookkeeping when it grew too much for one person.",
+      "look": {
+        "face": "long",
+        "skin": 1,
+        "hair": "sidePart",
+        "hairColour": "brown",
+        "outfit": "turtleneck",
+        "glasses": false,
+        "facialHair": "none",
+        "lined": false
+      },
+      "personality": "Quick, joking and restless. Turns every hard question into a story about somebody else, then runs out of story.",
+      "openingStatement": "I was in the green room till ten to ten, eating other people's cake. Then I had a smoke in the foyer, just me and a hundred years of playbills, until a few minutes after ten. After that I was calling lights on the little stage with Juno till gone half past. She'll tell you, and she never says anything she doesn't have to.",
+      "claims": [
+        {
+          "id": "c1",
+          "text": "Dunnock was in the green room from 20:30 to 21:50.",
+          "roomId": "r7",
+          "from": "20:30",
+          "to": "21:50"
+        },
+        {
+          "id": "c2",
+          "text": "Dunnock was smoking alone in the foyer from 21:53 to 22:03.",
+          "roomId": "r3",
+          "from": "21:53",
+          "to": "22:03"
+        },
+        {
+          "id": "c3",
+          "text": "Dunnock was on the little stage with Tamm from 22:05 to 22:36.",
+          "roomId": "r2",
+          "from": "22:05",
+          "to": "22:36"
+        }
+      ],
+      "knowledge": [
+        {
+          "id": "k1",
+          "source": "did",
+          "text": "He was at supper when Vane drank to Josef Brandl and promised that an old debt would be paid. He thought Vane meant him, and went cold.",
+          "eventId": "t1"
+        },
+        {
+          "id": "k2",
+          "source": "did",
+          "text": "He went to Vane's office and owned up to losing 140 pounds of the theatre's money on horses. Vane tore the note in half, shook his hand, and was alive when he left.",
+          "eventId": "t5"
+        },
+        {
+          "id": "k3",
+          "source": "did",
+          "text": "He rehearsed the lighting cues with Juno Tamm on the little stage. They signed every cue, and neither of them left.",
+          "eventId": "t7"
+        },
+        {
+          "id": "k4",
+          "source": "background",
+          "text": "He loved the old man like an uncle. Vane taught him everything his hands can do."
+        },
+        {
+          "id": "k5",
+          "source": "background",
+          "text": "Only two people have ever kept the wages book: Miss Ashby from the start, and he himself since 1953."
+        }
+      ],
+      "lies": [
+        {
+          "id": "l3",
+          "claimId": "c2",
+          "important": false,
+          "reason": "He is ashamed of the money he lost, and he was the last to be alone with Vane.",
+          "truthEventIds": [
+            "t5"
+          ],
+          "exposedBy": [
+            "e2"
+          ],
+          "stages": {
+            "denial": "He was in the foyer with a cigarette. Ask the playbills.",
+            "partialAdmission": "All right, he put his head round the office door. It was a private matter and it was soon over.",
+            "truth": "He was in the office from 21:53 to 22:03. He had lost 140 pounds of the theatre's money on horses and he owned up. Vane tore up the note and forgave him, and was alive when he left."
+          },
+          "proves": [
+            {
+              "from": "21:53",
+              "to": "22:03",
+              "text": "Dunnock was with Vane in the office from 21:53 to 22:03. Vane was alive.",
+              "eventId": "t5"
+            }
+          ]
+        }
+      ],
+      "voice": {
+        "kind": "deep",
+        "pitch": 0.97,
+        "pace": 1.07
+      }
+    },
+    {
+      "id": "s2",
+      "name": "Gwendolen Ashby",
+      "age": 64,
+      "occupation": "Wardrobe mistress and bookkeeper",
+      "publicFacts": "Has dressed the puppets and minded the wages book since 1929. Everyone calls her the mother of the company, though not to her face.",
+      "look": {
+        "face": "round",
+        "skin": 0,
+        "hair": "waves",
+        "hairColour": "white",
+        "outfit": "shawl",
+        "glasses": true,
+        "facialHair": "none",
+        "lined": true
+      },
+      "personality": "Warm, unhurried and motherly. Offers tea before answers, and calls people 'my dear' when she is displeased with them.",
+      "openingStatement": "I stayed in the green room till twenty to ten, my dear, and then I went to the wardrobe. I had nine small coats to finish, and I did not stir from my chair until Bartholomew shouted. As for Osric's little speech about a debt, I could not tell you what he meant. There was never any trouble over money in this house.",
+      "claims": [
+        {
+          "id": "c4",
+          "text": "Ashby was in the green room from 20:30 to 21:40.",
+          "roomId": "r7",
+          "from": "20:30",
+          "to": "21:40"
+        },
+        {
+          "id": "c5",
+          "text": "Ashby sat sewing in the wardrobe from 21:44 to 23:14, without a break.",
+          "roomId": "r1",
+          "from": "21:44",
+          "to": "23:14"
+        },
+        {
+          "id": "c6",
+          "text": "Ashby has no idea what debt Vane meant. There was never any trouble over money."
+        }
+      ],
+      "knowledge": [
+        {
+          "id": "k6",
+          "source": "did",
+          "text": "She was at supper when Vane drank to Josef Brandl. She knew at once which debt he meant.",
+          "eventId": "t1"
+        },
+        {
+          "id": "k7",
+          "source": "did",
+          "text": "She sewed in the wardrobe until the meter ran out. Then she ticked the rest of the list in the dark and slipped out.",
+          "eventId": "t3"
+        },
+        {
+          "id": "k8",
+          "source": "did",
+          "text": "She opened the tool chest with her own key and took the lime-wood mallet.",
+          "eventId": "t8"
+        },
+        {
+          "id": "k9",
+          "source": "did",
+          "text": "She struck Osric Vane at his desk. She had hoped he would not turn round, and he did not.",
+          "eventId": "t9"
+        },
+        {
+          "id": "k10",
+          "source": "did",
+          "text": "She pushed the old receipt into the green room stove and did not wait to see it burn.",
+          "eventId": "t10"
+        },
+        {
+          "id": "k11",
+          "source": "background",
+          "text": "Josef Brandl trusted her to send his half share to his daughter. She kept it for thirty years, and the girl was never told."
+        }
+      ],
+      "lies": [
+        {
+          "id": "l1",
+          "claimId": "c5",
+          "important": true,
+          "reason": "She was away from the wardrobe at the time that matters, and she cannot say where.",
+          "truthEventIds": [
+            "t3",
+            "t8",
+            "t9"
+          ],
+          "exposedBy": [
+            "e6",
+            "e7"
+          ],
+          "stages": {
+            "denial": "She was sewing the whole evening. Nine coats do not hem themselves.",
+            "partialAdmission": "The light did go out. She may have sat in the dark for a moment, or stepped to the door.",
+            "truth": "She left the wardrobe at 22:07, and it was 22:29 before she sat down there again. Where she went in between is her own business, and she will not discuss it."
+          },
+          "proves": [
+            {
+              "from": "22:07",
+              "to": "22:07",
+              "text": "Ashby was away from the wardrobe from 22:07 to 22:29.",
+              "eventId": "t3"
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "claimId": "c6",
+          "important": true,
+          "reason": "If anyone looks at the old accounts, they will see where the money went.",
+          "truthEventIds": [
+            "t10"
+          ],
+          "exposedBy": [
+            "e9",
+            "e3"
+          ],
+          "stages": {
+            "denial": "She has kept those books for thirty years and nobody ever found a penny out of place.",
+            "partialAdmission": "There was an arrangement with poor Josef, long ago. It lapsed, as such things do.",
+            "truth": "Josef left his half to his little girl, and she had promised to send it on. She kept it instead, every year. Osric had found out, and he meant to say so."
+          },
+          "proves": []
+        }
+      ],
+      "voice": {
+        "kind": "light",
+        "pitch": 0.86,
+        "pace": 0.92
+      }
+    },
+    {
+      "id": "s3",
+      "name": "Juno Tamm",
+      "age": 29,
+      "occupation": "Carver",
+      "publicFacts": "Came in 1959 to look after the old puppets and carve new ones. The hundredth season opens with Harlequin, the company's oldest figure, in her care.",
+      "look": {
+        "face": "oval",
+        "skin": 3,
+        "hair": "cropped",
+        "hairColour": "black",
+        "outfit": "workShirt",
+        "glasses": false,
+        "facialHair": "none",
+        "lined": false
+      },
+      "personality": "Blunt and shy at once. Speaks in short, exact sentences and looks at people's hands instead of their faces.",
+      "openingStatement": "Green room, until about twenty to ten. Then I went to the stage early and checked the strings, by myself, until just before ten. Rafe came a bit after ten and we did the lights until gone half past. That's all of it.",
+      "claims": [
+        {
+          "id": "c7",
+          "text": "Tamm was in the green room from 20:30 to 21:42.",
+          "roomId": "r7",
+          "from": "20:30",
+          "to": "21:42"
+        },
+        {
+          "id": "c8",
+          "text": "Tamm was alone on the little stage, checking strings, from 21:45 to 21:56.",
+          "roomId": "r2",
+          "from": "21:45",
+          "to": "21:56"
+        },
+        {
+          "id": "c9",
+          "text": "Tamm was on the little stage with Dunnock from 22:05 to 22:36.",
+          "roomId": "r2",
+          "from": "22:05",
+          "to": "22:36"
+        }
+      ],
+      "knowledge": [
+        {
+          "id": "k12",
+          "source": "did",
+          "text": "She was at supper when Vane talked of an old debt. She was too worried about her own trouble to listen properly.",
+          "eventId": "t1"
+        },
+        {
+          "id": "k13",
+          "source": "did",
+          "text": "She hid the cracked face of the old Harlequin in a cloth in the carving shop. The one on the puppet now is her copy.",
+          "eventId": "t4"
+        },
+        {
+          "id": "k14",
+          "source": "did",
+          "text": "She worked the lamps on the little stage while Rafe Dunnock called the cues. They were together for the whole of the first act.",
+          "eventId": "t7"
+        },
+        {
+          "id": "k15",
+          "source": "heard",
+          "text": "She heard a faint, steady tapping from somewhere above the stage. She cannot say who or what it was, and took it for the pipes.",
+          "eventId": "t6"
+        },
+        {
+          "id": "k16",
+          "source": "background",
+          "text": "Vane gave her a workshop when nobody else would hire a woman to carve. She would have worked for him for nothing."
+        },
+        {
+          "id": "k17",
+          "source": "background",
+          "text": "The tool chest is always locked, because the blades are sharp. There are two keys: hers, and the one on Miss Ashby's ring."
+        }
+      ],
+      "lies": [
+        {
+          "id": "l4",
+          "claimId": "c8",
+          "important": false,
+          "reason": "She has ruined the most precious puppet in the house and dreads being sent away.",
+          "truthEventIds": [
+            "t4"
+          ],
+          "exposedBy": [
+            "e8"
+          ],
+          "stages": {
+            "denial": "She was on the stage. The strings needed checking.",
+            "partialAdmission": "She did go to her shop first. It was only to put something away.",
+            "truth": "She was in the carving shop from 21:45 to 21:56, hiding the old Harlequin's face. She cracked it that afternoon, and the one on the puppet is a copy she made."
+          },
+          "proves": [
+            {
+              "from": "21:45",
+              "to": "21:56",
+              "text": "Tamm was alone in the carving shop from 21:45 to 21:56.",
+              "eventId": "t4"
+            }
+          ]
+        }
+      ],
+      "voice": {
+        "kind": "light",
+        "pitch": 0.97,
+        "pace": 1
+      }
+    },
+    {
+      "id": "s4",
+      "name": "Bartholomew Crisp",
+      "age": 66,
+      "occupation": "Organist",
+      "publicFacts": "Has played for the company since 1927. He and Miss Ashby are the only two left from the old days. He found the body.",
+      "look": {
+        "face": "square",
+        "skin": 1,
+        "hair": "receding",
+        "hairColour": "grey",
+        "outfit": "suitAndTie",
+        "glasses": false,
+        "facialHair": "moustache",
+        "lined": true
+      },
+      "personality": "Grand, rueful and fond of long sentences. Asks for questions to be repeated, and blames the draught.",
+      "openingStatement": "I sat in the green room until ten, Inspector, contemplating a trifle. I then took my constitutional in the foyer, up and down, for the half hour or so that my doctor insists upon. There is a fearful draught in there. I found poor Osric later, and I should rather not describe it.",
+      "claims": [
+        {
+          "id": "c10",
+          "text": "Crisp was in the green room from 20:30 to 22:00.",
+          "roomId": "r7",
+          "from": "20:30",
+          "to": "22:00"
+        },
+        {
+          "id": "c11",
+          "text": "Crisp was walking up and down in the foyer from 22:03 to 22:33.",
+          "roomId": "r3",
+          "from": "22:03",
+          "to": "22:33"
+        }
+      ],
+      "knowledge": [
+        {
+          "id": "k18",
+          "source": "did",
+          "text": "He was at supper and heard his old friend Josef's name for the first time in years. It made him sad, and he had another glass.",
+          "eventId": "t1"
+        },
+        {
+          "id": "k19",
+          "source": "did",
+          "text": "He practised on the silent keyboard in the organ loft, because he can no longer hear the top notes. He is terrified that the others will find out.",
+          "eventId": "t6"
+        },
+        {
+          "id": "k20",
+          "source": "did",
+          "text": "He locked the loft and dropped its key into the tea caddy in the green room.",
+          "eventId": "t11"
+        },
+        {
+          "id": "k21",
+          "source": "did",
+          "text": "He went to say good night to Vane and found him dead at his desk.",
+          "eventId": "t12"
+        },
+        {
+          "id": "k22",
+          "source": "background",
+          "text": "He and Vane had quarrelled and made up every week since 1931. He does not know what to do without someone to quarrel with."
+        },
+        {
+          "id": "k23",
+          "source": "background",
+          "text": "In 1932 there were only three of them left to run the place: Vane, Miss Ashby and himself. Everyone else came much later."
+        }
+      ],
+      "lies": [
+        {
+          "id": "l5",
+          "claimId": "c11",
+          "important": true,
+          "reason": "If the company learns that he is going deaf, he will never play for them again.",
+          "truthEventIds": [
+            "t6"
+          ],
+          "exposedBy": [
+            "e10",
+            "e5"
+          ],
+          "stages": {
+            "denial": "He was in the foyer. He would thank people not to mumble.",
+            "partialAdmission": "He may have looked in at the loft. An organist does worry about damp.",
+            "truth": "He was in the organ loft from 22:03 to 22:33, playing the silent keyboard. He is losing his hearing and has been learning to play without it. He locked the door and hid the key so that nobody would see."
+          },
+          "proves": [
+            {
+              "from": "22:03",
+              "to": "22:33",
+              "text": "Crisp was in the organ loft from 22:03 to 22:33.",
+              "eventId": "t6"
+            }
+          ]
+        }
+      ],
+      "voice": {
+        "kind": "deep",
+        "pitch": 0.86,
+        "pace": 0.92
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "name": "Signed cue sheet",
+      "kind": "scoreSheet",
+      "description": "The lighting plan for the first act, clipped to the lamp board. Every line has a time and two sets of initials.",
+      "details": [
+        {
+          "label": "Times",
+          "text": "The first cue is marked 22:05 and the last 22:36. No gap between two cues is longer than three minutes.",
+          "proves": {
+            "from": "22:05",
+            "to": "22:36",
+            "text": "Dunnock and Tamm ran the lights together from 22:05 to 22:36.",
+            "eventId": "t7"
+          }
+        },
+        {
+          "label": "Initials",
+          "text": "R.D. called each cue at the front and J.T. worked the lamps behind. Both had to sign, there and then, for every line."
+        }
+      ],
+      "obtain": {
+        "by": "search",
+        "targetId": "p4"
+      },
+      "sourceEventIds": [
+        "t7"
+      ],
+      "findings": [
+        {
+          "aspect": "opportunity",
+          "killerIsAmong": [
+            "s2",
+            "s4"
+          ],
+          "reasoning": "Vane died at 22:16, in the middle of an unbroken run of cues signed by both Dunnock and Tamm. That leaves Ashby and Crisp."
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "name": "Torn note of debt",
+      "kind": "burnedPage",
+      "description": "A sheet of writing paper torn clean in half and dropped in the basket.",
+      "details": [
+        {
+          "label": "The words",
+          "text": "\"I owe the Larkspur one hundred and forty pounds, and I am sorry.\" It is signed R. Dunnock, with today's date."
+        },
+        {
+          "label": "The tear",
+          "text": "One straight tear, down the middle. Across both halves someone has written \"Forget it. O.V.\", and the ink ran a little where the paper parted."
+        }
+      ],
+      "obtain": {
+        "by": "search",
+        "targetId": "p12"
+      },
+      "sourceEventIds": [
+        "t5"
+      ],
+      "findings": [],
+      "redHerring": {
+        "suspectId": "s1",
+        "suspicion": "Dunnock had taken money from the theatre, and Vane had proof of it on the night he died.",
+        "innocentExplanation": "Vane tore the note up himself and forgave the debt. Dunnock had already owned up and had nothing left to fear from him.",
+        "explainedBy": {
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ],
+          "lieIds": [
+            "l3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3",
+      "name": "Scorched receipt",
+      "kind": "receipt",
+      "description": "A corner of old, stiff paper that slipped through the grate of the stove before it could burn.",
+      "details": [
+        {
+          "label": "What is left",
+          "text": "\"…received in cash, the late J. Brandl's share, to be sent on to his daughter. Spring 1932.\" The signature has burned away."
+        },
+        {
+          "label": "The edge",
+          "text": "Only the edge is black, and the ash around it is still warm. Somebody put it in the stove tonight."
+        }
+      ],
+      "obtain": {
+        "by": "search",
+        "targetId": "p17"
+      },
+      "sourceEventIds": [
+        "t10"
+      ],
+      "findings": [
+        {
+          "aspect": "motive",
+          "killerIsAmong": [
+            "s2",
+            "s4"
+          ],
+          "reasoning": "In 1932 only Vane, Ashby and Crisp worked at the Larkspur, so only Ashby or Crisp could have collected the money and feared this receipt."
+        }
+      ]
+    },
+    {
+      "id": "e4",
+      "name": "Crooked ticket",
+      "kind": "ticket",
+      "description": "One ticket for the hundredth season, half out of the brass machine beside Vane's hand.",
+      "details": [
+        {
+          "label": "The stamp",
+          "text": "The machine stamps the date and the minute when its lever goes down. This ticket says 22:16.",
+          "proves": {
+            "from": "22:16",
+            "to": "22:17",
+            "text": "Vane fell across the ticket machine at 22:16.",
+            "eventId": "t9"
+          }
+        },
+        {
+          "label": "The angle",
+          "text": "The stamp is crooked and far too deep. The lever was not pressed. Something heavy fell on it, and Vane's hand still lies across it."
+        }
+      ],
+      "obtain": {
+        "by": "onFile"
+      },
+      "sourceEventIds": [
+        "t9"
+      ],
+      "findings": []
+    },
+    {
+      "id": "e5",
+      "name": "Key in the tea caddy",
+      "kind": "key",
+      "description": "A long iron key pushed down into the best tea.",
+      "details": [
+        {
+          "label": "The tag",
+          "text": "A brass tag says ORGAN LOFT."
+        },
+        {
+          "label": "The tea",
+          "text": "Tea leaves cling to the oil on the key, and more are spilled on the shelf. It has not been in there long."
+        }
+      ],
+      "obtain": {
+        "by": "search",
+        "targetId": "p16"
+      },
+      "sourceEventIds": [
+        "t11"
+      ],
+      "findings": []
+    },
+    {
+      "id": "e6",
+      "name": "Finishing list",
+      "kind": "ledger",
+      "description": "A list of nine small coats, all neatly ticked, lying under the lamp. A full evening's sewing, by the look of it.",
+      "details": [
+        {
+          "label": "The meter",
+          "text": "The light here runs on a shilling meter. Its paper dial shows a coin at 21:47 and the light going out at 22:07. It was a good while before anyone fed it again.",
+          "proves": {
+            "from": "22:07",
+            "to": "22:07",
+            "text": "The wardrobe light went out at 22:07, and nobody put in a coin for some time.",
+            "eventId": "t3"
+          }
+        },
+        {
+          "label": "The coats",
+          "text": "Four coats are finished. The other five are ticked as well, but their hems are still full of pins."
+        }
+      ],
+      "obtain": {
+        "by": "search",
+        "targetId": "p2"
+      },
+      "sourceEventIds": [
+        "t3"
+      ],
+      "findings": []
+    },
+    {
+      "id": "e7",
+      "name": "Empty loop",
+      "kind": "tool",
+      "description": "The carver's tool chest. Every tool sits in its own leather loop, except one.",
+      "details": [
+        {
+          "label": "The loop",
+          "text": "A label in neat capitals says LIME-WOOD MALLET. The leather is still pressed into its shape."
+        },
+        {
+          "label": "The lock",
+          "text": "The chest was locked and the lock is sound. No scratch, no splinter. Whoever took the mallet had a key, and locked up afterwards."
+        }
+      ],
+      "obtain": {
+        "by": "search",
+        "targetId": "p9"
+      },
+      "sourceEventIds": [
+        "t8"
+      ],
+      "findings": [
+        {
+          "aspect": "means",
+          "killerIsAmong": [
+            "s2",
+            "s3"
+          ],
+          "reasoning": "The chest was opened with a key, and only Tamm and Ashby have one."
+        }
+      ]
+    },
+    {
+      "id": "e8",
+      "name": "Harlequin's face",
+      "kind": "handkerchief",
+      "description": "A wooden face the size of a palm, wrapped in a cloth and pushed behind the other heads.",
+      "details": [
+        {
+          "label": "The crack",
+          "text": "It is split from brow to chin. The break is clean and pale, so it was done today."
+        },
+        {
+          "label": "The cloth",
+          "text": "There is wet red and gold paint on the cloth. J.T. is stitched in one corner."
+        }
+      ],
+      "obtain": {
+        "by": "search",
+        "targetId": "p10"
+      },
+      "sourceEventIds": [
+        "t4"
+      ],
+      "findings": [],
+      "redHerring": {
+        "suspectId": "s3",
+        "suspicion": "Tamm hid the ruin of the company's oldest puppet on the night Vane died. He might have found out.",
+        "innocentExplanation": "She cracked the face by accident and carved a copy in time for the opening. She was ashamed, and she had told nobody.",
+        "explainedBy": {
+          "evidenceIds": [
+            "e1",
+            "e4"
+          ],
+          "lieIds": [
+            "l4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "e9",
+      "name": "Unposted letter",
+      "kind": "letter",
+      "description": "A letter in Vane's hand to the company's solicitor, hidden under the blotter.",
+      "details": [
+        {
+          "label": "First page",
+          "text": "\"Josef Brandl left half of this theatre to his daughter. I have found her at last. She tells me she has never had a penny, nor heard that she was owed one.\""
+        },
+        {
+          "label": "Second page",
+          "text": "\"Yet her share has been drawn from the wages book every spring, last spring included. Before the curtain goes up I shall ask the one who drew it. I would rather hear it from a friend.\""
+        }
+      ],
+      "obtain": {
+        "by": "search",
+        "targetId": "p13"
+      },
+      "sourceEventIds": [
+        "t2"
+      ],
+      "findings": [
+        {
+          "aspect": "motive",
+          "killerIsAmong": [
+            "s1",
+            "s2"
+          ],
+          "reasoning": "The share was drawn through the wages book, and only Ashby and Dunnock have ever kept it."
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "name": "Punched music roll",
+      "kind": "starPlate",
+      "description": "A roll of paper full of small holes, still wound on the silent keyboard.",
+      "details": [
+        {
+          "label": "The margin",
+          "text": "The machine prints the time beside the notes. This roll begins at 22:03 and ends at 22:33, without a break.",
+          "proves": {
+            "from": "22:03",
+            "to": "22:33",
+            "text": "Someone played the silent keyboard in the organ loft from 22:03 to 22:33.",
+            "eventId": "t6"
+          }
+        },
+        {
+          "label": "In pencil",
+          "text": "\"Bar 40: I felt it, but could not hear it. Again tomorrow. B.C.\""
+        }
+      ],
+      "obtain": {
+        "by": "search",
+        "targetId": "p7"
+      },
+      "sourceEventIds": [
+        "t6"
+      ],
+      "findings": [
+        {
+          "aspect": "opportunity",
+          "killerIsAmong": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "reasoning": "Crisp was at the keyboard for half an hour without a break, two rooms away from Vane, when Vane died at 22:16."
+        }
+      ]
+    }
+  ],
+  "accusation": {
+    "motives": [
+      {
+        "id": "m1",
+        "text": "To escape a gambling debt to the theatre"
+      },
+      {
+        "id": "m2",
+        "text": "To hide thirty years of stealing a dead friend's share"
+      },
+      {
+        "id": "m3",
+        "text": "To cover up the ruin of a priceless puppet"
+      },
+      {
+        "id": "m4",
+        "text": "To avoid being pensioned off after a lifetime"
+      }
+    ],
+    "methods": [
+      {
+        "id": "w1",
+        "text": "A carver's lime-wood mallet"
+      },
+      {
+        "id": "w2",
+        "text": "The iron poker from the green room stove"
+      },
+      {
+        "id": "w3",
+        "text": "A brass sandbag hook from the stage bridge"
+      },
+      {
+        "id": "w4",
+        "text": "A marble bust from the foyer"
+      }
+    ]
+  }
+}

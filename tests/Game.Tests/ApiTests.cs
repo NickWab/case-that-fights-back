@@ -15,7 +15,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace Game.Tests;
 
 /// <summary>A running server with its own empty save folder.</summary>
-public sealed class TestServer(string? dataFolder = null, ISuspectActor? actor = null) : WebApplicationFactory<Program>
+public sealed class TestServer(string? dataFolder = null, ISuspectActor? actor = null, IChatModel? writer = null, decimal maxDollars = 4) : WebApplicationFactory<Program>
 {
     public string DataFolder { get; } = dataFolder ?? Directory.CreateTempSubdirectory("case-tests-").FullName;
 
@@ -27,19 +27,41 @@ public sealed class TestServer(string? dataFolder = null, ISuspectActor? actor =
         builder.UseSetting("WordDelayMs", "0");
         // Even with an API key on this computer, tests never use it.
         builder.UseSetting("Suspects", "scripted");
+        if (writer is not null)
+            builder.ConfigureTestServices(services => services.AddSingleton(new WritingModel(new(), maxDollars, _ => writer, TimeSpan.Zero)));
         if (actor is not null) builder.ConfigureTestServices(services => services.AddSingleton(actor));
     }
 }
 
-public class ApiTests
+/// <summary>One class for each hand-written case, because classes are tested side by side.</summary>
+public class SampleLeakTests
+{
+    [Fact]
+    public Task No_response_ever_contains_something_undiscovered() => PlayAsync("sample");
+
+    internal static async Task PlayAsync(string caseId)
+    {
+        await using var server = new TestServer();
+        var client = server.CreateClient();
+        await ApiTests.PlayThroughAsync(server, client, await ApiTests.StartAsync(client, caseId), Sample.Library.Find(caseId)!);
+    }
+}
+
+public class LarkspurLeakTests
+{
+    [Fact]
+    public Task No_response_ever_contains_something_undiscovered() => SampleLeakTests.PlayAsync("larkspur");
+}
+
+public partial class ApiTests
 {
     private static readonly CaseFile File = Sample.Load();
     private static int nextId;
     private static string NewId() => $"api-action-{Interlocked.Increment(ref nextId)}";
 
-    private static async Task<string> StartAsync(HttpClient client)
+    internal static async Task<string> StartAsync(HttpClient client, string caseId = "sample")
     {
-        var response = await client.PostAsJsonAsync("/api/cases", new { actionId = NewId() });
+        var response = await client.PostAsJsonAsync("/api/cases", new { actionId = NewId(), caseId });
         return (await response.Content.ReadFromJsonAsync<JsonNode>())!["id"]!.GetValue<string>();
     }
 
@@ -55,12 +77,8 @@ public class ApiTests
     /// Plays the whole case, and after every single request searches the raw response for anything that is
     /// still hidden at that moment. "Hidden" is worked out from the case files here, not by the code under test.
     /// </summary>
-    [Fact]
-    public async Task No_response_ever_contains_something_undiscovered()
+    internal static async Task PlayThroughAsync(TestServer server, HttpClient client, string game, CaseFile File)
     {
-        await using var server = new TestServer();
-        var client = server.CreateClient();
-        var game = await StartAsync(client);
         var responses = 0;
 
         async Task<JsonNode?> Send(HttpMethod method, string path, object? body = null, bool choices = false)
@@ -280,7 +298,7 @@ public class ApiTests
     {
         await using var server = new TestServer();
         var client = server.CreateClient();
-        var body = new { actionId = NewId() };
+        var body = new { actionId = NewId(), caseId = "sample" };
         await Task.WhenAll(client.PostAsJsonAsync("/api/cases", body), client.PostAsJsonAsync("/api/cases", body));
         Assert.Single((await client.GetFromJsonAsync<JsonArray>("/api/cases"))!);
     }
