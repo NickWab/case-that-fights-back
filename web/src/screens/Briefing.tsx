@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Observatory } from '../art/Observatory';
+import { Scenery } from '../art/Scenery';
 import { useGame } from '../game';
 import { sayOnce } from '../audio/voice';
 import { FloorMap } from '../parts/FloorMap';
@@ -28,7 +28,7 @@ export function Briefing() {
   return (
     <div className="briefing">
       <article className="paper report">
-        <figure className="clipped"><Observatory /><figcaption>{view.place}</figcaption></figure>
+        <figure className="clipped"><Scenery kind={view.scenery} /><figcaption>{view.place}</figcaption></figure>
         <h1>{view.title}</h1>
         <Listen id={`report:${view.id}`} text={report} label="Read the file aloud" />
         <p>{view.placeDescription}</p>

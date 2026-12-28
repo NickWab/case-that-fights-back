@@ -19,6 +19,18 @@ export const spots: Record<Kind, [number, number][]> = {
   weight: [[84, 116], [178, 70], [122, 46]],
   scoreSheet: [[108, 54], [136, 112], [84, 140]],
   letter: [[112, 84], [152, 134], [80, 50]],
+  glass: [[118, 60], [70, 146], [176, 140]],
+  button: [[112, 82], [176, 128], [70, 120]],
+  glove: [[112, 116], [150, 52], [84, 70]],
+  candle: [[118, 88], [120, 140], [120, 40]],
+  ledger: [[82, 80], [160, 104], [158, 60]],
+  ticket: [[100, 84], [172, 98], [70, 118]],
+  photograph: [[112, 76], [150, 140], [176, 50]],
+  bottle: [[116, 112], [118, 36], [176, 146]],
+  handkerchief: [[96, 78], [152, 122], [164, 60]],
+  boots: [[88, 140], [170, 146], [84, 60]],
+  tool: [[120, 58], [158, 126], [70, 122]],
+  jewel: [[120, 116], [74, 50], [168, 60]],
 };
 
 const drawings: Record<Kind, ReactNode> = {
@@ -105,6 +117,98 @@ const drawings: Record<Kind, ReactNode> = {
     <>
       <g transform="rotate(-7 120 90)"><path d="M34 62h150v96H34Z" fill="#cdb27c" /><path d="M34 62l75 52 75-52" fill="none" /></g>
       <g transform="rotate(4 130 80)"><rect x="70" y="12" width="122" height="140" fill={paper} /><path d="M70 60h122M70 106h122" stroke="#a7946a" strokeWidth="1.2" /><path d={writing(82, 34, [50, 96, 90, 96, 84, 92, 60], 14)} fill="none" strokeWidth="1.8" /><path d="M134 140c10-14 14 6 22-6s10 4 18-2" fill="none" strokeWidth="2.4" /></g>
+    </>
+  ),
+  glass: (
+    <>
+      <ellipse cx="118" cy="154" rx="86" ry="12" fill={ink} opacity=".3" stroke="none" />
+      <path d="M84 20h68c4 40-6 62-26 68v52c0 6 24 6 24 14H86c0-8 24-8 24-14V88C90 82 80 60 84 20Z" fill="#cfdcd4" opacity=".85" /><path d="M86 48h64c-2 24-12 36-32 36S88 72 86 48Z" fill="#7d3a2b" opacity=".85" />
+      <path d="M96 26c-2 20 0 34 8 46" stroke="#fffaf0" strokeWidth="3" fill="none" /><path d="M152 20l-12 14 8 10-14 12" fill="none" strokeWidth="1.6" />
+      <path d="M52 146l20-10 4 14ZM166 138l22-4-6 16ZM188 154l12-4 2 8Z" fill="#cfdcd4" />
+    </>
+  ),
+  button: (
+    <>
+      <path d="M150 88c30-8 50 20 40 44-6 14-30 10-34 24" fill="none" stroke="#8a8272" strokeWidth="3" /><path d="M168 108c10 4 16 10 26 8" fill="none" stroke="#8a8272" strokeWidth="2" />
+      <circle cx="108" cy="90" r="58" fill="#8b5e2f" /><circle cx="108" cy="90" r="44" fill="#a87a40" /><circle cx="108" cy="90" r="50" fill="none" stroke="#d6a954" strokeWidth="1.600" strokeDasharray="3 7" />
+      <g fill={ink}><circle cx="94" cy="76" r="7" /><circle cx="122" cy="76" r="7" /><circle cx="94" cy="104" r="7" /><circle cx="122" cy="104" r="7" /></g>
+      <path d="M94 76l28 28 30-16M122 76l-28 28" stroke="#b9ad93" strokeWidth="4.500" fill="none" /><path d="M66 70c6-14 16-22 28-26" stroke="#e8c98f" strokeWidth="3" fill="none" />
+    </>
+  ),
+  glove: (
+    <g transform="rotate(8 120 90)">
+      <path d="M84 168l-4-60c-20-14-34-30-40-44-2-10 10-14 16-6l24 24-6-54c0-12 16-12 18 0l8 42 0-52c0-12 18-12 18 0l2 52 10-46c4-10 18-8 16 4l-6 50 14-34c4-8 16-4 14 6l-20 66-4 52Z" fill="#5b3a25" />
+      <path d="M82 142h64M83 152h62" stroke="#a57a4c" strokeWidth="1.8" strokeDasharray="4 4" fill="none" /><path d="M96 92l4 24M114 90v26M132 92l-4 24" stroke="#a57a4c" strokeWidth="1.8" fill="none" />
+      <path d="M100 124c10-6 24-4 28 6-8 8-22 8-28-6Z" fill="#efe3c6" opacity=".55" stroke="none" />
+    </g>
+  ),
+  candle: (
+    <>
+      <ellipse cx="120" cy="156" rx="78" ry="13" fill={brass} /><ellipse cx="120" cy="151" rx="60" ry="8" fill="#d6a954" /><path d="M192 150c24-6 24-30 4-28" fill="none" stroke={brass} strokeWidth="7" />
+      <path d="M98 150V74c4-10 14-6 20-8s20-2 24 8v76Z" fill={paper} /><path d="M98 84c-4 14-10 20-6 34s8 6 8-4M142 82c2 20 8 24 4 40s-8 4-8-10" fill={paper} /><path d="M98 100h44M98 118h44M98 136h44" stroke="#8f7c55" strokeWidth="1.600" fill="none" />
+      <path d="M120 68c-2-8 4-10 0-18" fill="none" strokeWidth="3" /><path d="M120 48c-10-10 12-14 2-26 22 8 2 18 12 26" fill="none" stroke="#8a8272" strokeWidth="2" />
+    </>
+  ),
+  ledger: (
+    <g transform="rotate(-3 120 90)">
+      <path d="M22 34h196v122H22Z" fill="#5b2f25" /><path d="M30 28c30-8 66-6 90 6v114c-24-10-60-12-90-4ZM210 28c-30-8-66-6-90 6v114c24-10 60-12 90-4Z" fill={paper} /><path d="M120 34v114" />
+      <path d="M92 36v106M182 34v104" stroke="#a5452f" strokeWidth="1.2" /><path d={writing(40, 54, [42, 36, 44, 38, 42, 34], 14)} fill="none" strokeWidth="1.8" /><path d={writing(130, 54, [42, 38, 44, 0, 0, 40], 14)} fill="none" strokeWidth="1.8" />
+      <path d={writing(97, 54, [16, 14, 16, 14, 16, 14], 14)} fill="none" strokeWidth="1.8" /><path d={writing(187, 54, [15, 15, 14, 0, 0, 15], 14)} fill="none" strokeWidth="1.8" /><path d="M128 92c20-5 40-5 74-2" stroke="#a5452f" strokeWidth="2.600" fill="none" />
+    </g>
+  ),
+  ticket: (
+    <>
+      <g transform="rotate(-9 120 90)" >
+        <path d="M34 54h172v24a12 12 0 0 0 0 24v24H34v-24a12 12 0 0 0 0-24Z" fill="#d9b27c" /><path d="M44 63h152v54H44Z" fill="none" stroke="#7d3a2b" strokeWidth="1.8" /><path d="M150 54v72" strokeDasharray="4 5" strokeWidth="1.8" />
+        <path d="M56 78h78M66 88h58" strokeWidth="4.500" stroke="#7d3a2b" /><path d={writing(58, 107, [72])} fill="none" strokeWidth="1.600" />
+        <g transform="rotate(16 172 92)" stroke="#2f4a55" fill="none"><circle cx="172" cy="92" r="15" strokeWidth="2.2" /><path d="M162 88h20M164 96h16" strokeWidth="2.6" /></g>
+      </g>
+    </>
+  ),
+  photograph: (
+    <g transform="rotate(5 120 90)">
+      <rect x="44" y="16" width="152" height="144" fill={paper} /><rect x="56" y="28" width="128" height="98" fill="#7a6a4e" strokeWidth="1.4" /><path d="M56 104c30-14 90-14 128 0v22H56Z" fill="#54482f" stroke="none" />
+      <g fill="#c9b78f" strokeWidth="1.4"><path d="M76 116c0-26 4-34 14-34s14 8 14 34ZM136 116c0-30 4-40 15-40s15 10 15 40Z" /><circle cx="90" cy="72" r="9" /><circle cx="151" cy="64" r="10" /></g><path d="M108 116c0-22 4-30 12-30s12 8 12 30Z" fill="#2c2119" /><circle cx="120" cy="76" r="9" fill="#c9b78f" />
+      <path d={writing(76, 144, [88])} fill="none" strokeWidth="1.800" /><path d="M184 16l12 12h-12Z" fill="#cdb27c" />
+    </g>
+  ),
+  bottle: (
+    <>
+      <ellipse cx="124" cy="158" rx="76" ry="10" fill={ink} opacity=".3" stroke="none" />
+      <path d="M102 22h32v32c0 10 24 14 24 34v62c0 8-6 10-12 10H90c-6 0-12-2-12-10V88c0-20 24-24 24-34Z" fill="#3e5a4a" /><path d="M99 14h38v14H99Z" fill="#b98f5a" /><path d="M84 122h68v28c0 4-2 6-6 6H90c-4 0-6-2-6-6Z" fill="#22302f" stroke="none" opacity=".7" />
+      <path d="M78 92h80v40H78Z" fill={paper} /><path d="M88 102h60" strokeWidth="4" stroke="#7d3a2b" /><path d={writing(90, 114, [54, 38], 10)} fill="none" strokeWidth="1.600" /><path d="M90 80c2-10 10-14 16-20" stroke="#d5e2d2" strokeWidth="3" fill="none" />
+      <path d="M168 150c4-8 18-8 22 0s-22 10-22 0Z" fill="#22302f" />
+    </>
+  ),
+  handkerchief: (
+    <>
+      <path d="M36 52l92-30 78 40-14 74-86 26-74-42Z" fill={paper} /><path d="M46 56l82-26 70 36-12 64-78 24-66-38Z" fill="none" strokeWidth="1.4" strokeDasharray="5 4" stroke="#8f7c55" />
+      <path d="M128 22c-10 40 0 70-20 140M36 52c40 20 100 30 170 10M66 40c10 40 20 70 14 108" stroke="#b7a67f" strokeWidth="2" fill="none" /><path d="M150 128c8-10 14-2 20-10M154 136c8-8 14-2 18-8" stroke="#2f4a55" strokeWidth="2.400" fill="none" /><path d="M78 70c10 6 22 4 30-2M74 92c14 8 32 6 44 0" stroke="#b7a67f" strokeWidth="2" fill="none" />
+    </>
+  ),
+  boots: (
+    <>
+      <ellipse cx="122" cy="158" rx="104" ry="11" fill={ink} opacity=".3" stroke="none" />
+      {[0, 84].map((x) => (
+        <g key={x} transform={`translate(${x} ${x ? 4 : 0})`}>
+          <path d="M44 22h44v84c10 10 38 10 40 30v12H40c-2-40 6-90 4-126Z" fill={x ? '#4a3021' : '#5b3a25'} /><path d="M38 148h92v8H38Z" fill={ink} /><path d="M44 32h44" stroke="#a57a4c" strokeWidth="2" /><path d="M74 60h14M74 74h14M74 88h15M78 101l12-4" stroke="#d9c79f" strokeWidth="2.4" />
+          <path d="M40 134c20-8 30 6 50-2s26 2 38 0v14H40Z" fill="#a69670" opacity=".75" stroke="none" />
+        </g>
+      ))}
+    </>
+  ),
+  tool: (
+    <>
+      <path d="M22 30h196v124H22Z" fill="#6a4c30" /><path d="M32 40h176v104H32Z" fill="#4a3322" /><path d="M32 74h176M32 80h176" stroke="#a57a4c" strokeWidth="2" />
+      <g transform="translate(58 0)"><path d="M-6 50h12v54H-6Z" fill="#b98f5a" /><path d="M-4 104h8l3 28H-7Z" fill="#8f8a80" /></g><g transform="translate(182 0)"><path d="M-6 48h12v44H-6Z" fill="#b98f5a" /><path d="M-3 92h6v42l-6-6Z" fill="#8f8a80" /></g>
+      <path d="M106 46h28v84h-28Z" fill="none" stroke="#d9c79f" strokeWidth="2.4" strokeDasharray="5 4" /><path d="M100 70v14M140 70v14" stroke="#a57a4c" strokeWidth="4" /><path d="M92 136h56v12H92Z" fill={paper} strokeWidth="1.4" /><path d="M98 142h44" strokeWidth="2.4" />
+    </>
+  ),
+  jewel: (
+    <>
+      <path d="M46 24c-10 60 34 82 74 82s84-22 74-82" fill="none" stroke={brass} strokeWidth="4" /><path d="M46 24c-10 60 34 82 74 82s84-22 74-82" fill="none" strokeWidth="1.2" strokeDasharray="2 7" />
+      <circle cx="120" cy="106" r="7" fill={brass} /><path d="M120 112l30 14 6 22-36 24-36-24 6-22Z" fill={brass} /><path d="M120 120l22 10 4 14-26 18-26-18 4-14Z" fill="#7d2f3f" /><path d="M120 120v42M98 130l22 8 22-8M94 144l26-6 26 6" stroke="#e6b7b0" strokeWidth="1.4" fill="none" />
+      <circle cx="74" cy="80" r="8" fill="#cfdcd4" /><circle cx="166" cy="80" r="8" fill="#cfdcd4" /><path d="M178 24l16 0M46 24l12 0" strokeWidth="5" />
     </>
   ),
 };

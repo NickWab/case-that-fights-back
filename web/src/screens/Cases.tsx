@@ -1,33 +1,38 @@
 import { useEffect, useRef, useState } from 'react';
 import { ApiError, newId, send } from '../api';
+import { NewCase } from '../parts/NewCase';
 import { SoundSettings } from '../parts/SoundSettings';
 import { go, link } from '../route';
-import type { CaseSummary } from '../types';
+import type { CaseSummary, Cover } from '../types';
 
 const when = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 export function Cases() {
   const [cases, setCases] = useState<CaseSummary[]>();
-  const [opening, setOpening] = useState(false);
+  const [covers, setCovers] = useState<Cover[]>([]);
+  const [opening, setOpening] = useState<string>();
   const [problem, setProblem] = useState<string>();
   const [ai, setAi] = useState<boolean>();
   const start = useRef(newId());
 
   useEffect(() => { send<{ suspects: 'ai' | 'script' }>('GET', '/about').then((about) => setAi(about.suspects === 'ai')).catch(() => {}); }, []);
+  const [fresh, setFresh] = useState<string>();
   useEffect(() => { send<CaseSummary[]>('GET', '/cases').then(setCases).catch(() => setProblem('The case list would not open.')); }, []);
+  useEffect(() => { send<Cover[]>('GET', '/library').then(setCovers).catch(() => {}); }, []);
 
-  async function open() {
-    setOpening(true);
+  async function open(caseId: string) {
+    setOpening(caseId);
     try {
-      const made = await send<CaseSummary>('POST', '/cases', { actionId: start.current });
+      const made = await send<CaseSummary>('POST', '/cases', { actionId: start.current, caseId });
       go('case', made.id, 'briefing');
     } catch (error) {
       setProblem(error instanceof ApiError ? error.message : 'That case would not open.');
-      setOpening(false);
+      setOpening(undefined);
+      start.current = newId();
     }
   }
 
-  const [latest, ...others] = cases ?? [];
+  const [latest, ...others] = (cases ?? []).filter((c) => c.id !== fresh);
   const progress = (c: CaseSummary) => c.closed ? 'Closed' : `${c.evidenceFound} of ${c.evidenceTotal} pieces of evidence · ${c.questions} ${c.questions === 1 ? 'question' : 'questions'} asked`;
 
   return (
@@ -49,14 +54,7 @@ export function Cases() {
         </a>
       )}
 
-      {cases && (
-        <button className={latest ? 'folder folder-new' : 'folder folder-main folder-new'} data-sound="folder" onClick={open} disabled={opening}>
-          <span className="folder-tab">New file</span>
-          <strong>The Dark at Hollin Observatory</strong>
-          <span>Snowed in on a ridge, winter 1954. A hand-written case.</span>
-          <span className="folder-action">{opening ? 'Opening…' : latest ? 'Start it afresh' : 'Open the case'}</span>
-        </button>
-      )}
+      {cases && <NewCase onFresh={setFresh} />}
 
       {others.length > 0 && (
         <section className="cabinet">
@@ -64,6 +62,22 @@ export function Cases() {
           <ul>
             {others.map((c) => (
               <li key={c.id}><a data-sound="folder" href={link('case', c.id, c.closed ? 'accuse' : 'suspects')}><strong>{c.title}</strong><span>{progress(c)}</span><span>Last opened {when.format(new Date(c.updatedAt))}</span></a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {cases && covers.length > 0 && (
+        <section className="cabinet">
+          <h2>Hand-written cases</h2>
+          <ul>
+            {covers.map((c) => (
+              <li key={c.id}>
+                <button data-sound="folder" disabled={opening !== undefined} onClick={() => open(c.id)}>
+                  <strong>{c.title}</strong><span>{c.note}</span>
+                  <span className="cabinet-action">{opening === c.id ? 'Opening…' : cases.some((x) => x.title === c.title) ? 'Start it afresh' : 'Open the case'}</span>
+                </button>
+              </li>
             ))}
           </ul>
         </section>

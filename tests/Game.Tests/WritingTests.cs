@@ -64,6 +64,19 @@ public class WritingTests
     }
 
     [Fact]
+    public async Task A_secret_worded_like_the_public_facts_is_reworded_where_it_was_written()
+    {
+        string[] open = [];
+        var model = new StubWriter((step, attempt, answer) =>
+        {
+            if (answer is TruthText t) open = [.. t.OpeningFacts, .. t.Suspects.Select(p => p.PublicFacts)];
+            return answer is KnowledgeText k && attempt == 1 ? k with { Knowledge = [.. k.Knowledge.Select(x => x with { Text = open[0] })] } : answer;
+        });
+        await WriteAsync(model);
+        Assert.Equal((1, 2, 1), (model.Asked(WritingStep.Truth), model.Asked(WritingStep.Knowledge), model.Asked(WritingStep.Lies)));
+    }
+
+    [Fact]
     public async Task A_serious_plot_hole_sends_the_story_back_and_a_small_one_does_not()
     {
         var model = new StubWriter(review: round => round == 1

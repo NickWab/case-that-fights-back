@@ -94,7 +94,7 @@ internal sealed partial class Drafting(Blueprint blueprint, Premise premise)
         var texts = Match("knowledge", text.Knowledge, k => k.Id, file.Suspects.SelectMany(s => s.Knowledge).Select(k => k.Id));
         if (problems.Count > 0) return file;
         var events = file.Truth.Events.ToDictionary(e => e.Id);
-        return file with
+        file = file with
         {
             Suspects = [.. file.Suspects.Select(s => s with
             {
@@ -104,6 +104,8 @@ internal sealed partial class Drafting(Blueprint blueprint, Premise premise)
                 })],
             })],
         };
+        CheckThatItIsHidden(file);
+        return file;
     }
 
     private CaseFile Lies(CaseFile file, LiesText text)
@@ -209,13 +211,24 @@ internal sealed partial class Drafting(Blueprint blueprint, Premise premise)
                         problems.Add($"The {stage} of {lie.Id} confesses to the crime, or talks about the game. Put it another way.");
                 }
 
-        // What is hidden must not already be told, word for word, in what everyone can read.
-        var truth = file.Suspects.Single(s => s.Id == file.Truth.KillerId);
-        var hidden = truth.Knowledge.Where(k => k.Source is KnowledgeSource.Did or KnowledgeSource.Background).Skip(1).SelectMany(k => Runs(k.Text)).ToHashSet();
-        foreach (var (where, text) in file.Suspects.SelectMany(s => new[] { ($"statement of {s.Id}", s.OpeningStatement), ($"publicFacts of {s.Id}", s.PublicFacts) })
-                     .Concat(file.OpeningFacts.Select(f => ("openingFacts", f))).Append(("victim's description", file.Victim.Description)))
-            if (Runs(text).Any(hidden.Contains)) problems.Add($"The {where} repeats something from what only the killer knows.");
+        foreach (var suspect in file.Suspects)
+            if (Runs(suspect.OpeningStatement).Any(HiddenRuns(file).Contains)) problems.Add($"The statement of {suspect.Id} repeats something from what only the killer knows.");
     }
+
+    /// <summary>
+    /// What is hidden must not already be told, word for word, in what everyone can read. It is checked as soon as the
+    /// hidden text is written, while its wording can still be changed.
+    /// </summary>
+    private void CheckThatItIsHidden(CaseFile file)
+    {
+        var known = file.OpeningFacts.Concat(file.Suspects.Select(s => s.PublicFacts)).Append(file.Victim.Description).Append(file.Setting.Description).SelectMany(Runs).ToHashSet();
+        foreach (var secret in Hidden(file).Where(k => Runs(k.Text).Any(known.Contains)))
+            problems.Add($"{secret.Id} uses the same words as something everyone can read at the start. Put it another way.");
+    }
+
+    private static IEnumerable<Knowledge> Hidden(CaseFile file) =>
+        file.Suspects.Single(s => s.Id == file.Truth.KillerId).Knowledge.Where(k => k.Source is KnowledgeSource.Did or KnowledgeSource.Background).Skip(1);
+    private static HashSet<string> HiddenRuns(CaseFile file) => [.. Hidden(file).SelectMany(k => Runs(k.Text))];
 
     private static IEnumerable<string> Runs(string text)
     {

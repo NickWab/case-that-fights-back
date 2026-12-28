@@ -129,6 +129,7 @@ internal static class WriterPrompt
                     - spots: every place that can be searched, such as "Coal scuttle", up to 22 characters, without "the". nothingFound is what the player reads if it is empty; write it for all of them, and never hint there that something is missing.
                     - lockReason: what the player sees on trying the locked room, up to 100 characters, without saying who locked it.
                     """);
+                text.AppendLine($"The pictures: {Pictures}.");
                 foreach (var room in file.FloorPlan.Rooms)
                     text.AppendLine($"{room.Id}: spots {string.Join(", ", room.Spots.Select(s => file.Evidence.FirstOrDefault(e => e.Obtain.TargetId == s.Id) is { } item ? $"{s.Id} (holds {item.Id})" : $"{s.Id} (empty)"))}");
                 foreach (var item in file.Evidence) text.AppendLine($"- {item.Id}: {Describe(file, item, briefs)}");
@@ -138,6 +139,13 @@ internal static class WriterPrompt
         }
         return Clean(text);
     }
+
+    /// <summary>What the drawings show, so that no text contradicts its picture.</summary>
+    private const string Pictures =
+        "watch (a wristwatch with cracked glass), key (an old iron key), photoPlate (a glass photographic plate), receipt (a printed slip), starPlate (a dark glass plate or sheet with marks), "
+        + "burnedPage (a scorched, torn page), prints (three small photographs or slips pegged on a line), weight (a brass weight beside an empty outline), scoreSheet (a sheet in two columns with a pencil), "
+        + "letter (a letter and its envelope), glass (a chipped wine glass), button (a button with a loose thread), glove (one leather glove), candle (a burnt-down candle in a holder), ledger (an open account book or list), "
+        + "ticket (a stamped ticket), photograph (a snapshot of three people), bottle (a labelled bottle), handkerchief (a creased cloth), boots (muddy boots), tool (a tool case with one empty place), jewel (a necklace with a pendant)";
 
     private static string Describe(CaseFile file, Evidence item, IReadOnlyDictionary<string, string> briefs)
     {

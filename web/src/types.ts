@@ -1,11 +1,18 @@
 export type Stage = 'held' | 'denial' | 'partialAdmission' | 'truth';
 export type Mood = 'composed' | 'defensive' | 'shaken' | 'exposed';
-export type Kind = 'watch' | 'key' | 'photoPlate' | 'receipt' | 'starPlate' | 'burnedPage' | 'prints' | 'weight' | 'scoreSheet' | 'letter';
+export type Kind = 'watch' | 'key' | 'photoPlate' | 'receipt' | 'starPlate' | 'burnedPage' | 'prints' | 'weight' | 'scoreSheet' | 'letter'
+  | 'glass' | 'button' | 'glove' | 'candle' | 'ledger' | 'ticket' | 'photograph' | 'bottle' | 'handkerchief' | 'boots' | 'tool' | 'jewel';
+export type SceneryKind = 'observatory' | 'manor' | 'island' | 'ship' | 'theatre' | 'hotel' | 'abbey';
 export type Standing = 'claimed' | 'proven' | 'disproven';
 
 export interface CaseSummary {
   id: string; title: string; place: string; updatedAt: string; closed: boolean;
   evidenceFound: number; evidenceTotal: number; questions: number;
+}
+export interface Cover { id: string; title: string; note: string }
+export interface Making {
+  available: boolean; low: number; high: number; limit: number; state: 'idle' | 'working' | 'ready' | 'failed';
+  step?: 'truth' | 'knowledge' | 'lies' | 'evidence' | 'review'; startedAt?: string; spent: number; caseId?: string; problem?: string;
 }
 export interface Look {
   face: 'oval' | 'square' | 'long' | 'round'; skin: number;
@@ -35,7 +42,7 @@ export interface BoardCard { id: string; x: number; y: number; text?: string }
 export interface BoardString { a: string; b: string }
 export interface Board { revision: number; cards: BoardCard[]; strings: BoardString[] }
 export interface View {
-  id: string; version: number; title: string; place: string; placeDescription: string; closed: boolean;
+  id: string; version: number; title: string; place: string; placeDescription: string; scenery?: SceneryKind; closed: boolean;
   victim: { name: string; age: number; occupation: string; description: string };
   openingFacts: string[]; rooms: Room[]; passages: { a: string; b: string }[]; suspects: Suspect[];
   evidence: Evidence[]; evidenceTotal: number; timeline: TimelineEntry[]; board: Board; questions: number;
