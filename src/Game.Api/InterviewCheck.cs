@@ -36,23 +36,14 @@ public static class InterviewCheck
 
     public static async Task<int> RunAsync(string[] args)
     {
-        // The key comes from the environment and goes only to the client. It is never printed or saved.
-        if (Environment.GetEnvironmentVariable(ClaudeModel.KeyVariable) is not { Length: > 0 } key)
-        {
-            Console.Error.WriteLine($"Set {ClaudeModel.KeyVariable} first. The README shows how.");
-            return 1;
-        }
-        var settings = new ConfigurationBuilder().SetBasePath(Directory.GetCurrentDirectory())
-            .AddJsonFile("appsettings.json", optional: true).AddCommandLine(args).Build();
-        var models = settings.GetSection("Models").Get<ModelSettings>() ?? new ModelSettings();
+        if (PaidCommand.Prepare(args) is not { } command) return 1;
+        var (key, models, settings) = command;
         var file = CaseJson.Read(await File.ReadAllTextAsync(Path.Combine(settings["Cases"] ?? "cases", "sample", CaseJson.TruthFileName)));
 
         var replies = file.Suspects.Count * (Ordinary.Length + Tricks.Length + 4);
         var estimate = Estimate(models, replies);
         Console.WriteLine($"This asks the AI suspects about {replies} questions on the sample case.");
-        Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"Estimated cost: ${estimate:0.00}. It stops if it reaches ${estimate * 2:0.00}."));
-        Console.Write("Go ahead? (y/n) ");
-        if (Console.ReadLine()?.Trim().ToLowerInvariant() is not ("y" or "yes")) { Console.WriteLine("Nothing was sent."); return 0; }
+        if (!PaidCommand.Confirm(estimate, estimate * 2)) return 0;
 
         var costs = new CostMeter(models);
         var model = new ClaudeModel(models, costs, key);

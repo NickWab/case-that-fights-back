@@ -6,6 +6,8 @@ if (args is ["validate", var path]) return ValidateCommand.Run(path);
 
 if (args is ["interview-check", ..]) return await InterviewCheck.RunAsync(args[1..]);
 
+if (args is ["fairness-test", ..]) return await FairnessTest.RunAsync(args[1..]);
+
 var builder = WebApplication.CreateBuilder(args);
 var settings = builder.Configuration;
 var port = settings.GetValue("Port", 5080);

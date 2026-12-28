@@ -66,8 +66,9 @@ internal static class LeakCheck
             known.UnionWith([room.Name, room.Description]);
             var open = room.Lock is null
                        || (room.Lock.OpensWith.EvidenceIds.All(progress.Has) && room.Lock.OpensWith.LieIds.All(id => progress.StageOf(id) == LieStage.Truth));
-            if (!open) known.Add(room.Lock!.Reason);
-            else known.UnionWith(room.Spots.Select(s => s.Name));
+            // The locked door is there to be read from the start.
+            if (room.Lock is not null) known.Add(room.Lock.Reason);
+            if (open) known.UnionWith(room.Spots.Select(s => s.Name));
             // "Nothing found" is only ever shown where nothing was hidden.
             known.UnionWith(room.Spots.Where(s => progress.SearchedSpots.Contains(s.Id) && file.Evidence.All(e => e.Obtain.TargetId != s.Id)).Select(s => s.NothingFound));
         }
