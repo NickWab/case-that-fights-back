@@ -9,3 +9,4 @@ data/
 TestResults/
 .env*
 .DS_Store
+*.SPOILER.log

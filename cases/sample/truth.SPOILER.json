@@ -1,0 +1,380 @@
+{
+  "id": "sample",
+  "title": "The Dark at Hollin Observatory",
+  "setting": {
+    "name": "Hollin Observatory",
+    "description": "A private observatory on a bare ridge, winter 1954. Snow closed the only road at noon and the telephone line came down at dusk. Five people were inside when the doors were barred at eight. Nobody came or went until morning."
+  },
+  "floorPlan": {
+    "rooms": [
+      {
+        "id": "r1", "name": "Entrance Hall", "description": "Flagstones, a barred door and a longcase clock that keeps observatory time.",
+        "spots": [
+          { "id": "p1", "name": "Coat stand", "nothingFound": "Five heavy coats, all bone dry. Nobody went outside." },
+          { "id": "p2", "name": "Longcase clock", "nothingFound": "It agrees with your watch to the second. The astronomers set it daily." }
+        ]
+      },
+      {
+        "id": "r2", "name": "Library", "description": "Star atlases to the ceiling, a banked fire and one good armchair.",
+        "spots": [
+          { "id": "p3", "name": "Fireplace", "nothingFound": "Ash and embers." },
+          { "id": "p4", "name": "Atlas shelves", "nothingFound": "A century of charts, undisturbed under their dust." }
+        ]
+      },
+      {
+        "id": "r3", "name": "Dining Room", "description": "The remains of a formal dinner, abandoned at the coffee.",
+        "spots": [
+          { "id": "p5", "name": "Sideboard", "nothingFound": "Decanters, a cruet and a cold joint under a cloth." },
+          { "id": "p6", "name": "Dinner table", "nothingFound": "Five places. Nothing out of order." }
+        ]
+      },
+      {
+        "id": "r4", "name": "Director's Study", "description": "A narrow room lined with ledgers. The desk lamp was still burning.",
+        "spots": [
+          { "id": "p7", "name": "Desk", "nothingFound": "Blotter, pens and unanswered letters." },
+          { "id": "p8", "name": "Hearthrug", "nothingFound": "Worn thin by thirty years of pacing." }
+        ]
+      },
+      {
+        "id": "r5", "name": "Workshop", "description": "Lathes, brass shavings and a wall of tools, each hung on its painted outline.",
+        "spots": [
+          { "id": "p9", "name": "Tool wall", "nothingFound": "Every other tool is on its outline." },
+          { "id": "p10", "name": "Workbench", "nothingFound": "Lens cloths and a half-ground mirror." }
+        ]
+      },
+      {
+        "id": "r6", "name": "Telescope Dome", "description": "The great refractor under a shuttered roof. Bitterly cold.",
+        "spots": [
+          { "id": "p11", "name": "Observer's desk", "nothingFound": "A red lamp, a pencil and a blanket." },
+          { "id": "p12", "name": "Telescope mounting", "nothingFound": "Oiled and silent. The drive has been stopped." }
+        ]
+      },
+      {
+        "id": "r7", "name": "Darkroom", "description": "Trays, chemical bottles and a red safelight.",
+        "spots": [
+          { "id": "p13", "name": "Drying line", "nothingFound": "Empty pegs." },
+          { "id": "p14", "name": "Chemical shelf", "nothingFound": "Developer and fixer, properly labelled." }
+        ],
+        "lock": {
+          "reason": "Locked. The key is not on its hook, and nobody admits to having it.",
+          "opensWith": { "evidenceIds": ["e2"], "lieIds": [] }
+        }
+      }
+    ],
+    "passages": [
+      { "a": "r1", "b": "r2", "minutes": 1 },
+      { "a": "r1", "b": "r3", "minutes": 1 },
+      { "a": "r1", "b": "r4", "minutes": 1 },
+      { "a": "r1", "b": "r5", "minutes": 2 },
+      { "a": "r5", "b": "r6", "minutes": 2 },
+      { "a": "r5", "b": "r7", "minutes": 1 }
+    ]
+  },
+  "victim": {
+    "id": "v1", "name": "Professor Augustin Pell", "age": 63, "occupation": "Director of Hollin Observatory",
+    "description": "Exacting, celebrated and rarely thanked anyone. He had promised an announcement at breakfast."
+  },
+  "openingFacts": [
+    "Professor Pell was found in his study at 22:30, dead from a single blow to the head.",
+    "He was last seen by everyone together when dinner ended at 21:00.",
+    "The doors were barred from the inside all night. The killer is one of the four people in the house.",
+    "No weapon was found beside him."
+  ],
+  "truth": {
+    "killerId": "s3",
+    "motiveId": "m2",
+    "methodId": "w3",
+    "murderEventId": "t6",
+    "meansEventId": "t4",
+    "nightStarts": "20:00",
+    "nightEnds": "22:30",
+    "summary": "Ines Calloway had built her reputation on a comet she did not discover: the first plate was taken by a dead student, and she altered its date. Pell found the original plate and meant to announce it at breakfast. After dinner Calloway started a long exposure in the dome as an alibi, let the telescope drive run unattended, took the brass counterweight from the workshop, and killed Pell in his study at 21:40. She returned the weight to the workshop, burned his notes in the library and went back to the dome.",
+    "movements": [
+      { "personId": "v1", "roomId": "r3", "from": "20:00", "to": "21:00" },
+      { "personId": "v1", "roomId": "r4", "from": "21:02", "to": "22:30" },
+
+      { "personId": "s1", "roomId": "r3", "from": "20:00", "to": "21:04" },
+      { "personId": "s1", "roomId": "r5", "from": "21:07", "to": "21:20" },
+      { "personId": "s1", "roomId": "r7", "from": "21:21", "to": "22:05" },
+      { "personId": "s1", "roomId": "r3", "from": "22:09", "to": "22:30" },
+
+      { "personId": "s2", "roomId": "r3", "from": "20:00", "to": "21:10" },
+      { "personId": "s2", "roomId": "r4", "from": "21:12", "to": "21:22" },
+      { "personId": "s2", "roomId": "r3", "from": "21:24", "to": "22:28" },
+      { "personId": "s2", "roomId": "r4", "from": "22:30", "to": "22:30" },
+
+      { "personId": "s3", "roomId": "r3", "from": "20:00", "to": "21:00" },
+      { "personId": "s3", "roomId": "r6", "from": "21:05", "to": "21:28" },
+      { "personId": "s3", "roomId": "r5", "from": "21:30", "to": "21:34" },
+      { "personId": "s3", "roomId": "r4", "from": "21:37", "to": "21:44" },
+      { "personId": "s3", "roomId": "r2", "from": "21:46", "to": "21:52" },
+      { "personId": "s3", "roomId": "r5", "from": "21:55", "to": "21:58" },
+      { "personId": "s3", "roomId": "r6", "from": "22:00", "to": "22:30" },
+
+      { "personId": "s4", "roomId": "r3", "from": "20:00", "to": "21:00" },
+      { "personId": "s4", "roomId": "r2", "from": "21:02", "to": "21:30" },
+      { "personId": "s4", "roomId": "r3", "from": "21:32", "to": "22:30" }
+    ],
+    "events": [
+      { "id": "t1", "from": "20:00", "to": "21:00", "roomId": "r3", "people": ["v1", "s1", "s2", "s3", "s4"], "description": "Dinner. Pell says he will correct a false discovery at breakfast." },
+      { "id": "t2", "from": "21:12", "to": "21:22", "roomId": "r4", "people": ["v1", "s2"], "description": "Marguerite quarrels with her brother over selling the house silver to pay the coal bill. He is alive when she leaves." },
+      { "id": "t3", "from": "21:10", "to": "21:28", "roomId": "r6", "people": ["s3"], "description": "Calloway starts a long exposure and leaves the telescope drive running with nobody to guide it." },
+      { "id": "t4", "from": "21:30", "to": "21:34", "roomId": "r5", "people": ["s3"], "description": "Calloway takes a brass counterweight from the tool wall." },
+      { "id": "t5", "from": "21:25", "to": "22:05", "roomId": "r7", "people": ["s1"], "description": "Wren secretly prints copies of the observatory's mirror designs to sell." },
+      { "id": "t6", "from": "21:40", "to": "21:41", "roomId": "r4", "people": ["v1", "s3"], "description": "Calloway strikes Pell once with the counterweight. His watch breaks." },
+      { "id": "t7", "from": "21:42", "to": "21:44", "roomId": "r4", "people": ["v1", "s3"], "description": "Calloway takes Pell's notes on the comet plate but misses the plate itself, locked in the desk." },
+      { "id": "t8", "from": "21:47", "to": "21:52", "roomId": "r2", "people": ["s3"], "description": "Calloway burns the notes in the library fire." },
+      { "id": "t9", "from": "21:55", "to": "21:58", "roomId": "r5", "people": ["s3"], "description": "Calloway wipes the counterweight and hangs it back in haste, on the wrong outline." },
+      { "id": "t10", "from": "21:35", "to": "22:25", "roomId": "r3", "people": ["s2", "s4"], "description": "Marguerite and Dr Oduya play cards. He keeps a written score with times." },
+      { "id": "t11", "from": "21:05", "to": "21:25", "roomId": "r2", "people": ["s4"], "description": "Oduya writes and hides a draft letter withdrawing his money from the observatory." },
+      { "id": "t12", "from": "21:08", "to": "21:18", "roomId": "r5", "people": ["s1"], "description": "Wren tidies the tool wall, signs the tool register with every tool in place, and pockets the darkroom key." },
+      { "id": "t13", "from": "22:30", "to": "22:30", "roomId": "r4", "people": ["v1", "s2"], "description": "Marguerite finds her brother dead." }
+    ]
+  },
+  "suspects": [
+    {
+      "id": "s1", "name": "Tobias Wren", "age": 38, "occupation": "Instrument maker",
+      "publicFacts": "Keeps the workshop and has built half the instruments on the ridge. Paid late, and says so.",
+      "personality": "Dry, precise and quick to take offence. Talks about tools more easily than people.",
+      "openingStatement": "I went to the workshop after dinner and tidied up. Then I sat at the bench until gone ten, grinding a mirror. I never left the room until I went back for a drink. Nobody came through, either.",
+      "claims": [
+        { "id": "c1", "text": "He was in the workshop from 21:07 to 21:20, tidying up.", "roomId": "r5", "from": "21:07", "to": "21:20" },
+        { "id": "c2", "text": "He stayed at the workshop bench until after ten.", "roomId": "r5", "from": "21:21", "to": "22:05" }
+      ],
+      "knowledge": [
+        { "id": "k1", "source": "did", "eventId": "t12", "text": "He tidied the tool wall and signed the register. Every tool was on its outline at 21:18." },
+        { "id": "k2", "source": "did", "eventId": "t5", "text": "He was printing mirror designs in the darkroom to sell to a rival maker." },
+        { "id": "k3", "source": "heard", "eventId": "t4", "text": "From the darkroom he heard someone in the workshop, brass knocking on wood, some time after half past nine. He did not look." },
+        { "id": "k4", "source": "saw", "eventId": "t1", "text": "At dinner the Professor promised to correct a false discovery at breakfast." },
+        { "id": "k5", "source": "background", "text": "The telescope drive needs a hand on it every few minutes, or the stars smear on the plate." }
+      ],
+      "lies": [
+        {
+          "id": "l1", "claimId": "c2", "important": true,
+          "reason": "He was copying the observatory's designs to sell, and would lose his post.",
+          "truthEventIds": ["t5"], "exposedBy": ["e2", "e7"],
+          "stages": {
+            "denial": "He insists he was at the bench and says anyone could have left that lying about.",
+            "partialAdmission": "He admits he stepped into the darkroom, but only to fetch something.",
+            "truth": "He was in the darkroom from 21:21 to 22:05, copying mirror designs to sell. He heard someone in the workshop while he was in there, and kept quiet because he would have had to say where he was."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s2", "name": "Marguerite Pell", "age": 58, "occupation": "The victim's sister; runs the household",
+      "publicFacts": "Has kept the observatory fed, heated and solvent for twenty years. She found the body.",
+      "personality": "Brisk, proud and controlled. Grief comes out as irritation.",
+      "openingStatement": "I cleared the table after dinner, then played cards with Dr Oduya until nearly half past ten. I did not see my brother alone at any time this evening. When I took him his cocoa, I found him.",
+      "claims": [
+        { "id": "c3", "text": "She did not leave the dining room until the end of the evening.", "roomId": "r3", "from": "21:00", "to": "22:28" },
+        { "id": "c4", "text": "She played cards with Dr Oduya from 21:35 to 22:25.", "roomId": "r3", "from": "21:35", "to": "22:25" }
+      ],
+      "knowledge": [
+        { "id": "k6", "source": "did", "eventId": "t2", "text": "She quarrelled with her brother in his study and left him alive at 21:22." },
+        { "id": "k7", "source": "did", "eventId": "t10", "text": "She played cards with Dr Oduya. Neither of them left the table." },
+        { "id": "k8", "source": "did", "eventId": "t13", "text": "She found her brother dead at 22:30." },
+        { "id": "k9", "source": "saw", "eventId": "t1", "text": "At dinner her brother promised to correct a false discovery at breakfast." },
+        { "id": "k10", "source": "background", "text": "The observatory is nearly bankrupt." }
+      ],
+      "lies": [
+        {
+          "id": "l2", "claimId": "c3", "important": true,
+          "reason": "She had sold the family silver without telling anyone, and is ashamed that they parted in anger.",
+          "truthEventIds": ["t2"], "exposedBy": ["e4", "e9"],
+          "stages": {
+            "denial": "She says the silver is household business and nothing to do with tonight.",
+            "partialAdmission": "She admits she looked in on her brother for a moment after dinner.",
+            "truth": "She went to the study from 21:12 to 21:22 and they quarrelled about the silver she had sold to buy coal. He was alive and shouting when she left."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3", "name": "Ines Calloway", "age": 45, "occupation": "Deputy director and astronomer",
+      "publicFacts": "Famous for the comet that bears her name. Expected to succeed Pell as director.",
+      "personality": "Composed, courteous and exact. Answers the question asked and nothing more.",
+      "openingStatement": "I went straight up to the dome after dinner and began a long exposure at ten past nine. It must be guided by hand, so I was at the eyepiece until I heard the shouting. Augustin and I were on excellent terms. I was looking forward to his announcement.",
+      "claims": [
+        { "id": "c5", "text": "She was guiding the telescope in the dome from 21:10 until the body was found.", "roomId": "r6", "from": "21:10", "to": "22:30" },
+        { "id": "c6", "text": "She and Pell were on excellent terms." }
+      ],
+      "knowledge": [
+        { "id": "k11", "source": "did", "eventId": "t3", "text": "She started the exposure as an alibi and left the drive running by itself." },
+        { "id": "k12", "source": "did", "eventId": "t4", "text": "She took the brass counterweight from the workshop." },
+        { "id": "k13", "source": "did", "eventId": "t6", "text": "She killed Pell in his study." },
+        { "id": "k14", "source": "did", "eventId": "t8", "text": "She burned his notes in the library fire." },
+        { "id": "k15", "source": "did", "eventId": "t9", "text": "She wiped the weight and hung it back in a hurry." },
+        { "id": "k16", "source": "background", "text": "Her comet was first photographed by a student who later died. She altered the date on her own plate." }
+      ],
+      "lies": [
+        {
+          "id": "l3", "claimId": "c5", "important": true,
+          "reason": "It is her alibi for the murder.",
+          "truthEventIds": ["t3", "t4", "t6", "t8", "t9"], "exposedBy": ["e5", "e8"],
+          "stages": {
+            "denial": "She blames a fault in the telescope drive and says she never left it.",
+            "partialAdmission": "She admits she left the eyepiece for a few minutes to warm her hands.",
+            "truth": "She admits she left the dome before half past nine and was gone about half an hour. She will not say where she went."
+          }
+        },
+        {
+          "id": "l4", "claimId": "c6", "important": false,
+          "reason": "The quarrel would reveal why she wanted Pell silenced.",
+          "truthEventIds": ["t7"], "exposedBy": ["e3", "e6"],
+          "stages": {
+            "denial": "She says scientists disagree about dates every day.",
+            "partialAdmission": "She admits Pell had raised a question about her comet.",
+            "truth": "She admits Pell had told her he doubted her claim to the comet and meant to say so in public."
+          }
+        }
+      ]
+    },
+    {
+      "id": "s4", "name": "Dr Felix Oduya", "age": 51, "occupation": "Physician and the observatory's patron",
+      "publicFacts": "Has paid for the observatory's work for nine years. Came up for the announcement and was caught by the snow.",
+      "personality": "Genial and talkative, with a doctor's habit of noting the time. Dislikes giving bad news.",
+      "openingStatement": "I read by the library fire for a while after dinner, then Miss Pell and I played cards until she took up the cocoa. I had every confidence in Augustin. I was going to renew my support.",
+      "claims": [
+        { "id": "c7", "text": "He was in the library from 21:02 to 21:30.", "roomId": "r2", "from": "21:02", "to": "21:30" },
+        { "id": "c8", "text": "He played cards with Marguerite from 21:35 to 22:25.", "roomId": "r3", "from": "21:35", "to": "22:25" },
+        { "id": "c9", "text": "He intended to go on funding the observatory." }
+      ],
+      "knowledge": [
+        { "id": "k17", "source": "did", "eventId": "t11", "text": "He drafted a letter withdrawing his money and hid it among the atlases." },
+        { "id": "k18", "source": "did", "eventId": "t10", "text": "He played cards with Marguerite and noted the times on the score sheet. Neither of them left." },
+        { "id": "k19", "source": "saw", "eventId": "t1", "text": "At dinner Pell promised to correct a false discovery at breakfast." },
+        { "id": "k20", "source": "background", "text": "The library fire had burned down to embers when he left it at 21:30." }
+      ],
+      "lies": [
+        {
+          "id": "l5", "claimId": "c9", "important": false,
+          "reason": "He had not found the courage to tell Pell, and it now looks like a motive.",
+          "truthEventIds": ["t11"], "exposedBy": ["e10"],
+          "stages": {
+            "denial": "He says it was only a draft, the sort of thing one writes and burns.",
+            "partialAdmission": "He admits he was having doubts about the money.",
+            "truth": "He had decided to stop funding the observatory because his own practice was failing. He had not told Pell."
+          }
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1", "name": "Broken wristwatch", "description": "Pell's watch, its glass smashed against the desk edge as he fell.",
+      "details": [
+        { "label": "Hands", "text": "Stopped at 21:40." },
+        { "label": "Movement", "text": "Fully wound. It was stopped by the blow, not by neglect." }
+      ],
+      "obtain": { "by": "onFile" }, "sourceEventIds": ["t6"], "findings": []
+    },
+    {
+      "id": "e2", "name": "Darkroom key", "description": "A small steel key on a loop of wire, tucked under a lens cloth.",
+      "details": [{ "label": "Wire loop", "text": "Smells of fresh fixer. It was used tonight." }],
+      "obtain": { "by": "search", "targetId": "p10" }, "sourceEventIds": ["t12", "t5"], "findings": [],
+      "redHerring": {
+        "suspectId": "s1",
+        "suspicion": "Wren hid a key and lied about where he was at the time of the murder.",
+        "innocentExplanation": "He was in the darkroom, copying designs to sell. The timed prints place him there.",
+        "explainedBy": { "evidenceIds": ["e7"], "lieIds": ["l1"] }
+      }
+    },
+    {
+      "id": "e3", "name": "Comet plate", "description": "A glass photographic plate in a paper sleeve, found locked in the desk.",
+      "details": [
+        { "label": "Sleeve", "text": "In a student's hand: 'New object, 3 March 1938.' That is eleven days before Calloway's published discovery." },
+        { "label": "Pencil note", "text": "In Pell's hand: 'I.C. has known all along. Breakfast.'" }
+      ],
+      "obtain": { "by": "search", "targetId": "p7" }, "sourceEventIds": ["t7"],
+      "findings": [{ "aspect": "motive", "killerIsAmong": ["s3"], "reasoning": "Pell was about to expose Calloway's famous discovery as someone else's." }]
+    },
+    {
+      "id": "e4", "name": "Pawnbroker's receipt", "description": "A receipt for the Pell family silver, crumpled on the study hearthrug.",
+      "details": [
+        { "label": "Name", "text": "Sold by Miss M. Pell, nine days ago." },
+        { "label": "Back", "text": "In Pell's hand, dated tonight: 'M. owned up, 21:15. Told her we would find another way.'" }
+      ],
+      "obtain": { "by": "search", "targetId": "p8" }, "sourceEventIds": ["t2"], "findings": [],
+      "redHerring": {
+        "suspectId": "s2",
+        "suspicion": "Marguerite quarrelled with her brother in the study about money, then hid it.",
+        "innocentExplanation": "She left him alive at 21:22 and was at the card table when he died at 21:40.",
+        "explainedBy": { "evidenceIds": ["e1", "e9"], "lieIds": ["l2"] }
+      }
+    },
+    {
+      "id": "e5", "name": "Tonight's exposure", "description": "The photographic plate from the telescope, exposed from 21:10.",
+      "details": [
+        { "label": "Stars", "text": "Sharp points at first, then long smears. Nobody was guiding the telescope for about half an hour." },
+        { "label": "Plate log", "text": "'Begun 21:10. Observer: I. Calloway.' No break is recorded." }
+      ],
+      "obtain": { "by": "search", "targetId": "p11" }, "sourceEventIds": ["t3"], "findings": []
+    },
+    {
+      "id": "e6", "name": "Half-burned page", "description": "A page of notes from the library grate, burned on top of dead embers.",
+      "details": [
+        { "label": "Writing", "text": "Pell's hand: '...plate date altered... cannot let the comet stand under her name...'" },
+        { "label": "Ash", "text": "It lies above the evening's embers, so it was burned after the fire died down at half past nine." }
+      ],
+      "obtain": { "by": "search", "targetId": "p3" }, "sourceEventIds": ["t8"],
+      "findings": [{ "aspect": "motive", "killerIsAmong": ["s3"], "reasoning": "Someone destroyed Pell's notes after his death to protect the name on the comet." }]
+    },
+    {
+      "id": "e7", "name": "Timed prints", "description": "A strip of copied mirror designs, still damp on the drying line.",
+      "details": [
+        { "label": "Margins", "text": "Each print is marked with its start time: 21:25, 21:33, 21:41, 21:49, 21:57. Each needed a hand in the tray throughout." },
+        { "label": "Handwriting", "text": "The figures match the labels in the workshop. They are Wren's." }
+      ],
+      "obtain": { "by": "search", "targetId": "p13" }, "sourceEventIds": ["t5"],
+      "findings": [{ "aspect": "opportunity", "killerIsAmong": ["s2", "s3", "s4"], "reasoning": "Wren was working in the darkroom, minute by minute, when Pell died." }]
+    },
+    {
+      "id": "e8", "name": "Misplaced counterweight", "description": "A brass telescope counterweight, hanging on the wrong painted outline.",
+      "details": [
+        { "label": "Edge", "text": "Wiped clean, but its rim matches the shape of the wound." },
+        { "label": "Tool register", "text": "Signed by Wren at 21:18: 'All in place.' It was moved after that." },
+        { "label": "Collar", "text": "A thread of white cotton, from the gloves worn to handle the telescope. The dome's only pair is signed out to Calloway." }
+      ],
+      "obtain": { "by": "search", "targetId": "p9" }, "sourceEventIds": ["t4", "t9"],
+      "findings": [{ "aspect": "means", "killerIsAmong": ["s3"], "reasoning": "The weapon came from the workshop after 21:18 and was handled with the dome gloves, which only Calloway had." }]
+    },
+    {
+      "id": "e9", "name": "Card score sheet", "description": "A pencilled score from the dining room, timed by a doctor's habit.",
+      "details": [
+        { "label": "First line", "text": "'Began 21:35. Miss P. distracted, says she has just had words with A. in his study.'" },
+        { "label": "Rounds", "text": "A score every five minutes from 21:35 to 22:25 in two different hands. Neither player left the table." }
+      ],
+      "obtain": { "by": "search", "targetId": "p5" }, "sourceEventIds": ["t10"],
+      "findings": [{ "aspect": "opportunity", "killerIsAmong": ["s1", "s3"], "reasoning": "Marguerite and Oduya were together at 21:40." }]
+    },
+    {
+      "id": "e10", "name": "Hidden letter", "description": "An unsent letter pushed between two star atlases.",
+      "details": [
+        { "label": "Text", "text": "'My dear Augustin, I can no longer support the observatory...' Signed by Oduya." },
+        { "label": "Ink", "text": "Dated tonight. The last line breaks off." }
+      ],
+      "obtain": { "by": "search", "targetId": "p4" }, "sourceEventIds": ["t11"], "findings": [],
+      "redHerring": {
+        "suspectId": "s4",
+        "suspicion": "Oduya was secretly abandoning Pell and lied about it.",
+        "innocentExplanation": "His own money had run out. He was ashamed, and he was playing cards when Pell died.",
+        "explainedBy": { "evidenceIds": ["e9"], "lieIds": ["l5"] }
+      }
+    }
+  ],
+  "accusation": {
+    "motives": [
+      { "id": "m1", "text": "To hide the theft of the observatory's designs" },
+      { "id": "m2", "text": "To protect a famous discovery that was a fraud" },
+      { "id": "m3", "text": "To end a family quarrel over money" },
+      { "id": "m4", "text": "To escape a promise of funding" }
+    ],
+    "methods": [
+      { "id": "w1", "text": "The study's iron poker" },
+      { "id": "w2", "text": "A lathe handle from the workshop" },
+      { "id": "w3", "text": "A brass telescope counterweight" },
+      { "id": "w4", "text": "A crystal decanter from the dining room" }
+    ]
+  }
+}

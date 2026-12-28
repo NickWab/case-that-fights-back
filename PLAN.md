@@ -1,6 +1,6 @@
 # The Case That Fights Back: plan
 
-Status: **approved.** Next: milestone 1.
+Status: **approved.** Milestone 1 is built and waiting for feedback.
 This covers how I would build your brief, and the choices the brief left open. It does not repeat the brief.
 
 ## 1. Decisions
