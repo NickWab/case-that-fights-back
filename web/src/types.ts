@@ -14,6 +14,7 @@ export interface Look {
   outfit: 'workShirt' | 'highCollar' | 'turtleneck' | 'suitAndTie' | 'shawl';
   glasses: boolean; facialHair: 'none' | 'moustache' | 'beard'; lined: boolean;
 }
+export interface Voice { kind: 'deep' | 'light'; pitch: number; pace: number }
 export interface Plan { x: number; y: number; width: number; height: number }
 export interface Spot { id: string; name: string; searched: boolean; result?: string }
 export interface Room { id: string; name: string; description: string; plan: Plan; locked?: string; spots: Spot[] }
@@ -23,7 +24,7 @@ export interface Turn {
 }
 export interface Crack { claimId: string; claim: string; stage: Stage; note: string; canPress: boolean; needsMoreProof: boolean }
 export interface Suspect {
-  id: string; name: string; age: number; occupation: string; publicFacts: string; look: Look; statement: string;
+  id: string; name: string; age: number; occupation: string; publicFacts: string; look: Look; voice: Voice; statement: string;
   mood: Mood; status: string; cracks: Crack[]; turns: Turn[];
 }
 export interface Evidence {

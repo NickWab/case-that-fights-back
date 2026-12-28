@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { EvidenceArt } from '../art/EvidenceArt';
+import { play } from '../audio/engine';
+import { hushOnly, sayOnce } from '../audio/voice';
 import { useGame } from '../game';
 import { go } from '../route';
 
@@ -10,11 +12,11 @@ export function FindDialog() {
   const item = view.evidence.find((e) => e.id === finds[0]);
   useEffect(() => {
     const element = dialog.current;
-    if (item && element && !element.open) element.showModal();
+    if (item && element && !element.open) { element.showModal(); play('envelope'); sayOnce(`evidence:${item.id}`, `${item.name}. ${item.description}`); }
   }, [item]);
   if (!item) return null;
 
-  const close = () => { dialog.current?.close(); dismissFind(); };
+  const close = () => { hushOnly(`evidence:${item.id}`); dialog.current?.close(); dismissFind(); };
   return (
     <dialog ref={dialog} key={item.id} className="find" aria-labelledby="find-name" onCancel={(e) => { e.preventDefault(); close(); }}>
       <div className="envelope" aria-hidden="true">
@@ -26,8 +28,8 @@ export function FindDialog() {
       <div className="find-text">
         <h2 id="find-name">{item.name}</h2>
         <p>{item.description}</p>
-        <button className="button button-main" onClick={() => { close(); go('case', view.id, 'evidence', item.id); }}>Look closer</button>
-        <button className="button button-quiet" onClick={close}>Keep going</button>
+        <button className="button button-main" data-sound="page" onClick={() => { close(); go('case', view.id, 'evidence', item.id); }}>Look closer</button>
+        <button className="button button-quiet" data-sound="shut" onClick={close}>Keep going</button>
       </div>
     </dialog>
   );

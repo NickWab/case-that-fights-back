@@ -13,7 +13,6 @@
 .cabinet a { display: grid; padding: 12px 0; border-top: 1px solid var(--wood-edge); text-decoration: none; font-size: 1rem; }
 .cabinet strong { font-family: var(--type); }
 .cabinet span { color: var(--cream-soft); }
-.sound { justify-self: start; padding-left: 0; }
 .problem { padding: 12px 14px; background: var(--red-ink); color: #fff4dd; }
 
 /* ---- Briefing ---- */
@@ -302,3 +301,20 @@ input[type='radio']:checked::before { border-radius: 50%; background: var(--red-
   .sitter-card p { display: none; }
 }
 .cases-note { max-width: 40ch; color: var(--cream); }
+
+/* ---- Sound and voices ---- */
+.sound-settings { display: grid; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 10px 0; border: 0; border-top: 1px solid var(--wood-edge); background: none; color: inherit; text-align: left; }
+.switch strong { display: block; font: 700 1rem/1.3 var(--type); }
+.switch small { font-size: 1rem; opacity: .85; }
+.switch i { position: relative; flex: none; width: 56px; height: 32px; border: 1.5px solid currentColor; border-radius: 16px; transition: background .15s; }
+.switch i::after { content: ''; position: absolute; top: 4px; left: 4px; width: 21px; height: 21px; border-radius: 50%; background: currentColor; transition: transform .15s; }
+.switch[aria-checked=true] i { background: #e7b04e; border-color: #e7b04e; color: var(--ink); }
+.switch[aria-checked=true] i::after { transform: translateX(24px); }
+.volume { display: grid; gap: 4px; padding: 4px 0 14px; }
+.volume input { width: 100%; min-height: 44px; accent-color: #e7b04e; }
+.listen.button { margin: 10px 0; }
+.listen.icon-button { width: 44px; height: 44px; margin: -12px 0; color: inherit; vertical-align: middle; }
+.is-talking .sitter-photo { animation: talking 1.6s ease-in-out infinite; }
+@keyframes talking { 0%, 100% { transform: none; } 30% { transform: translateY(-2px) rotate(-.4deg); } 65% { transform: translateY(1px) rotate(.3deg); } }
+@media (prefers-reduced-motion: reduce) { .is-talking .sitter-photo { animation: none; } }

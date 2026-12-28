@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { EvidenceArt, spots } from '../art/EvidenceArt';
+import { say, sayOnce } from '../audio/voice';
 import { useGame } from '../game';
 import { Icon } from '../parts/Icon';
+import { Listen } from '../parts/Listen';
 import { go, link } from '../route';
 import type { Evidence } from '../types';
 
@@ -18,7 +20,7 @@ export function EvidenceScreen({ openId }: { openId: string | undefined }) {
             const unread = item.details.filter((d) => d.text === undefined).length;
             return (
               <li key={item.id}>
-                <a className="exhibit" href={link('case', view.id, 'evidence', item.id)} aria-current={item === open ? 'true' : undefined}>
+                <a className="exhibit" data-sound="page" href={link('case', view.id, 'evidence', item.id)} aria-current={item === open ? 'true' : undefined}>
                   <EvidenceArt kind={item.kind} />
                   <span className="exhibit-tag"><small>Exhibit {i + 1}</small><strong>{item.name}</strong>{unread > 0 && !view.closed && <em>Look closer</em>}</span>
                 </a>
@@ -39,15 +41,23 @@ function Inspect({ item, number }: { item: Evidence; number: number }) {
   const places = spots[item.kind];
   const place = near === undefined ? undefined : places[near];
 
+  const describe = [`${item.name}. ${item.description}`, ...item.details.flatMap((d) => (d.text === undefined ? [] : [`${d.label}. ${d.text}`]))].join(' ');
+  useEffect(() => { sayOnce(`evidence:${item.id}`, describe); }, []);
+
+  // Something just noticed is read out as soon as the server has said what it is.
+  const [looking, setLooking] = useState<number>();
+  const noticed = looking === undefined ? undefined : item.details[looking]!.text;
+  useEffect(() => { if (noticed) { say(`evidence:${item.id}`, noticed); setLooking(undefined); } }, [noticed]);
+
   async function look(index: number) {
     setTurned(false);
     setNear(near === index ? undefined : index);
-    if (item.details[index]!.text === undefined && !view.closed) await inspect(item.id, index);
+    if (item.details[index]!.text === undefined && !view.closed) { setLooking(index); await inspect(item.id, index); }
   }
 
   return (
     <section className="inspect" aria-label={item.name}>
-      <button className="button button-small inspect-back" onClick={() => go('case', view.id, 'evidence')}><Icon name="back" /> All evidence</button>
+      <button className="button button-small inspect-back" data-sound="shut" onClick={() => go('case', view.id, 'evidence')}><Icon name="back" /> All evidence</button>
       <div className={`turner${turned ? ' is-turned' : ''}`}>
         <div className="turner-front" inert={turned}>
           <div className="lens" style={place && { transform: 'scale(2.1)', transformOrigin: `${(place[0] / 240) * 100}% ${(place[1] / 180) * 100}%` }}>
@@ -56,7 +66,7 @@ function Inspect({ item, number }: { item: Evidence; number: number }) {
               const [x, y] = places[i % places.length]!;
               return (
                 <button key={detail.label} className={`mark${detail.text !== undefined ? ' is-read' : ''}`} style={{ left: `${(x / 240) * 100}%`, top: `${(y / 180) * 100}%` }}
-                  onClick={() => look(i)} aria-label={`Look at: ${detail.label}`} hidden={near !== undefined}><span>{i + 1}</span></button>
+                  data-sound="inspect" onClick={() => look(i)} aria-label={`Look at: ${detail.label}`} hidden={near !== undefined}><span>{i + 1}</span></button>
               );
             })}
           </div>
@@ -68,14 +78,15 @@ function Inspect({ item, number }: { item: Evidence; number: number }) {
         </div>
       </div>
       <div className="paper inspect-text">
-        <div className="inspect-head"><h2>{item.name}</h2><button className="icon-button" onClick={() => { setNear(undefined); setTurned(!turned); }} aria-label={turned ? 'Turn to the front' : 'Turn over'}><Icon name="flip" /></button></div>
+        <div className="inspect-head"><h2>{item.name}</h2><button className="icon-button" data-sound="page" onClick={() => { setNear(undefined); setTurned(!turned); }} aria-label={turned ? 'Turn to the front' : 'Turn over'}><Icon name="flip" /></button></div>
+        <Listen id={`evidence:${item.id}`} text={describe} />
         <p>{item.description}</p>
         <ol className="details">
           {item.details.map((detail, i) => (
             <li key={detail.label} className={near === i ? 'is-near' : ''}>
               {detail.text === undefined
-                ? <button className="button button-ink" disabled={view.closed} onClick={() => look(i)}><Icon name="search" /> Look at the {detail.label.toLowerCase()}</button>
-                : <button className="detail-read" onClick={() => look(i)}><strong>{detail.label}</strong><span>{detail.text}</span></button>}
+                ? <button className="button button-ink" data-sound="inspect" disabled={view.closed} onClick={() => look(i)}><Icon name="search" /> Look at the {detail.label.toLowerCase()}</button>
+                : <button className="detail-read" data-sound="inspect" onClick={() => look(i)}><strong>{detail.label}</strong><span>{detail.text}</span></button>}
             </li>
           ))}
         </ol>

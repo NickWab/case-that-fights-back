@@ -1,8 +1,12 @@
-import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { connection } from './api';
+import { setScene } from './audio/engine';
+import { castVoices, hush } from './audio/voice';
 import { GameProvider, useGame } from './game';
 import { FindDialog } from './parts/FindDialog';
 import { Icon, type IconName } from './parts/Icon';
+import { Sheet } from './parts/Sheet';
+import { SoundSettings } from './parts/SoundSettings';
 import { go, link, useRoute } from './route';
 import { Accuse } from './screens/Accuse';
 import { BoardScreen } from './screens/BoardScreen';
@@ -38,6 +42,13 @@ function Shell({ screen, item }: { screen: string; item: string | undefined }) {
   const { view, live, notice, say } = useGame();
   const main = useRef<HTMLElement>(null);
   const suspect = view.suspects.find((s) => s.id === item);
+  const [settings, setSettings] = useState(false);
+  const inRoom = screen === 'suspects' && suspect !== undefined;
+
+  castVoices(view.suspects);
+  useEffect(() => { setScene(inRoom ? 'room' : 'desk'); return () => setScene('desk'); }, [inRoom]);
+  // Nobody keeps talking after the player has walked away.
+  useEffect(() => hush, [screen, item]);
 
   // Announce the new screen and start it from the top.
   useEffect(() => { main.current?.scrollTo(0, 0); main.current?.focus({ preventScroll: true }); }, [screen, item]);
@@ -59,14 +70,15 @@ function Shell({ screen, item }: { screen: string; item: string | undefined }) {
   return (
     <div className="shell">
       <header className="topbar">
-        <a className="topbar-back" href="#/"><Icon name="back" /><span>Cases</span></a>
+        <a className="topbar-back" href="#/" data-sound="shut"><Icon name="back" /><span>Cases</span></a>
         <p className="topbar-title">{view.title}</p>
-        <a className="topbar-file" href={link('case', view.id, 'briefing')} aria-current={screen === 'briefing' ? 'page' : undefined}><Icon name="map" /><span>Scene</span></a>
+        <a className="topbar-file" href={link('case', view.id, 'briefing')} data-sound="folder" aria-current={screen === 'briefing' ? 'page' : undefined}><Icon name="map" /><span>Scene</span></a>
+        <button className="icon-button" onClick={() => setSettings(true)} aria-label="Sound and voices"><Icon name="sound" /></button>
       </header>
       <main ref={main} tabIndex={-1} className={full ? 'main main-full' : 'main'}>{content}</main>
       <nav className="tabs" aria-label="Case file">
         {tabs.map((tab) => (
-          <a key={tab.id} href={link('case', view.id, tab.id)} aria-current={screen === tab.id ? 'page' : undefined}>
+          <a key={tab.id} href={link('case', view.id, tab.id)} data-sound="page" aria-current={screen === tab.id ? 'page' : undefined}>
             <Icon name={tab.icon} />
             <span>{tab.id === 'accuse' && view.closed ? 'Verdict' : tab.label}</span>
             {tab.id === 'suspects' && Object.keys(live).length > 0 && !suspect && <i className="dot"><span className="sr">Someone is answering</span></i>}
@@ -75,6 +87,7 @@ function Shell({ screen, item }: { screen: string; item: string | undefined }) {
       </nav>
       <div className="notice" role="status">{notice && <p>{notice}</p>}</div>
       <FindDialog />
+      {settings && <Sheet title="Sound" onClose={() => setSettings(false)}><SoundSettings /></Sheet>}
     </div>
   );
 }

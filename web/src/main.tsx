@@ -4,6 +4,8 @@ import '@fontsource-variable/literata/index.css';
 import '@fontsource-variable/literata/wght-italic.css';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { startAudio } from './audio/engine';
+import { startVoices } from './audio/voice';
 import './styles.css';
 import './screens.css';
 
@@ -30,4 +32,6 @@ if (viewport) {
   fit();
 }
 
+startAudio();
+startVoices();
 createRoot(document.getElementById('root')!).render(<App />);

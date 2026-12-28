@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { newId } from '../api';
 import { EvidenceArt } from '../art/EvidenceArt';
 import { Portrait } from '../art/Portrait';
+import { play } from '../audio/engine';
 import { useBoard } from '../board';
 import { useGame } from '../game';
 import { Icon } from '../parts/Icon';
@@ -42,6 +43,7 @@ export function BoardScreen() {
   useEffect(fit, [listed]);
 
   function add(id: string, text?: string) {
+    play(text === undefined ? 'pin' : 'pen');
     const box = area.current?.getBoundingClientRect();
     const n = board.cards.length;
     const [x, y] = box
@@ -51,17 +53,22 @@ export function BoardScreen() {
   }
   const addNote = () => { const id = `note-${newId().slice(0, 12)}`; add(id, ''); setAdding(false); setEditing(id); };
   const pinSuspects = () => {
+    play('pin');
     change((b) => ({ ...b, cards: [...b.cards, ...view.suspects.map((s, i) => ({ id: s.id, x: (i % 2) * 150 - 75, y: Math.floor(i / 2) * 200 }))] }));
     const box = area.current?.getBoundingClientRect();
     if (box) setLens({ x: box.width / 2, y: 40, zoom: 1 });
   };
   const remove = (id: string) => {
+    play('crumple');
     change((b) => ({ cards: b.cards.filter((c) => c.id !== id), strings: b.strings.filter((s) => s.a !== id && s.b !== id) }));
     setSelected(undefined);
   };
-  const tie = (a: string, b: string) => change((now) => ({
-    ...now, strings: a === b || now.strings.some((s) => (s.a === a && s.b === b) || (s.a === b && s.b === a)) ? now.strings : [...now.strings, { a, b }],
-  }));
+  const tie = (a: string, b: string) => {
+    play('string');
+    change((now) => ({
+      ...now, strings: a === b || now.strings.some((s) => (s.a === a && s.b === b) || (s.a === b && s.b === a)) ? now.strings : [...now.strings, { a, b }],
+    }));
+  };
   const cut = (a: string, b: string) => change((now) => ({ ...now, strings: now.strings.filter((s) => s.a !== a || s.b !== b) }));
 
   function tap(id: string | undefined) {
@@ -115,6 +122,7 @@ export function BoardScreen() {
   function up(e: PointerEvent<HTMLDivElement>) {
     if (!fingers.current.delete(e.pointerId)) return;
     if (e.type === 'pointerup' && !grip.current.moved) tap(grip.current.card);
+    else if (e.type === 'pointerup' && grip.current.card) play('pin');
     grip.current = { moved: true, startX: 0, startY: 0 };
   }
   useEffect(() => {
@@ -140,7 +148,7 @@ export function BoardScreen() {
         <h1>Board</h1>
         <button className="button button-small" aria-pressed={listed} onClick={() => { setListed(!listed); setSelected(undefined); setTying(false); }}>{listed ? 'Show board' : 'Show list'}</button>
         {!listed && <button className="icon-button" onClick={fit} aria-label="Fit everything on screen"><Icon name="fit" /></button>}
-        {!view.closed && <button className="button button-small button-main" onClick={() => setAdding(true)}><Icon name="plus" /> Add</button>}
+        {!view.closed && <button className="button button-small button-main" data-sound="drawer" onClick={() => setAdding(true)}><Icon name="plus" /> Add</button>}
       </div>
 
       {listed ? (
@@ -151,14 +159,14 @@ export function BoardScreen() {
               <strong>{nameOf(c)}</strong>
               <ul>{board.strings.filter((s) => s.a === c.id || s.b === c.id).map((s) => {
                 const other = cardById.get(s.a === c.id ? s.b : s.a)!;
-                return <li key={s.a + s.b}><span>Tied to {nameOf(other)}</span>{!view.closed && <button className="button button-small" onClick={() => cut(s.a, s.b)}>Cut</button>}</li>;
+                return <li key={s.a + s.b}><span>Tied to {nameOf(other)}</span>{!view.closed && <button className="button button-small" data-sound="snip" onClick={() => cut(s.a, s.b)}>Cut</button>}</li>;
               })}</ul>
               {!view.closed && (
                 <div className="list-actions">
                   <label className="sr" htmlFor={`tie-${c.id}`}>Tie {nameOf(c)} to</label>
                   <select id={`tie-${c.id}`} value="" onChange={(e) => tie(c.id, e.target.value)}><option value="" disabled>Tie to…</option>{board.cards.filter((o) => o !== c).map((o) => <option key={o.id} value={o.id}>{nameOf(o)}</option>)}</select>
                   {c.text !== undefined && <button className="button button-small" onClick={() => setEditing(c.id)}>Edit</button>}
-                  <button className="button button-small" onClick={() => remove(c.id)}>Take down</button>
+                  <button className="button button-small" data-sound="none" onClick={() => remove(c.id)}>Take down</button>
                 </div>
               )}
             </li>
@@ -190,7 +198,7 @@ export function BoardScreen() {
           </div>
 
           {board.cards.length === 0 && !view.closed && (
-            <div className="board-empty"><p>An empty board. Pin people, evidence and notes, then tie them together.</p><button className="button button-main" onClick={pinSuspects}>Pin the four suspects</button></div>
+            <div className="board-empty"><p>An empty board. Pin people, evidence and notes, then tie them together.</p><button className="button button-main" data-sound="none" onClick={pinSuspects}>Pin the four suspects</button></div>
           )}
           {picked && !view.closed && (
             <div className="board-tools" role="toolbar" aria-label={nameOf(picked)}>
@@ -198,8 +206,8 @@ export function BoardScreen() {
                 <>
                   <button className="button button-small button-main" onClick={() => setTying(true)}><Icon name="string" /> Tie string</button>
                   {picked.text !== undefined && <button className="button button-small" onClick={() => setEditing(picked.id)}><Icon name="pen" /> Edit</button>}
-                  {board.strings.some((s) => s.a === picked.id || s.b === picked.id) && <button className="button button-small" onClick={() => change((b) => ({ ...b, strings: b.strings.filter((s) => s.a !== picked.id && s.b !== picked.id) }))}>Cut strings</button>}
-                  <button className="icon-button" onClick={() => remove(picked.id)} aria-label="Take down"><Icon name="bin" /></button>
+                  {board.strings.some((s) => s.a === picked.id || s.b === picked.id) && <button className="button button-small" data-sound="snip" onClick={() => change((b) => ({ ...b, strings: b.strings.filter((s) => s.a !== picked.id && s.b !== picked.id) }))}>Cut strings</button>}
+                  <button className="icon-button" data-sound="none" onClick={() => remove(picked.id)} aria-label="Take down"><Icon name="bin" /></button>
                 </>
               )}
             </div>
@@ -209,10 +217,10 @@ export function BoardScreen() {
 
       {adding && (
         <Sheet title="Pin to the board" onClose={() => setAdding(false)}>
-          <button className="button button-ink" onClick={addNote}><Icon name="pen" /> Write a note</button>
+          <button className="button button-ink" data-sound="none" onClick={addNote}><Icon name="pen" /> Write a note</button>
           {unpinned.length === 0 && <p>Everything you have is already pinned.</p>}
           <ul className="tray">{unpinned.map((t) => (
-            <li key={t.id}><button onClick={() => { add(t.id); setAdding(false); }}>{'look' in t ? <Portrait look={t.look} mood={t.mood} name="" /> : <EvidenceArt kind={t.kind} />}<strong>{t.name}</strong></button></li>
+            <li key={t.id}><button data-sound="none" onClick={() => { add(t.id); setAdding(false); }}>{'look' in t ? <Portrait look={t.look} mood={t.mood} name="" /> : <EvidenceArt kind={t.kind} />}<strong>{t.name}</strong></button></li>
           ))}</ul>
         </Sheet>
       )}
@@ -220,7 +228,7 @@ export function BoardScreen() {
         <Sheet title="Note" onClose={() => setEditing(undefined)}>
           <textarea className="note-field" autoFocus rows={5} maxLength={300} value={note.text ?? ''} aria-label="Note"
             onChange={(e) => { const text = e.target.value; change((b) => ({ ...b, cards: b.cards.map((c) => (c.id === note.id ? { ...c, text } : c)) })); }} />
-          <button className="button button-ink" onClick={() => setEditing(undefined)}>Pin it</button>
+          <button className="button button-ink" data-sound="pin" onClick={() => setEditing(undefined)}>Pin it</button>
         </Sheet>
       )}
     </div>

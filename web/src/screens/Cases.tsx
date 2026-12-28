@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ApiError, newId, send } from '../api';
-import { Icon } from '../parts/Icon';
+import { SoundSettings } from '../parts/SoundSettings';
 import { go, link } from '../route';
-import { setSound, soundOn } from '../sound';
 import type { CaseSummary } from '../types';
 
 const when = new Intl.DateTimeFormat(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -11,7 +10,6 @@ export function Cases() {
   const [cases, setCases] = useState<CaseSummary[]>();
   const [opening, setOpening] = useState(false);
   const [problem, setProblem] = useState<string>();
-  const [sound, setSoundState] = useState(soundOn);
   const [ai, setAi] = useState<boolean>();
   const start = useRef(newId());
 
@@ -43,7 +41,7 @@ export function Cases() {
       {problem && <p className="problem" role="alert">{problem}</p>}
 
       {latest && (
-        <a className="folder folder-main" href={link('case', latest.id, latest.closed ? 'accuse' : 'suspects')}>
+        <a className="folder folder-main" data-sound="folder" href={link('case', latest.id, latest.closed ? 'accuse' : 'suspects')}>
           <span className="folder-tab">{latest.closed ? 'Closed' : 'Open case'}</span>
           <strong>{latest.title}</strong>
           <span>{progress(latest)}</span>
@@ -52,7 +50,7 @@ export function Cases() {
       )}
 
       {cases && (
-        <button className={latest ? 'folder folder-new' : 'folder folder-main folder-new'} onClick={open} disabled={opening}>
+        <button className={latest ? 'folder folder-new' : 'folder folder-main folder-new'} data-sound="folder" onClick={open} disabled={opening}>
           <span className="folder-tab">New file</span>
           <strong>The Dark at Hollin Observatory</strong>
           <span>Snowed in on a ridge, winter 1954. A hand-written case.</span>
@@ -65,7 +63,7 @@ export function Cases() {
           <h2>In the cabinet</h2>
           <ul>
             {others.map((c) => (
-              <li key={c.id}><a href={link('case', c.id, c.closed ? 'accuse' : 'suspects')}><strong>{c.title}</strong><span>{progress(c)}</span><span>Last opened {when.format(new Date(c.updatedAt))}</span></a></li>
+              <li key={c.id}><a data-sound="folder" href={link('case', c.id, c.closed ? 'accuse' : 'suspects')}><strong>{c.title}</strong><span>{progress(c)}</span><span>Last opened {when.format(new Date(c.updatedAt))}</span></a></li>
             ))}
           </ul>
         </section>
@@ -73,9 +71,7 @@ export function Cases() {
 
       {ai !== undefined && <p className="cases-note">{ai ? 'The suspects are played by AI. Ask them anything.' : 'The suspects follow a script, so they only know certain topics.'}</p>}
 
-      <button className="button button-quiet sound" aria-pressed={sound} onClick={() => { setSound(!sound); setSoundState(!sound); }}>
-        <Icon name={sound ? 'sound' : 'mute'} /> Sound {sound ? 'on' : 'off'}
-      </button>
+      <section className="cabinet"><h2>Sound</h2><SoundSettings /></section>
     </main>
   );
 }

@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Observatory } from '../art/Observatory';
 import { useGame } from '../game';
+import { sayOnce } from '../audio/voice';
 import { FloorMap } from '../parts/FloorMap';
 import { Icon } from '../parts/Icon';
+import { Listen } from '../parts/Listen';
 import { Sheet } from '../parts/Sheet';
 import { link } from '../route';
 
@@ -11,6 +13,10 @@ export function Briefing() {
   const [roomId, setRoomId] = useState<string>();
   const [searching, setSearching] = useState<string>();
   const room = view.rooms.find((r) => r.id === roomId);
+
+  const report = `${view.title}. ${view.placeDescription} The victim. ${view.victim.name}, ${view.victim.age}. ${view.victim.occupation}. ${view.victim.description} What we know. ${view.openingFacts.join(' ')}`;
+  // Read out on the first visit only. A returning detective knows the file.
+  useEffect(() => { if (!view.closed && view.questions === 0) sayOnce(`report:${view.id}`, report); }, []);
 
   async function look(spotId: string) {
     setSearching(spotId);
@@ -24,6 +30,7 @@ export function Briefing() {
       <article className="paper report">
         <figure className="clipped"><Observatory /><figcaption>{view.place}</figcaption></figure>
         <h1>{view.title}</h1>
+        <Listen id={`report:${view.id}`} text={report} label="Read the file aloud" />
         <p>{view.placeDescription}</p>
         <h2>The victim</h2>
         <p><strong>{view.victim.name}</strong>, {view.victim.age}. {view.victim.occupation}. {view.victim.description}</p>
@@ -35,7 +42,7 @@ export function Briefing() {
         <h2 id="scene">Search the scene</h2>
         <p>{view.closed ? 'The case is closed.' : 'Tap a room to look around it.'}</p>
         <FloorMap rooms={view.rooms} passages={view.passages} onOpen={(r) => setRoomId(r.id)} />
-        {!view.closed && <a className="button button-ink" href={link('case', view.id, 'suspects')}>Question the suspects</a>}
+        {!view.closed && <a className="button button-ink" data-sound="page" href={link('case', view.id, 'suspects')}>Question the suspects</a>}
       </section>
 
       {room && (
@@ -47,7 +54,7 @@ export function Briefing() {
               <li key={spot.id}>
                 {spot.searched
                   ? <div className="spot-done"><strong>{spot.name}</strong><p>{spot.result}</p></div>
-                  : <button className="button button-ink" disabled={view.closed || searching !== undefined} onClick={() => look(spot.id)}><Icon name="search" /> {searching === spot.id ? 'Searching…' : `Search the ${spot.name.toLowerCase()}`}</button>}
+                  : <button className="button button-ink" disabled={view.closed || searching !== undefined} data-sound="search" onClick={() => look(spot.id)}><Icon name="search" /> {searching === spot.id ? 'Searching…' : `Search the ${spot.name.toLowerCase()}`}</button>}
               </li>
             ))}
           </ul>

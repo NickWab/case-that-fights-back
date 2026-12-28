@@ -1,8 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { EvidenceArt } from '../art/EvidenceArt';
 import { Portrait } from '../art/Portrait';
+import { play } from '../audio/engine';
+import { follow, useSpeaking } from '../audio/voice';
 import { useGame } from '../game';
 import { Icon } from '../parts/Icon';
+import { Listen } from '../parts/Listen';
 import { Sheet } from '../parts/Sheet';
 import { link } from '../route';
 import type { Crack, Suspect, Turn } from '../types';
@@ -44,15 +47,21 @@ export function Interrogation({ suspect }: { suspect: Suspect }) {
   const [lastOnEntry] = useState(last?.id);
   const struck = last?.id !== lastOnEntry ? last?.moved : undefined;
 
+  // Only what is said from now on is spoken. Earlier answers have a button.
+  const [heardOnEntry] = useState(last?.reply === undefined ? undefined : last.id);
+  const words = last?.reply ?? (reply?.error ? undefined : reply?.text);
+  useEffect(() => { if (last && last.id !== heardOnEntry && words) follow(`turn:${last.id}`, suspect.id, words, last.reply !== undefined); }, [last?.id, words, last?.reply]);
+  const talking = useSpeaking()?.startsWith('turn:') ?? false;
+
   return (
     <div className="room">
-      <section className={`sitter${struck ? ` is-struck` : ''}`} aria-label={suspect.name}>
+      <section className={`sitter${struck ? ` is-struck` : ''}${talking ? ' is-talking' : ''}`} aria-label={suspect.name}>
         <div className="sitter-photo" key={struck ? last!.id : 'still'}><Portrait look={suspect.look} mood={suspect.mood} name={suspect.name} thinking={busy && !reply.text} /></div>
         <div className="sitter-card">
-          <a className="sitter-back" href={link('case', view.id, 'suspects')} aria-label="All suspects"><Icon name="back" /></a>
+          <a className="sitter-back" href={link('case', view.id, 'suspects')} data-sound="door" aria-label="All suspects"><Icon name="back" /></a>
           <h1>{suspect.name}</h1>
           <p>{suspect.occupation}</p>
-          <button className="button button-small" onClick={() => setNotes(true)}>Statement</button>
+          <button className="button button-small" data-sound="folder" onClick={() => setNotes(true)}>Statement</button>
         </div>
       </section>
 
@@ -64,7 +73,7 @@ export function Interrogation({ suspect }: { suspect: Suspect }) {
             else if (b.scrollTop < lastTop.current - 2) following.current = false;
             lastTop.current = b.scrollTop;
           }}>
-          <p className="record-opening"><b>Statement of {suspect.name}</b>{suspect.statement}</p>
+          <p className="record-opening"><b>Statement of {suspect.name} <Listen small id={`turn:statement-${suspect.id}`} who={suspect.id} text={suspect.statement} label="Hear the statement" /></b>{suspect.statement}</p>
           {turns.map((turn) => {
             const speaking = reply?.turn.id === turn.id ? reply : undefined;
             const text = turn.reply ?? speaking?.text;
@@ -72,7 +81,7 @@ export function Interrogation({ suspect }: { suspect: Suspect }) {
               <div className="exchange" key={turn.id}>
                 <Question turn={turn} />
                 <div className="answer">
-                  <b>{surname}</b>
+                  <b>{surname} {turn.reply && <Listen small id={`turn:${turn.id}`} who={suspect.id} text={turn.reply} label="Hear this answer" />}</b>
                   {speaking?.error
                     ? <p className="failed">{speaking.error} <button className="button button-small" onClick={() => retryReply(suspect.id)}>Try again</button></p>
                     : text ? <p>{text}{speaking && <i className="nib" />}</p>
@@ -88,7 +97,7 @@ export function Interrogation({ suspect }: { suspect: Suspect }) {
         {view.closed ? <p className="closed-note">The case is closed. This is the record as it stood.</p> : (
           <div className="asking">
             {pressable.map((c) => (
-              <button key={c.claimId} className="press" disabled={busy} onClick={() => act({ kind: 'press', claimId: c.claimId })}>
+              <button key={c.claimId} className="press" data-sound="press" disabled={busy} onClick={() => act({ kind: 'press', claimId: c.claimId })}>
                 <strong>Press the point</strong><span>“{c.claim}”</span>
               </button>
             ))}
@@ -105,7 +114,7 @@ export function Interrogation({ suspect }: { suspect: Suspect }) {
           <ul className="tray">
             {view.evidence.map((item) => (
               <li key={item.id}>
-                <button disabled={busy} onClick={() => { setDrawer(false); act({ kind: 'present', evidenceId: item.id }); }}>
+                <button data-sound="place" disabled={busy} onClick={() => { setDrawer(false); act({ kind: 'present', evidenceId: item.id }); }}>
                   <EvidenceArt kind={item.kind} /><strong>{item.name}</strong>
                   {suspect.turns.some((t) => t.evidenceId === item.id) && <span>Already shown</span>}
                 </button>
@@ -138,12 +147,12 @@ function Beside({ suspect, busy, onPresent }: { suspect: Suspect; busy: boolean;
           const open = item.id === openId;
           return (
             <li key={item.id} className={open ? 'is-open' : ''}>
-              <button className="beside-item" aria-expanded={open} onClick={() => setOpenId(open ? undefined : item.id)}><EvidenceArt kind={item.kind} /><strong>{item.name}</strong></button>
+              <button className="beside-item" data-sound="page" aria-expanded={open} onClick={() => setOpenId(open ? undefined : item.id)}><EvidenceArt kind={item.kind} /><strong>{item.name}</strong></button>
               {open && (
                 <div className="beside-open">
                   <p>{item.description}</p>
                   {item.details.map((d) => d.text !== undefined && <p key={d.label}><b>{d.label}:</b> {d.text}</p>)}
-                  <button className="button button-ink" disabled={busy} onClick={() => onPresent(item.id)}>{suspect.turns.some((t) => t.evidenceId === item.id) ? 'Present it again' : 'Present it'}</button>
+                  <button className="button button-ink" data-sound="place" disabled={busy} onClick={() => onPresent(item.id)}>{suspect.turns.some((t) => t.evidenceId === item.id) ? 'Present it again' : 'Present it'}</button>
                 </div>
               )}
             </li>
@@ -188,18 +197,19 @@ function Composer({ draftKey, busy, blocked, onAsk, onPresent }:
   function submit(e?: FormEvent) {
     e?.preventDefault();
     if (!ready) return;
+    play('type');
     onAsk(text.trim());
     setText('');
   }
 
   return (
     <form className="composer" onSubmit={submit}>
-      <button type="button" className="button composer-present" disabled={busy || blocked} onClick={onPresent}><Icon name="evidence" /><span>Present evidence</span></button>
+      <button type="button" className="button composer-present" data-sound="drawer" disabled={busy || blocked} onClick={onPresent}><Icon name="evidence" /><span>Present evidence</span></button>
       <div className="composer-line">
         <textarea ref={field} rows={1} value={text} maxLength={maxLength} enterKeyHint="send" aria-label="Your question" placeholder="Ask a question"
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); submit(); } }} />
-        <button className="button button-main" disabled={!ready}>Ask</button>
+        <button className="button button-main" data-sound="none" disabled={!ready}>Ask</button>
       </div>
     </form>
   );

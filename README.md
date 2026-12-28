@@ -64,6 +64,28 @@ To use another port, add `--Port 5090`.
   computer shows in its Wi-Fi settings, followed by `:5080`.
 - Type the address with `http://`, not `https://`.
 
+### Play away from home
+
+The computer stays at home with the game running, and the phone reaches it through [Tailscale](https://tailscale.com),
+a private link between your own devices. It is free for personal use, and nothing is opened to the internet.
+
+1. Install Tailscale on the computer and on the phone. Sign in to the **same account** on both.
+2. Start (or restart) the game. It now prints an **Away from home** address, and the QR code opens that one.
+3. **Test it before you leave:** switch off Wi-Fi on the phone, switch Tailscale on, and open the address.
+
+Leave the game's window open. The computer won't go to sleep by itself while the game runs, but closing a laptop's lid,
+signing out or a restart for updates still stops it. Locking the screen is fine.
+
+If it works on Wi-Fi but not through Tailscale, the computer's firewall is probably blocking it. Allow the game on
+public networks too, or run `tailscale serve --bg 5080` on the computer and open the `https://` address it prints.
+
+### Sound, music and voices
+
+All three are off at first. Switch them on at the bottom of the first screen, or with the speaker button inside a case.
+Voices come from your phone or browser, so they cost nothing and sound different on each device. Better ones can often be
+downloaded in the phone's settings (iPhone: Accessibility, then the spoken content or read aloud section, then Voices).
+Some browsers send the text to their maker to be spoken.
+
 Anyone on your Wi-Fi can open the game. There is no password until milestone 6.
 
 ## Progress

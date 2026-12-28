@@ -73,12 +73,23 @@ public sealed record Suspect(
     string OpeningStatement,
     IReadOnlyList<Claim> Claims,
     IReadOnlyList<Knowledge> Knowledge,
-    IReadOnlyList<Lie> Lies);
+    IReadOnlyList<Lie> Lies,
+    Voice? Voice = null);
 
 /// <summary>Features the portrait is drawn from. Never related to guilt.</summary>
 public sealed record Look(
     FaceShape Face, int Skin, HairStyle Hair, HairColour HairColour, Outfit Outfit,
     bool Glasses = false, FacialHair FacialHair = FacialHair.None, bool Lined = false);
+
+/// <summary>How a suspect sounds when read aloud. Pitch and pace are 1 for an ordinary voice.</summary>
+public sealed record Voice(VoiceKind Kind, double Pitch, double Pace)
+{
+    /// <summary>For cases saved before suspects had voices.</summary>
+    public static Voice For(Look look) =>
+        new(look.FacialHair == FacialHair.None && look.Hair is HairStyle.Bun or HairStyle.Waves or HairStyle.Bob ? VoiceKind.Light : VoiceKind.Deep, look.Lined ? 0.9 : 1, 1);
+}
+
+public enum VoiceKind { Deep, Light }
 
 public enum FaceShape { Oval, Square, Long, Round }
 public enum HairStyle { Cropped, SidePart, Receding, Bun, Waves, Bob }

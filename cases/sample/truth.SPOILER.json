@@ -528,6 +528,7 @@
         "facialHair": "beard",
         "lined": false
       },
+      "voice": { "kind": "deep", "pitch": 0.95, "pace": 1.06 },
       "personality": "Dry, precise and quick to take offence. Talks about tools more easily than people.",
       "openingStatement": "I went to the workshop after dinner and tidied up. Then I sat at the bench until gone ten, grinding a mirror. I never left the room until I went back for a drink. Nobody came through, either.",
       "claims": [
@@ -628,6 +629,7 @@
         "facialHair": "none",
         "lined": true
       },
+      "voice": { "kind": "light", "pitch": 0.86, "pace": 0.98 },
       "personality": "Brisk, proud and controlled. Grief comes out as irritation.",
       "openingStatement": "I cleared the table after dinner, then played cards with Dr Oduya until nearly half past ten. I did not see my brother alone at any time this evening. When I took him his cocoa, I found him.",
       "claims": [
@@ -722,6 +724,7 @@
         "facialHair": "none",
         "lined": false
       },
+      "voice": { "kind": "light", "pitch": 1.02, "pace": 0.92 },
       "personality": "Composed, courteous and exact. Answers the question asked and nothing more.",
       "openingStatement": "I went straight up to the dome after dinner and began a long exposure at ten past nine. It must be guided by hand, so I was at the eyepiece until I heard the shouting. Augustin and I were on excellent terms. I was looking forward to his announcement.",
       "claims": [
@@ -842,6 +845,7 @@
         "facialHair": "moustache",
         "lined": true
       },
+      "voice": { "kind": "deep", "pitch": 0.8, "pace": 0.9 },
       "personality": "Genial and talkative, with a doctor's habit of noting the time. Dislikes giving bad news.",
       "openingStatement": "I read by the library fire for a while after dinner, then Miss Pell and I played cards until she took up the cocoa. I had every confidence in Augustin. I was going to renew my support.",
       "claims": [

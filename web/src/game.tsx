@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ApiError, newId, send, streamTurn, type TurnBody } from './api';
-import { play } from './sound';
+import { play } from './audio/engine';
 import type { ActionResult, Accusation, View } from './types';
 
 export interface LiveReply { turn: TurnBody; text: string; error?: string }
@@ -62,7 +62,7 @@ export function GameProvider({ id, onMissing, children }: { id: string; onMissin
         unsent.write(id, suspectId, undefined);
         const mine = next.suspects.find((s) => s.id === suspectId)?.turns.find((t) => t.id === turn.id);
         foundIds = mine?.found ?? [];
-        if (mine?.moved && !reacted) { reacted = true; play('strike'); }
+        if (mine?.moved && !reacted) { reacted = true; play(mine.moved === 'truth' ? 'strike' : 'crack'); }
         accept(next);
       }, (text) => setLive((now) => ({ ...now, [suspectId]: { turn, text } })));
       setLive(({ [suspectId]: _, ...rest }) => rest);
@@ -109,8 +109,11 @@ export function GameProvider({ id, onMissing, children }: { id: string; onMissin
         const { result, view: next } = await send<{ result: ActionResult; view: View }>('POST', `/cases/${id}/search`, { actionId: newId(), spotId });
         accept(next);
         found(result.found);
-        play(result.found.length ? 'envelope' : 'paper');
-        if (result.openedRooms.length) say(`${next.rooms.filter((r) => result.openedRooms.includes(r.id)).map((r) => r.name).join(' and ')}: unlocked.`);
+        // The find dialog makes its own sound.
+        if (result.openedRooms.length) {
+          play('unlock');
+          say(`${next.rooms.filter((r) => result.openedRooms.includes(r.id)).map((r) => r.name).join(' and ')}: unlocked.`);
+        }
         return result;
       } catch (error) { fail(error); return undefined; }
     },

@@ -26,7 +26,7 @@ public sealed record SpotView(string Id, string Name, bool Searched, string? Res
 public enum Mood { Composed, Defensive, Shaken, Exposed }
 
 public sealed record SuspectView(
-    string Id, string Name, int Age, string Occupation, string PublicFacts, Look Look, string Statement,
+    string Id, string Name, int Age, string Occupation, string PublicFacts, Look Look, Voice Voice, string Statement,
     Mood Mood, string Status, IReadOnlyList<CrackView> Cracks, IReadOnlyList<TurnView> Turns);
 
 /// <summary>A lie the player has started to break. Named by the claim it concerns.</summary>
@@ -113,7 +113,7 @@ public static class PlayerViews
             : turns.Count > 0 ? "Interviewed"
             : "Statement on file";
 
-        return new(suspect.Id, suspect.Name, suspect.Age, suspect.Occupation, suspect.PublicFacts, suspect.Look, suspect.OpeningStatement,
+        return new(suspect.Id, suspect.Name, suspect.Age, suspect.Occupation, suspect.PublicFacts, suspect.Look, suspect.Voice ?? Voice.For(suspect.Look), suspect.OpeningStatement,
             mood, status, cracks,
             [.. turns.Select(t => new TurnView(t.Id, t.Kind, t.Text, t.EvidenceId, t.ClaimId, t.Beat?.Stage, t.Found, t.Reply))]);
     }

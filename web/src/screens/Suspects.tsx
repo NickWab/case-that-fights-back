@@ -10,7 +10,7 @@ export function Suspects() {
       <ul>
         {view.suspects.map((s) => (
           <li key={s.id}>
-            <a className="photo" href={link('case', view.id, 'suspects', s.id)}>
+            <a data-sound="door" className="photo" href={link('case', view.id, 'suspects', s.id)}>
               <Portrait look={s.look} mood={s.mood} name={s.name} />
               <span className="photo-caption">
                 <strong>{s.name}, {s.age}</strong>

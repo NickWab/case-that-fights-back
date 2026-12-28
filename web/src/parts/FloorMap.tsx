@@ -18,7 +18,7 @@ export function FloorMap({ rooms, passages, onOpen, marked, children }:
         const inside = <><strong>{room.name}</strong>{onOpen && <small>{state}</small>}</>;
         const className = `plan-room${room.locked ? ' is-locked' : ''}${onOpen && !room.locked && left === 0 ? ' is-done' : ''}${marked === room.id ? ' is-marked' : ''}`;
         return onOpen
-          ? <button key={room.id} className={className} style={box} onClick={() => onOpen(room)}>{inside}</button>
+          ? <button key={room.id} className={className} style={box} data-sound={room.locked ? 'locked' : 'door'} onClick={() => onOpen(room)}>{inside}</button>
           : <div key={room.id} className={className} style={box}>{inside}</div>;
       })}
       <svg className="plan-doors" viewBox={`0 0 ${wide} ${tall}`} preserveAspectRatio="none" aria-hidden="true">

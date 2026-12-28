@@ -16,7 +16,7 @@ export function Sheet({ title, onClose, children, className = '' }: { title: str
       <div className="sheet-body">
         <div className="sheet-head">
           <h2>{title}</h2>
-          <button className="icon-button" onClick={onClose} aria-label="Close"><Icon name="close" /></button>
+          <button className="icon-button" data-sound="shut" onClick={onClose} aria-label="Close"><Icon name="close" /></button>
         </div>
         {children}
       </div>

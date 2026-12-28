@@ -1,10 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { send } from '../api';
 import { EvidenceArt } from '../art/EvidenceArt';
 import { Portrait } from '../art/Portrait';
+import { play } from '../audio/engine';
+import { sayOnce } from '../audio/voice';
 import { useGame } from '../game';
 import { FloorMap } from '../parts/FloorMap';
 import { Icon } from '../parts/Icon';
+import { Listen } from '../parts/Listen';
 import type { Explained, Reveal } from '../types';
 
 const minutes = (clock: string) => { const [h, m] = clock.split(':').map(Number); return h! * 60 + m!; };
@@ -15,6 +18,14 @@ export function RevealScreen() {
   const { view } = useGame();
   const [reveal, setReveal] = useState<Reveal>();
   useEffect(() => { send<Reveal>('GET', `/cases/${view.id}/reveal`).then(setReveal).catch(() => undefined); }, [view.id]);
+  const heading = reveal && `${reveal.solved ? 'Case solved.' : 'You had the wrong suspect.'} ${view.suspects.find((s) => s.id === reveal.killerId)!.name} did it. You scored ${reveal.score} out of 100. ${reveal.summary}`;
+  useEffect(() => {
+    if (!reveal) return;
+    play(reveal.solved ? 'solved' : 'wrong');
+    // Let the chord land before the narrator begins.
+    const timer = setTimeout(() => sayOnce(`verdict:${view.id}`, heading!), 1800);
+    return () => clearTimeout(timer);
+  }, [reveal]);
   if (!reveal) return <p className="loading" role="status">Opening the sealed file…</p>;
 
   const killer = view.suspects.find((s) => s.id === reveal.killerId)!;
@@ -36,6 +47,7 @@ export function RevealScreen() {
 
       <section className="paper">
         <h2>What happened</h2>
+        <Listen id={`verdict:${view.id}`} text={heading!} />
         <p>{reveal.summary}</p>
         <dl className="truths"><dt>Motive</dt><dd>{reveal.motive}</dd><dt>Method</dt><dd>{reveal.method}</dd></dl>
       </section>
@@ -79,6 +91,8 @@ function Reconstruction({ reveal }: { reveal: Reveal }) {
 
   const moment = reveal.moments.filter((m) => minutes(m.at) <= now).at(-1);
   const next = reveal.moments.find((m) => minutes(m.at) > now);
+  const seen = useRef(moment?.at);
+  useEffect(() => { if (moment?.at !== seen.current) { seen.current = moment?.at; play(moment?.at === reveal.murderAt ? 'strike' : 'tick'); } }, [moment?.at]);
   useEffect(() => {
     if (!playing) return;
     if (now >= end) { setPlaying(false); return; }
@@ -113,7 +127,7 @@ function Reconstruction({ reveal }: { reveal: Reveal }) {
       </FloorMap>
       <div className="player">
         {!calm && <button className="button button-ink" onClick={() => { if (now >= end) setNow(first); setPlaying(!playing); }}><Icon name={playing ? 'pause' : 'play'} /> {playing ? 'Pause' : now >= end ? 'Replay' : 'Play'}</button>}
-        <button className="button" disabled={!next} onClick={() => { setPlaying(false); setNow(minutes(next!.at)); }}>Next moment</button>
+        <button className="button" data-sound="none" disabled={!next} onClick={() => { setPlaying(false); setNow(minutes(next!.at)); }}>Next moment</button>
         <input type="range" min={start} max={end} value={now} aria-label="Time" aria-valuetext={clock(now)} onChange={(e) => { setPlaying(false); setNow(Number(e.target.value)); }} />
       </div>
       <ul className="key">{reveal.people.map((p) => <li key={p.id}><b>{initials(p.name)}</b> {p.name}</li>)}</ul>

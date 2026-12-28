@@ -70,6 +70,7 @@ app.UseStaticFiles(new StaticFileOptions
 app.MapGame();
 app.MapFallbackToFile("index.html");
 if (!app.Environment.IsEnvironment("Testing")) app.Lifetime.ApplicationStarted.Register(() => PhoneAddress.Print(port, about));
+using var awake = KeepAwake.Start();
 app.Run();
 return 0;
 
