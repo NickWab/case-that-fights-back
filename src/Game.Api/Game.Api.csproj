@@ -17,4 +17,17 @@
     <RunWorkingDirectory>$(MSBuildStartupDirectory)</RunWorkingDirectory>
   </PropertyGroup>
 
+  <!-- The voice engine comes in a version for every kind of computer. Download only the one this computer uses. -->
+  <PropertyGroup>
+    <VoiceSystem Condition="$([MSBuild]::IsOSPlatform('Windows'))">win</VoiceSystem>
+    <VoiceSystem Condition="$([MSBuild]::IsOSPlatform('Linux'))">linux</VoiceSystem>
+    <VoiceSystem Condition="$([MSBuild]::IsOSPlatform('OSX'))">osx</VoiceSystem>
+    <VoiceSystem>$(VoiceSystem)-$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString().ToLowerInvariant())</VoiceSystem>
+  </PropertyGroup>
+  <ItemGroup>
+    <VoiceEngine Include="android-arm64;android-x64;linux-arm64;linux-x64;osx-arm64;osx-x64;win-arm64;win-x64;win-x86" />
+    <VoiceEngine Remove="$(VoiceSystem)" />
+    <PrunePackageReference Include="@(VoiceEngine->'org.k2fsa.sherpa.onnx.runtime.%(Identity)')" Version="1.13.8" />
+  </ItemGroup>
+
 </Project>

@@ -96,7 +96,7 @@ public networks too, or run `tailscale serve --bg 5080` on the computer and open
 ### Sound, music and voices
 
 All three are off at first. Switch them on at the bottom of the first screen, or with the speaker button inside a case.
-Voices are made on your own computer by [Kokoro](https://github.com/k2-fsa/sherpa-onnx), an open voice model, so they cost nothing and nothing you hear leaves the house. The first start downloads it once (350 MB, into `data/voices`). While that runs, or if it can't, your phone uses its own voices. To always use the phone's, set `NaturalVoices` to `false` in `appsettings.json`.
+Voices are made on your own computer by [Kokoro](https://github.com/k2-fsa/sherpa-onnx), an open voice model, so they cost nothing and nothing you hear leaves the house. The first start downloads it once (350 MB, into `data/voices`), and carries on where it stopped if the connection drops or you restart the game. While that runs, or if it can't, your phone uses its own voices. To always use the phone's, set `NaturalVoices` to `false` in `appsettings.json`.
 Some browsers send the text to their maker to be spoken.
 
 Anyone on your Wi-Fi can open the game. There is no password until milestone 6.
