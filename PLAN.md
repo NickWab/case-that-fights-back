@@ -1,6 +1,6 @@
 # The Case That Fights Back: plan
 
-Status: **approved.** Milestones 1 to 5 are built, with sound effects, music, lifelike voices, hints and play away from home (through Tailscale) added. Writing cases and the fairness test have been tested with a stand-in for Claude, not yet with the real one. Milestone 6 is proposed in [PRODUCTION.md](PRODUCTION.md).
+Status: **approved.** Milestones 1 to 5 are built, with sound effects, music, lifelike voices, hints and play away from home (through Tailscale) added. The first real case was written for $0.88, and all five AI detectives solved it. Milestone 6 is proposed in [PRODUCTION.md](PRODUCTION.md).
 This covers how I would build your brief, and the choices the brief left open. It does not repeat the brief.
 
 ## 1. Decisions

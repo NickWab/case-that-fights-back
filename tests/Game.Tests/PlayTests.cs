@@ -227,6 +227,24 @@ public class PlayTests
     }
 
     [Fact]
+    public void Catching_the_killer_in_a_lie_counts_as_proof()
+    {
+        foreach (var cover in Sample.Library.Covers)
+        {
+            var file = Sample.Library.Find(cover.Id)!;
+            var progress = new CaseEngine(file).Start("game", "start-action", DateTimeOffset.UnixEpoch);
+            int Score(IEnumerable<string> evidence)
+            {
+                progress.Accusation = new(file.Truth.KillerId, file.Truth.MotiveId, file.Truth.MethodId, [.. evidence]);
+                return Verdict.For(file, progress).Total;
+            }
+            var exposing = file.Suspects.Single(s => s.Id == file.Truth.KillerId).Lies.SelectMany(l => l.ExposedBy).Distinct().ToList();
+            Assert.All(exposing, id => Assert.Equal(87, Score([id])));
+            Assert.All(file.Evidence.Where(e => e.RedHerring is not null && !exposing.Contains(e.Id)), e => Assert.Equal(80, Score([e.Id])));
+        }
+    }
+
+    [Fact]
     public void Hints_cost_points()
     {
         var engine = new CaseEngine(File);

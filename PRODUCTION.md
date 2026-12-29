@@ -38,8 +38,8 @@ API costs come on top, whichever you choose:
 | | Estimate |
 |---|---|
 | Playing a case, about 60 questions | $0.15 to $0.50 |
-| Writing a case | $0.80 to $1.90, and it stops at $4.00 (not measured on a real run yet) |
-| Fairness test on a case | about $2.00 |
+| Writing a case | $0.80 to $1.90, and it stops at $4.00 (the first real one cost $0.88) |
+| Fairness test on a case | about $0.60 on the first real run |
 
 Ten friends playing one new case a week, all sharing the same case, comes to about $10 to $30 a month.
 

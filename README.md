@@ -41,8 +41,8 @@ To play with the script even though a key is set, add `--Suspects scripted`. The
 | | |
 |---|---|
 | Scripted suspects | free |
-| Writing a new case | estimated $0.80 to $1.90, not measured on a real run yet. The game shows the estimate and asks first |
-| Fairness test | estimated $2.00. It shows the estimate and asks first |
+| Writing a new case | estimated $0.80 to $1.90; the first real case cost $0.88. The game shows the estimate and asks first |
+| Fairness test | estimated $2.00; the first real run cost $0.57. It shows the estimate and asks first |
 | AI suspects, about 60 questions | about $0.15 to $0.50; the first three real replies cost $0.0073 together, and later ones cost a little more as the conversation grows |
 
 The game logs what it has spent after every reply. Writing a case stops at `MaxCaseCost` in `appsettings.json` ($4.00).

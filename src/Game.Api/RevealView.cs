@@ -36,8 +36,15 @@ public static class Reveals
             [.. truth.Events.OrderBy(e => e.From).Select(e => new MomentView(e.From, e.RoomId, e.People, e.Description))],
             [.. file.Suspects.SelectMany(s => s.Lies.Select(l => new LieView(s.Id, s.Claims.Single(c => c.Id == l.ClaimId).Text,
                 l.Stages.Truth, l.Reason, progress.StageOf(l.Id) == LieStage.Truth)))],
-            [.. file.Evidence.Where(e => Verdict.IsClue(file, e)).Select(e => Explain(e, string.Join(' ', e.Findings.Select(f => f.Reasoning))))],
+            [.. file.Evidence.Where(e => Verdict.Supports(file, e)).Select(e => Explain(e, Reasoning(e)))],
             [.. file.Evidence.Where(e => e.RedHerring is not null).Select(e => Explain(e, e.RedHerring!.InnocentExplanation))]);
+
+        string Reasoning(Evidence item)
+        {
+            if (item.Findings.Count > 0) return string.Join(' ', item.Findings.Select(f => f.Reasoning));
+            var liar = file.Suspects.Single(s => s.Id == truth.KillerId);
+            return $"It breaks {liar.Name}'s story: \"{liar.Claims.Single(c => c.Id == Verdict.KillersLie(file, item)!.ClaimId).Text}\"";
+        }
 
         ExplainedView Explain(Evidence item, string text) =>
             new(item.Name, item.Kind, text, progress.Has(item.Id), accusation.EvidenceIds.Contains(item.Id));
