@@ -51,3 +51,17 @@ time, "medium" an evening, "large" several.
 ## What I would do next
 
 1, 2 and 3 this week. Then 5 and 6, which add the most to the interrogation. Then 8, before the plots start to repeat.
+
+## Parked ideas
+
+**Cases inspired by real ones.** Not planned, kept for later.
+
+- Do: borrow the kind of puzzle from a real case, with new names, a new place and a new ending. The game still builds its
+  own plot and killer, so the case stays fair and can't be looked up. A short "The true story" page with sources could
+  follow the verdict.
+- Maybe: a very old case (1800s or earlier) with real names, clearly labelled as dramatised.
+- Avoid: modern cases with real people. AI would be inventing words and guilt for them, which risks defamation and can hurt
+  families. Books, photos and articles about a case are often copyrighted too.
+- It needs: a way to start the case writer from a short summary of a real case (today it starts from a place only), and for
+  poisonings, a plot where the murder is set up in advance (see 8).
+- First: get a normal AI-written case working. Have a lawyer check the first one before selling any.
